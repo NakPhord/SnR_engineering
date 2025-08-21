@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "snr_engineering:item/venus_denua"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "snr_engineering",
+  "version": "${version}",
+  "name": "SnR Engineering",
+  "description": "",
+  "authors": [],
+  "contact": {
+    "repo": "https://github.com/nakphord/SnR_Engineering"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "np_mods.snr_engineering.client.ModNakPhordClient"
+    ],
+    "main": [
+      "np_mods.snr_engineering.server.SnREngineering"
+    ]
+  },
+  "mixins": [
+    "snr_engineering.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

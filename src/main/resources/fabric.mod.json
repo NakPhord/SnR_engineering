@@ -12,7 +12,7 @@
   "environment": "*",
   "entrypoints": {
     "client": [
-      "np_mods.snr_engineering.client.ModNakPhordClient"
+      "np_mods.snr_engineering.client.SnREngineeringClient"
     ],
     "main": [
       "np_mods.snr_engineering.server.SnREngineering"

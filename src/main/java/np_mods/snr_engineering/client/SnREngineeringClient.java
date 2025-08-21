@@ -9,7 +9,7 @@ import np_mods.snr_engineering.client.gui.GridScreen;
 import np_mods.snr_engineering.util.rune.RuneTable;
 import org.lwjgl.glfw.GLFW;
 
-public class ModNakPhordClient implements ClientModInitializer {
+public class SnREngineeringClient implements ClientModInitializer {
 
     private static KeyBinding keyBinding;
 
@@ -17,6 +17,7 @@ public class ModNakPhordClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        new RuneTable();
 
         keyBinding = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "controls.open_spell_grid",

@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 public class RuneTable {
-    private final static Map<String, RuneData> runeData = new HashMap<>();
+    private static Map<String, RuneData> runeData = new HashMap<>();
 
     public RuneTable () {
         runeData.put("empty_rune", new RuneData(new EmptyRune(), 0, 0));

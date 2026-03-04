@@ -1,0 +1,27 @@
+package np_mods.snr_engineering.spell.component.area.cases;
+
+import np_mods.snr_engineering.spell.component.area.SpellArea;
+import np_mods.snr_engineering.spell.component.target.SpellTarget;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class SelfArea extends SpellArea {
+
+    public SelfArea() {
+        super(0);
+    }
+
+    @Override
+    public int getDuration() {
+        return INSTANT;
+    }
+
+    @Override
+    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+        Set<SpellTarget> targetList = new HashSet<>();
+        if (targetType.is(origin.getType()))
+            targetList.add(origin.clone());
+        return targetList;
+    }
+}

@@ -1,0 +1,36 @@
+package np_mods.snr_engineering.spell.component.area.cases;
+
+import net.minecraft.text.Text;
+import net.minecraft.util.math.Box;
+import np_mods.snr_engineering.spell.component.area.SpellArea;
+import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
+import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
+import np_mods.snr_engineering.spell.component.target.*;
+import np_mods.snr_engineering.util.Utils;
+
+import java.util.Set;
+
+public class CubicalArea extends SpellArea {
+
+    public CubicalArea () {
+        super(10);
+        addParameter("Range", new NumberParameter(Text.translatable("rune.parameter.range"), 11, 1, 100, 1));
+        addParameter("Affect on origin", new BooleanParameter(Text.translatable("rune.parameter.affect_on_origin"), false));
+    }
+
+    @Override
+    public int getDuration() {
+        return INSTANT;
+    }
+
+    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+        double range = getParameterValue("Range", Double.class) - 1;
+        Set<SpellTarget> targetList = Utils.getTargetsInBox(targetType, Box.of(start, range, range, range), world);
+
+        boolean affectOnOrigin = getParameterValue("Affect on origin", Boolean.class);
+        if (!affectOnOrigin)
+            targetList.remove(origin);
+
+        return targetList;
+    }
+}

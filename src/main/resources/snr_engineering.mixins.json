@@ -4,8 +4,10 @@
   "package": "np_mods.snr_engineering.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "EntityDataSaverMixin"
   ],
   "client": [
+    "HudMixin"
   ],
   "injectors": {
     "defaultRequire": 1

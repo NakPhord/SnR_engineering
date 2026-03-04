@@ -1,0 +1,50 @@
+package np_mods.snr_engineering.spell.component.action.cases;
+
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.text.Text;
+import np_mods.snr_engineering.registry.SpellDamageTypes;
+import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.owner.SpellOwner;
+import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
+import np_mods.snr_engineering.spell.component.target.*;
+import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class DamageAction extends SpellAction {
+
+    public DamageAction () {
+        super(5);
+        addParameter("Damage", new NumberParameter(Text.translatable("rune.parameter.damage"), 10, 0, 30, 1));
+    }
+
+    @Override
+    public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
+        for (SpellTarget target : targets) {
+            LivingEntity livingEntity = (LivingEntity) ((LivingEntityTarget) target).getEntity();
+
+            DamageSource damageSource = new DamageSource(
+                    target.getWorld().getRegistryManager()
+                            .get(RegistryKeys.DAMAGE_TYPE)
+                            .entryOf(SpellDamageTypes.BASIC_SPELL_DAMAGE)
+            );
+
+            float damage = getParameterValue("Damage", Double.class).floatValue();
+            livingEntity.damage(damageSource, damage);
+        }
+    }
+
+    @Override
+    protected Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
+        Set<SpellTarget> successTargets = new HashSet<>();
+        for (SpellTarget target : targets) {
+            if (!target.getType().is(SpellTargetType.LIVING_ENTITY_CONSEQUENCES))
+                continue;
+            successTargets.add(target);
+        }
+        return successTargets;
+    }
+}

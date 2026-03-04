@@ -1,0 +1,41 @@
+package np_mods.snr_engineering.spell.component.action.cases;
+
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.util.math.Vec3d;
+import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.owner.SpellOwner;
+import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
+import np_mods.snr_engineering.spell.component.target.SpellTarget;
+import np_mods.snr_engineering.spell.component.target.SpellTargetType;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class TeleportAction extends SpellAction {
+
+    public TeleportAction() {
+        super(10);
+    }
+
+    @Override
+    public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
+        for (SpellTarget target : targets) {
+            LivingEntity livingEntity = (LivingEntity) ((LivingEntityTarget) owner.getTarget()).getEntity();
+
+            Vec3d pos = target.getPos();
+            livingEntity.teleport(pos.x, pos.y, pos.z);
+        }
+    }
+
+    @Override
+    protected Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
+        Set<SpellTarget> successTargets = new HashSet<>();
+        for (SpellTarget target : targets) {
+            if (!owner.getTarget().getType().is(SpellTargetType.LIVING_ENTITY_CONSEQUENCES))
+                continue;
+
+            successTargets.add(target);
+        }
+        return successTargets;
+    }
+}

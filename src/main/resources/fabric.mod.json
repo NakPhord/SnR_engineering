@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "SnR Engineering",
   "description": "",
-  "authors": [],
+  "authors": ["NakPhord"],
   "contact": {
     "repo": "https://github.com/nakphord/SnR_Engineering"
   },
@@ -15,7 +15,7 @@
       "np_mods.snr_engineering.client.SnREngineeringClient"
     ],
     "main": [
-      "np_mods.snr_engineering.server.SnREngineering"
+      "np_mods.snr_engineering.SnREngineering"
     ]
   },
   "mixins": [

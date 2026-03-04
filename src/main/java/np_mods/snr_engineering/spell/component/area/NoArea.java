@@ -1,0 +1,25 @@
+package np_mods.snr_engineering.spell.component.area;
+
+import np_mods.snr_engineering.spell.component.target.SpellTarget;
+
+import java.util.HashSet;
+import java.util.Set;
+
+public class NoArea extends SpellArea{
+
+    public NoArea() {
+        super(0);
+    }
+
+    @Override
+    public int getDuration() {
+        return INSTANT;
+    }
+
+    @Override
+    public Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+        Set<SpellTarget> targetList = new HashSet<>();
+        targetList.add(origin.clone());
+        return targetList;
+    }
+}

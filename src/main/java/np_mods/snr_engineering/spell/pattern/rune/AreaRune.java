@@ -1,21 +1,22 @@
 package np_mods.snr_engineering.spell.pattern.rune;
 
-import np_mods.snr_engineering.spell.SpellState;
+import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import org.joml.Vector2i;
 
+import java.util.HashMap;
+
 public class AreaRune extends Rune implements Cloneable{
 
-    private SpellState savedState;
+    private final HashMap<Vector2i, CompiledSpell> savedStates = new HashMap<>();
 
     public AreaRune (SpellArea area) {
         super(area.clone());
-        savedState = null;
     }
 
     @Override
-    public void proceedRune(SpellPattern pattern, SpellState state, Vector2i currentCell, Vector2i direction) {
+    public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {
         SpellArea area = ((SpellArea) component).clone();
         area.setTargetType(state.targetType);
         area.setDirectionModifiers(state.directionModifiers);
@@ -23,17 +24,20 @@ public class AreaRune extends Rune implements Cloneable{
         area.setMaxTargets(state.maxTargets, state.maxTargetsPerTick);
         state.setArea(area);
 
-        if (savedState != null) {
-            if (!state.isStatic())
-                state.addChildSpell(savedState.spell);
+        if (savedStates.containsKey(direction)) {
+            if (!state.isStatic()) {
+                state.addChildSpell(savedStates.get(direction).spell);
+                state.removeUnfinishedChildren();
+            }
             return;
         }
 
-        savedState = new SpellState();
+        CompiledSpell savedState = new CompiledSpell();
         state.addChildSpell(savedState.spell);
+        savedStates.put(direction, savedState);
 
         pattern.proceedTile(savedState, currentCell, direction);
-        savedState = null;
+        savedStates.remove(direction);
 
        state.removeUnfinishedChildren();
     }
@@ -41,8 +45,6 @@ public class AreaRune extends Rune implements Cloneable{
 
     @Override
     public AreaRune clone() {
-        AreaRune clone = (AreaRune) super.clone();
-        clone.savedState = null;
-        return clone;
+        return (AreaRune) super.clone();
     }
 }

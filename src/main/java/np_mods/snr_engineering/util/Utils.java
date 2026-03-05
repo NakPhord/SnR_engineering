@@ -10,7 +10,6 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.RaycastContext;
 import net.minecraft.world.World;
-import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.target.*;
 import np_mods.snr_engineering.spell.component.target.cases.BlockTarget;
 import np_mods.snr_engineering.spell.component.target.cases.EntityTarget;
@@ -18,9 +17,6 @@ import np_mods.snr_engineering.spell.component.target.cases.EntityTarget;
 import java.util.*;
 
 public class Utils {
-    public static Identifier identifierFromPath(String path) {
-        return new Identifier(SnREngineering.MOD_ID, path);
-    }
     public static Long longFromIdentifier(Identifier identifier) {
         String identifierString = identifier.getNamespace() + ":" + identifier.getPath();
         long result = 0;

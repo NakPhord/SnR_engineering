@@ -10,8 +10,8 @@ import java.util.List;
 import java.util.Set;
 
 public class PatternEditScreenState {
-    private final HashMap<Identifier, List<Identifier>> runesInTab = new HashMap<>();
-    private final ArrayList<Identifier> tabOrder = new ArrayList<>();
+    private final HashMap<Identifier, List<Identifier>> runesInTabs = new HashMap<>();
+    private final ArrayList<Identifier> tabs = new ArrayList<>();
 
     private Identifier selectedRune, selectedTab;
 
@@ -20,40 +20,46 @@ public class PatternEditScreenState {
             RuneData rune = Runes.getRuneData(runeId);
             Identifier tab = rune.getTab();
 
-            if (runesInTab.containsKey(tab))
-                runesInTab.get(tab).add(rune.getIdentifier());
+            if (runesInTabs.containsKey(tab))
+                runesInTabs.get(tab).add(rune.getIdentifier());
             else
-                runesInTab.put(tab, new ArrayList<>(List.of(rune.getIdentifier())));
+                runesInTabs.put(tab, new ArrayList<>(List.of(rune.getIdentifier())));
         }
 
-        for (Identifier orderedTab : Runes.getTabOrder()) {
-            if (runesInTab.containsKey(orderedTab)) {
-                tabOrder.add(orderedTab);
+        for (Identifier tab : Runes.getTabsOrder()) {
+            if (runesInTabs.containsKey(tab)) {
+                tabs.add(tab);
 
-                List<Identifier> unorderedRunes = runesInTab.get(orderedTab);
-                List<Identifier> orderedRunes = new ArrayList<>();
-                for (Identifier orderedRune : Runes.getRunesOrderInTab(orderedTab)) {
-                    if (unorderedRunes.contains(orderedRune))
-                        orderedRunes.add(orderedRune);
+                List<Identifier> unorderedRunes = runesInTabs.get(tab);
+                List<Identifier> runes = new ArrayList<>();
+                for (Identifier rune : Runes.getRunesOrderInTab(tab)) {
+                    if (unorderedRunes.contains(rune))
+                        runes.add(rune);
                 }
-                runesInTab.put(orderedTab, orderedRunes);
+                runesInTabs.put(tab, runes);
             }
         }
 
-        if (tabOrder.isEmpty()) throw new RuntimeException("Player has no runes, which should be impossible!");
+        if (tabs.isEmpty()) throw new RuntimeException("Player has no runes, which should be impossible!");
 
-        selectedTab = tabOrder.get(0);
+        selectedTab = tabs.get(0);
         selectedRune = null;
     }
 
-    public List<Identifier> runesInSelectedTab() {
-        return runesInTab.get(selectedTab);
-    }
-    public void changeSelectedTab(int index) {
-        selectedTab = tabOrder.get(index);
+    public List<Identifier> getRunesInSelectedTab() {
+        return runesInTabs.get(selectedTab);
     }
     public int getTabsAmount() {
-        return tabOrder.size();
+        return tabs.size();
+    }
+    public Identifier getFirstRuneInTab(int tabIndex) {
+        if (tabIndex >= tabs.size() || tabIndex < 0)
+            return Runes.EMPTY_DATA.getIdentifier();
+        return runesInTabs.get(tabs.get(tabIndex)).get(0);
+    }
+    public void setSelectedTab(int tabIndex) {
+        if (tabIndex < tabs.size() && tabIndex >= 0)
+            selectedTab = tabs.get(tabIndex);
     }
 
     public Identifier getSelectedRune() {
@@ -64,11 +70,5 @@ public class PatternEditScreenState {
     }
     public void unselectRune() {
         selectedRune = null;
-    }
-
-    public Identifier getFirstRuneInTab(int tabNumber) {
-        if (tabNumber >= tabOrder.size() || tabNumber < 0)
-            return Runes.EMPTY_DATA.getIdentifier();
-        return runesInTab.get(tabOrder.get(tabNumber)).get(0);
     }
 }

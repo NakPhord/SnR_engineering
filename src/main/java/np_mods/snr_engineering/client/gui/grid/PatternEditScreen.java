@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.client.gui.grid.widget.*;
-import np_mods.snr_engineering.client.gui.grid.widget.grid.GridCeilWidget;
+import np_mods.snr_engineering.client.gui.grid.widget.grid.GridTileWidget;
 import np_mods.snr_engineering.client.gui.grid.widget.grid.RuneGridWidget;
 import np_mods.snr_engineering.client.gui.grid.widget.tab.TabListWidget;
 import np_mods.snr_engineering.client.gui.grid.widget.tab.TabWidget;
@@ -62,13 +62,15 @@ public class PatternEditScreen extends Screen {
         addDrawable(grid);
         for (int i = 0; i < ROW_SIZE; i++) {
             for (int j = 0; j < ROW_SIZE; j++) {
-                GridCeilWidget widget = grid.getGridButtons()[i][j];
-                widget.changeData(pattern.getRuneData(new Vector2i(i, j)));
+                GridTileWidget widget = grid.getGridButtons()[i][j];
+                widget.setData(pattern.getRuneData(new Vector2i(i, j)));
                 addDrawableChild(widget);
             }
         }
 
+
         double tabSectionsX = trueXEnd - offset - (mainHeight / 160 * 28);
+
         TabListWidget tabList = new TabListWidget(
                 state,
                 (int) Math.round(tabSectionsX),
@@ -78,6 +80,7 @@ public class PatternEditScreen extends Screen {
         addDrawable(tabList);
         for (TabWidget widget : tabList.getTabs())
             addDrawableChild(widget);
+
 
         double runeListWidth = tabSectionsX - gridSize - 3 * offset - trueXStart;
         double runeListX = tabSectionsX - offset - runeListWidth;
@@ -90,10 +93,11 @@ public class PatternEditScreen extends Screen {
                 (int) Math.round(mainHeight),
                 textRenderer
         );
-
         addDrawableChild(runeList);
 
+
         double gridIconRadius = gridSize * 8 / 10.0 / ROW_SIZE;
+
         SelectedRuneWidget selectedRuneImage = new SelectedRuneWidget(
                 state,
                 (int) Math.round(gridIconRadius),
@@ -102,19 +106,18 @@ public class PatternEditScreen extends Screen {
         addDrawableChild(selectedRuneImage);
     }
 
-    public RuneData changeGridCeil (int gridX, int gridY, boolean clear) {
+    public RuneData changeGridTile(Vector2i coordinates, boolean clear) {
         RuneData data = Runes.getRuneData(state.getSelectedRune());
-        if (data == null || clear)
-            data = Runes.EMPTY_DATA;
+        if (clear)
+            data = Runes.EMPTY_DATA.clone();
 
         if (data.getRune() instanceof StartRune) {
-            pattern.setStart(new Vector2i(gridX, gridY));
+            pattern.setStart(coordinates);
             close();
             return Runes.EMPTY_DATA;
         }
-        data = data.clone();
 
-        pattern.getRuneGrid()[gridX][gridY] = data;
+        pattern.setTile(coordinates, data);
         return data;
     }
 

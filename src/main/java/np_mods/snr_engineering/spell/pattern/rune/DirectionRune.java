@@ -1,6 +1,6 @@
 package np_mods.snr_engineering.spell.pattern.rune;
 
-import np_mods.snr_engineering.spell.SpellState;
+import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import org.joml.Vector2i;
 
@@ -17,14 +17,14 @@ public class DirectionRune extends Rune implements Cloneable{
     }
 
     @Override
-    public void proceedRune(SpellPattern pattern, SpellState state, Vector2i currentCell, Vector2i direction) {
+    public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {
         List<Vector2i> directionsCopy = new ArrayList<>(directions);
         directionsCopy.remove(new Vector2i(-direction.x, -direction.y));
         if (directionsCopy.size() == 1) {
             pattern.proceedTile(state, currentCell, directionsCopy.get(0));
         } else {
             for (Vector2i newDirection : directionsCopy) {
-                SpellState newState = new SpellState(state);
+                CompiledSpell newState = new CompiledSpell(state);
                 state.addChildSpell(newState.spell);
                 pattern.proceedTile(newState, currentCell, newDirection);
             }

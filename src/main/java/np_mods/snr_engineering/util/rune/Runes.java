@@ -25,7 +25,7 @@ import java.util.*;
 public class Runes {
 
     private final static Map<Long, RuneData> runes = new HashMap<>();
-    private final static ArrayList<Identifier> tabOrder = new ArrayList<>();
+    private final static ArrayList<Identifier> tabsOrder = new ArrayList<>();
     private final static Map<Identifier, ArrayList<Identifier>> runesOrderInTab = new HashMap<>();
 
     public final static RuneData EMPTY_DATA, BORDER_DATA;
@@ -114,7 +114,7 @@ public class Runes {
             runesOrderInTab.put(data.getTab(), new ArrayList<>(List.of(identifier)));
     }
     public static Identifier registryRuneTab(Identifier identifier) {
-        tabOrder.add(identifier);
+        tabsOrder.add(identifier);
         return identifier;
     }
 
@@ -130,8 +130,8 @@ public class Runes {
         return data.clone();
     }
 
-    public static ArrayList<Identifier> getTabOrder() {
-        return new ArrayList<>(tabOrder);
+    public static ArrayList<Identifier> getTabsOrder() {
+        return new ArrayList<>(tabsOrder);
     }
     public static ArrayList<Identifier> getRunesOrderInTab(Identifier tab) {
         return new ArrayList<>(runesOrderInTab.get(tab));

@@ -9,7 +9,7 @@ import np_mods.snr_engineering.spell.component.target.SpellTargetType;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SpellState {
+public class CompiledSpell {
     private static final int INFINITE = -1;
 
     public final Spell spell;
@@ -19,7 +19,7 @@ public class SpellState {
     public List<TargetPriority> targetPriorities;
     public int maxTargets, maxTargetsPerTick;
 
-    public SpellState() {
+    public CompiledSpell() {
         spell = new Spell(ManaConsumptionType.DYNAMIC, 0);
 
         targetType = SpellTargetType.ALL.clone();
@@ -28,7 +28,7 @@ public class SpellState {
         maxTargets = INFINITE;
         maxTargetsPerTick = INFINITE;
     }
-    public SpellState(SpellState parentState) {
+    public CompiledSpell(CompiledSpell parentState) {
         spell = new Spell(parentState.spell.manaConsumptionType, parentState.spell.tickDelay);
 
         directionModifiers = new ArrayList<>(parentState.directionModifiers);

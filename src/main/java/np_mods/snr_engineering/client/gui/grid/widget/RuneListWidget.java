@@ -61,7 +61,7 @@ public class RuneListWidget extends ClickableWidget {
         clampScroll();
         int xOffset = (LIST_WIDTH - ELEMENT_WIDTH) / 2;
         for (int i = 0; i < linesAmount; i++) {
-            List<Identifier> runesIdentifiers = state.runesInSelectedTab();
+            List<Identifier> runesIdentifiers = state.getRunesInSelectedTab();
             if ((i + scroll) >= runesIdentifiers.size() || i + scroll < 0)
                 break;
             Identifier runeIdentifier = runesIdentifiers.get(i + scroll);
@@ -114,7 +114,7 @@ public class RuneListWidget extends ClickableWidget {
     }
 
     private void clampScroll() {
-        List<Identifier> runesIdentifiers = state.runesInSelectedTab();
+        List<Identifier> runesIdentifiers = state.getRunesInSelectedTab();
         if (scroll > runesIdentifiers.size() - linesAmount)
             scroll = runesIdentifiers.size() - linesAmount;
         if (scroll < 0)
@@ -127,7 +127,7 @@ public class RuneListWidget extends ClickableWidget {
         if (clickedOnIndex < 0 || clickedOnIndex >= linesAmount)
             return;
 
-        List<Identifier> runesIdentifiers = state.runesInSelectedTab();
+        List<Identifier> runesIdentifiers = state.getRunesInSelectedTab();
         if (clickedOnIndex + scroll < runesIdentifiers.size() && clickedOnIndex + scroll >= 0)
             state.setSelectedRune(runesIdentifiers.get(clickedOnIndex + scroll));
 

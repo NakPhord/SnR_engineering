@@ -8,7 +8,7 @@ import net.minecraft.network.PacketByteBuf;
 import np_mods.snr_engineering.item.SpellCastable;
 import np_mods.snr_engineering.network.ModPackets;
 import np_mods.snr_engineering.spell.Spell;
-import np_mods.snr_engineering.spell.SpellState;
+import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 import np_mods.snr_engineering.spell.pattern.rune.*;
 import np_mods.snr_engineering.util.Utils;
@@ -42,9 +42,6 @@ public class SpellPattern {
         runeGrid = new RuneData[][] {{Runes.EMPTY_DATA}};
     }
 
-    public RuneData[][] getRuneGrid() {
-        return runeGrid;
-    }
     public void resizeRuneGrid(short newLength, short newWidth) {
         RuneData[][] newGrid = new RuneData[newLength][newWidth];
 
@@ -61,13 +58,16 @@ public class SpellPattern {
         length = newLength;
         width = newWidth;
     }
+    public void setTile(Vector2i tile, RuneData newData) {
+        runeGrid[tile.x][tile.y] = newData;
+    }
 
     public void setStart(Vector2i start) {
         this.start = start;
     }
 
     public Spell spellDerivation() {
-        SpellState state = new SpellState();
+        CompiledSpell state = new CompiledSpell();
         if (getRune(start) instanceof DirectionRune || getRune(start) instanceof ActionRune) {
             proceedTile(state, start, new Vector2i(0, 0));
 
@@ -76,7 +76,7 @@ public class SpellPattern {
         return state.spell;
     }
 
-    public void proceedTile(SpellState state, Vector2i currentCell, Vector2i direction) {
+    public void proceedTile(CompiledSpell state, Vector2i currentCell, Vector2i direction) {
         currentCell = new Vector2i(currentCell);
         currentCell.add(direction);
         Rune rune = getRune(currentCell);

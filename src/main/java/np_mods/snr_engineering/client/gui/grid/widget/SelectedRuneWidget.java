@@ -29,10 +29,6 @@ public class SelectedRuneWidget extends ClickableWidget {
     }
 
     @Override
-    protected void appendClickableNarrations(NarrationMessageBuilder builder) {
-    }
-
-    @Override
     public void onClick(double mouseX, double mouseY) {
         state.unselectRune();
         super.onClick(mouseX, mouseY);
@@ -42,4 +38,7 @@ public class SelectedRuneWidget extends ClickableWidget {
     public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
         return super.mouseScrolled(mouseX, mouseY, amount);
     }
+
+    @Override
+    protected void appendClickableNarrations(NarrationMessageBuilder builder) {}
 }

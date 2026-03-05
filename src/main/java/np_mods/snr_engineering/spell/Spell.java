@@ -24,7 +24,7 @@ public class Spell {
     private static final int MAX_CAST_COUNT = 100;
     private int castCount = 0;
 
-    public Spell(ManaConsumptionType manaConsumptionType, int tickDelay) {
+    Spell(ManaConsumptionType manaConsumptionType, int tickDelay) {
         area = new NoArea();
         actions = new ArrayList<>();
         childSpells = new ArrayList<>();

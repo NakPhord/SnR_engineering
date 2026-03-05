@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 public class OpenedRunesData {
 
-    public static void addRunes(EntityDataSaver player, Set<Identifier> runesIdentifiers) {
+    public static void unlockRunes(EntityDataSaver player, Set<Identifier> runesIdentifiers) {
         NbtCompound nbt = player.getPersistentData();
 
         NbtHelper helper = new NbtHelper(nbt, "openedRunes");

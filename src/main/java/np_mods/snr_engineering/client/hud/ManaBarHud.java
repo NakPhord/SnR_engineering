@@ -19,6 +19,7 @@ public class ManaBarHud {
 
         int offset = (int) (MinecraftClient.getInstance().getWindow().getHeight() * 0.04);
 
+
         int barHeight = (offset / 20 + 1) * 20;
         int barWidth = barHeight / 20 * 83;
 

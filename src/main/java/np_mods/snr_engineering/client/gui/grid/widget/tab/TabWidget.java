@@ -14,15 +14,15 @@ public class TabWidget extends ClickableWidget {
     private static final int WIDTH = 28, HEIGHT = 22, X_OFFSET = 6,Y_OFFSET = 3, RUNE_SIZE = 16;
 
     private final PatternEditScreenState state;
-    private final int tabNumber;
+    private final int tabIndex;
     private final Identifier runeToIcon;
     private final int x, y, trueWidth, trueHeight, runeX, runeY, trueRuneSize;
 
-    public TabWidget(PatternEditScreenState state, int tabNumber, int x, int y, double pixelCoeff) {
+    public TabWidget(PatternEditScreenState state, int tabIndex, int x, int y, double pixelCoeff) {
         super(x, y, (int) (WIDTH * pixelCoeff), (int) (HEIGHT * pixelCoeff), Text.empty());
         this.state = state;
-        this.tabNumber = tabNumber;
-        runeToIcon = state.getFirstRuneInTab(tabNumber);
+        this.tabIndex = tabIndex;
+        runeToIcon = state.getFirstRuneInTab(tabIndex);
         this.x = x;
         this.y = y;
         trueWidth = (int) Math.round(WIDTH * pixelCoeff);
@@ -40,7 +40,7 @@ public class TabWidget extends ClickableWidget {
 
     @Override
     public void onClick(double mouseX, double mouseY) {
-        state.changeSelectedTab(tabNumber);
+        state.setSelectedTab(tabIndex);
         super.onClick(mouseX, mouseY);
     }
 

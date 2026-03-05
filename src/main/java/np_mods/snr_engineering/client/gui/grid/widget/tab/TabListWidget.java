@@ -16,13 +16,12 @@ public class TabListWidget implements Drawable, Widget {
     private static final Identifier bottom = new Identifier(SnREngineering.MOD_ID, "textures/gui/tabsections/bottom.png");
     private static final int WIDTH = 28, EDGE_HEIGHT = 3, TAB_HEIGHT = 22;
 
-    private final int tabsAmount;
     private final TabWidget[] tabs;
 
-    int x, y, trueWidth, trueAbsoluteHeight, trueEdgeHeight, trueTabHeight;
+    int x, y, trueWidth, trueAbsoluteHeight, trueEdgeHeight, trueTabHeight, bottomY;
 
     public TabListWidget(PatternEditScreenState state, int x, int y, int width, int height) {
-        tabsAmount = state.getTabsAmount();
+        int tabsAmount = state.getTabsAmount();
 
         int absoluteHeight = 2 * EDGE_HEIGHT + tabsAmount * TAB_HEIGHT;
 
@@ -37,6 +36,8 @@ public class TabListWidget implements Drawable, Widget {
         trueEdgeHeight = (int) Math.round(pixelCoeff * EDGE_HEIGHT);
         trueTabHeight = (int) Math.round(pixelCoeff * TAB_HEIGHT);
 
+        bottomY = y + trueEdgeHeight + tabsAmount * trueTabHeight;
+
         tabs = new TabWidget[tabsAmount];
         for (int i = 0; i < tabsAmount; i++) {
             tabs[i] = new TabWidget(state, i, this.x, this.y + trueEdgeHeight + i * trueTabHeight, pixelCoeff);
@@ -50,36 +51,29 @@ public class TabListWidget implements Drawable, Widget {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         context.drawTexture(top, x, y, 0, 0, trueWidth, trueEdgeHeight, trueWidth, trueEdgeHeight);
-        int bottomY = y + trueEdgeHeight + tabsAmount * trueTabHeight;
         context.drawTexture(bottom, x, bottomY, 0, 0, trueWidth, trueEdgeHeight, trueWidth, trueEdgeHeight);
     }
 
     @Override
     public void setX(int x) {}
-
     @Override
     public void setY(int y) {}
-
     @Override
     public int getX() {
         return x;
     }
-
     @Override
     public int getY() {
         return y;
     }
-
     @Override
     public int getWidth() {
         return trueWidth;
     }
-
     @Override
     public int getHeight() {
         return trueAbsoluteHeight;
     }
-
     @Override
     public void forEachChild(Consumer<ClickableWidget> consumer) {}
 }

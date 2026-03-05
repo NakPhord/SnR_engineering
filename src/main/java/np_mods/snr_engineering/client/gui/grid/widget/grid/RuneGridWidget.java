@@ -7,6 +7,7 @@ import net.minecraft.client.gui.widget.Widget;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.gui.grid.PatternEditScreen;
+import org.joml.Vector2i;
 
 import java.util.function.Consumer;
 
@@ -14,7 +15,7 @@ public class RuneGridWidget implements Widget, Drawable {
 
     private static final Identifier gridBackground = new Identifier(SnREngineering.MOD_ID, "textures/gui/grid_back.png");
 
-    private final GridCeilWidget[][] gridButtons;
+    private final GridTileWidget[][] gridButtons;
 
     private final int x, y, size;
 
@@ -22,7 +23,7 @@ public class RuneGridWidget implements Widget, Drawable {
         this.x = x;
         this.y = y;
         this.size = size;
-        gridButtons = new GridCeilWidget[rowSize][rowSize];
+        gridButtons = new GridTileWidget[rowSize][rowSize];
 
         double gridIconRadius = size * 8 / 10.0 / rowSize;
         double gridOffset = size / 10.0 / (rowSize - 1);
@@ -30,20 +31,19 @@ public class RuneGridWidget implements Widget, Drawable {
 
         for (int i = 0; i < rowSize; i++) {
             for (int j = 0; j < rowSize; j++) {
-                gridButtons[i][j] = new GridCeilWidget(
+                gridButtons[i][j] = new GridTileWidget(
                         screen,
                         (int) Math.round(x + (gridIconRadius + gridOffset) * i + gridEdge),
                         (int) Math.round(y + (gridIconRadius + gridOffset) * j + gridEdge),
                         (int) Math.round(gridIconRadius),
                         (int) Math.round(gridIconRadius),
-                        i,
-                        j
+                        new Vector2i(i, j)
                 );
             }
         }
     }
 
-    public GridCeilWidget[][] getGridButtons() {
+    public GridTileWidget[][] getGridButtons() {
         return gridButtons;
     }
 

@@ -6,6 +6,7 @@ import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.action.cases.*;
 import np_mods.snr_engineering.spell.component.area.cases.*;
 import np_mods.snr_engineering.spell.component.direction.cases.*;
+import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.priority.cases.FarthestPriority;
 import np_mods.snr_engineering.spell.component.priority.cases.LessHpPriority;
 import np_mods.snr_engineering.spell.component.priority.cases.MoreHpPriority;
@@ -16,6 +17,7 @@ import np_mods.snr_engineering.spell.pattern.rune.system.BorderRune;
 import np_mods.snr_engineering.spell.pattern.rune.system.EmptyRune;
 import np_mods.snr_engineering.spell.pattern.rune.system.StartRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.DelayRune;
+import np_mods.snr_engineering.spell.pattern.rune.technical.ElementRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.MaxTargetsRune;
 import np_mods.snr_engineering.util.Utils;
 import org.joml.Vector2i;
@@ -63,11 +65,11 @@ public class Runes {
         registryRune(area, "square_area", new AreaRune(new SquareArea()), Text.translatable("rune.name.square_area"),6, 2);
 
         Identifier target = registryRuneTab("target");
-        registryRune(target, "player_target", new TargetTypeRune(SpellTargetType.PLAYER_CONSEQUENCES), Text.translatable("rune.name.player_type"),1, 3);
-        registryRune(target, "living_entity_target", new TargetTypeRune(SpellTargetType.LIVING_ENTITY_CONSEQUENCES), Text.translatable("rune.name.living_entity_type"),2, 3);
-        registryRune(target, "block_target", new TargetTypeRune(SpellTargetType.BLOCK_CONSEQUENCES), Text.translatable("rune.name.block_type"),3, 3);
-        registryRune(target, "item_target", new TargetTypeRune(SpellTargetType.ITEM_CONSEQUENCES), Text.translatable("rune.name.item_type"),4, 3);
-        registryRune(target, "entity_target", new TargetTypeRune(SpellTargetType.ENTITY_CONSEQUENCES), Text.translatable("rune.name.entity_type"),5, 3);
+        registryRune(target, "player_target", new TargetTypeRune(new SpellTargetType(SpellTargetType.PLAYER_CONSEQUENCES)), Text.translatable("rune.name.player_type"),1, 3);
+        registryRune(target, "living_entity_target", new TargetTypeRune(new SpellTargetType(SpellTargetType.LIVING_ENTITY_CONSEQUENCES)), Text.translatable("rune.name.living_entity_type"),2, 3);
+        registryRune(target, "block_target", new TargetTypeRune(new SpellTargetType(SpellTargetType.BLOCK_CONSEQUENCES)), Text.translatable("rune.name.block_type"),3, 3);
+        registryRune(target, "item_target", new TargetTypeRune(new SpellTargetType(SpellTargetType.ITEM_CONSEQUENCES)), Text.translatable("rune.name.item_type"),4, 3);
+        registryRune(target, "entity_target", new TargetTypeRune(new SpellTargetType(SpellTargetType.ENTITY_CONSEQUENCES)), Text.translatable("rune.name.entity_type"),5, 3);
 
         Identifier action = registryRuneTab("action");
         registryRune(action, "damage_action", new ActionRune(new DamageAction()), Text.translatable("rune.name.damage_action"),1, 4);
@@ -93,6 +95,12 @@ public class Runes {
         registryRune(priority, "farthest_priority", new PriorityRune(new FarthestPriority()), Text.translatable("rune.name.farthest_priority"), 2, 6);
         registryRune(priority, "more_hp_priority", new PriorityRune(new MoreHpPriority()), Text.translatable("rune.name.more_hp_priority"), 3, 6);
         registryRune(priority, "less_hp_priority", new PriorityRune(new LessHpPriority()), Text.translatable("rune.name.less_hp_priority"), 4, 6);
+
+        Identifier element = registryRuneTab("element");
+        registryRune(element, "fire_element", new ElementRune(Element.FIRE), Text.translatable("rune.name.fire_element"), 1, 7);
+        registryRune(element, "air_element", new ElementRune(Element.AIR), Text.translatable("rune.name.air_element"), 2, 7);
+        registryRune(element, "earth_element", new ElementRune(Element.EARTH), Text.translatable("rune.name.earth_element"), 3, 7);
+        registryRune(element, "water_element", new ElementRune(Element.WATER), Text.translatable("rune.name.water_element"), 4, 7);
     }
 
     private static void registryRune(Identifier tab, String path, Rune rune, Text name, int xImageOffset, int yImageOffset) {

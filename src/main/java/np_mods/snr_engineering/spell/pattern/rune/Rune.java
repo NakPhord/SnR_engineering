@@ -5,17 +5,17 @@ import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.CompiledSpell;
 import org.joml.Vector2i;
 
-public abstract class Rune implements Cloneable{
+public abstract class Rune<T extends RuneRepresentable> implements Cloneable{
 
     protected final static RuneRepresentable
             EMPTY_COMPONENT = new RuneRepresentable();
 
-    protected RuneRepresentable component;
+    protected T component;
 
-    protected Rune(RuneRepresentable component) {
+    protected Rune(T component) {
         this.component = component;
     }
-    public RuneRepresentable getComponent() {
+    public T getComponent() {
         return component;
     }
 

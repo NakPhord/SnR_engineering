@@ -29,7 +29,7 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable{
 
     public SpellArea (double manaCost) {
         this.manaCost = manaCost;
-        this.targetType = SpellTargetType.ALL.clone();
+        this.targetType = new SpellTargetType();
         maxTargets = INFINITE;
         maxTargetsPerTick = INFINITE;
     }

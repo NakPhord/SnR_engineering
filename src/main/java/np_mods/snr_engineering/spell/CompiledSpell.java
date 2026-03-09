@@ -3,6 +3,7 @@ package np_mods.snr_engineering.spell;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
+import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
 import np_mods.snr_engineering.spell.component.priority.TargetPriority;
 import np_mods.snr_engineering.spell.component.target.SpellTargetType;
@@ -12,17 +13,18 @@ import java.util.List;
 public class CompiledSpell {
     private static final int INFINITE = -1;
 
-    public final Spell spell;
+    private final Spell spell;
 
-    public SpellTargetType targetType;
-    public List<DirectionModifier> directionModifiers;
-    public List<TargetPriority> targetPriorities;
-    public int maxTargets, maxTargetsPerTick;
+    private SpellTargetType targetType;
+    private final List<DirectionModifier> directionModifiers;
+    private final List<TargetPriority> targetPriorities;
+    private Element element;
+    private int maxTargets, maxTargetsPerTick;
 
     public CompiledSpell() {
         spell = new Spell(ManaConsumptionType.DYNAMIC, 0);
 
-        targetType = SpellTargetType.ALL.clone();
+        targetType = new SpellTargetType();
         directionModifiers = new ArrayList<>();
         targetPriorities = new ArrayList<>();
         maxTargets = INFINITE;
@@ -38,7 +40,13 @@ public class CompiledSpell {
         maxTargetsPerTick = parentState.maxTargetsPerTick;
     }
 
-    public void addAction(SpellAction action) {
+    public Spell getSpell() {
+        return spell;
+    }
+
+    public void addAction(SpellAction action, CompiledSpell successSpell) {
+        action.setSuccessSpell(successSpell.getSpell());
+        action.setElement(element);
         spell.actions.add(action);
     }
     public void addActions(List<SpellAction> actions) {
@@ -48,51 +56,69 @@ public class CompiledSpell {
     public void addChildSpell(Spell childSpell) {
         spell.childSpells.add(childSpell);
     }
-    public void addChildSpells(List<Spell> childSpells) {
-        spell.childSpells.addAll(childSpells);
-    }
-    public void removeChildSpell(Spell childSpell) {
-        spell.childSpells.remove(childSpell);
-    }
-
-    public void setArea(SpellArea area) {
-        spell.area = area;
-    }
-
-    public void addDelay(int delay) {
-        spell.tickDelay += delay;
-    }
-    public void changeToStatic() {
-        spell.manaConsumptionType = ManaConsumptionType.STATIC;
-    }
-
-    public boolean isStatic() {
-        ManaConsumptionType manaType = spell.manaConsumptionType;
-        return manaType == ManaConsumptionType.STATIC || manaType == ManaConsumptionType.POST_STATIC;
-    }
-
-    public List<Spell> getChildSpells() {
-        return new ArrayList<>(spell.childSpells);
-    }
-
-    public void resetTargetType() {
-        targetType = SpellTargetType.ALL.clone();
-    }
 
     public void removeUnfinishedChildren () {
         List<SpellAction> childActions = new ArrayList<>();
         List<Spell> childChildSpells = new ArrayList<>();
 
-        for (Spell childSpell : getChildSpells()) {
+        for (Spell childSpell : new ArrayList<>(spell.childSpells)) {
             if (childSpell.isComplete())
                 continue;
 
             childActions.addAll(childSpell.getActions());
             childChildSpells.addAll(childSpell.getChildSpells());
-            removeChildSpell(childSpell);
+            spell.childSpells.remove(childSpell);
         }
 
         addActions(childActions);
-        addChildSpells(childChildSpells);
+        spell.childSpells.addAll(childChildSpells);
+    }
+
+    public void setArea(SpellArea area) {
+        area.setTargetType(targetType);
+        area.setDirectionModifiers(directionModifiers);
+        area.setPriorities(targetPriorities);
+        area.setMaxTargets(maxTargets, maxTargetsPerTick);
+        spell.area = area;
+    }
+
+    private void resetTargetType() {
+        targetType = new SpellTargetType();
+    }
+    public void mergeTargetType(SpellTargetType type) {
+        targetType.merge(type);
+    }
+
+    public void addDirectionModifier(DirectionModifier modifier) {
+        modifier.setType(targetType);
+        directionModifiers.add(modifier);
+        resetTargetType();
+    }
+
+    public void addTargetPriority(TargetPriority priority) {
+        targetPriorities.add(priority);
+    }
+
+    public void setElement(Element element) {
+        this.element = element;
+    }
+
+    public void addDelay(int delay) {
+        spell.tickDelay += delay;
+    }
+
+    public void changeToStatic() {
+        spell.manaConsumptionType = ManaConsumptionType.STATIC;
+    }
+    public boolean isStatic() {
+        ManaConsumptionType manaType = spell.manaConsumptionType;
+        return manaType == ManaConsumptionType.STATIC || manaType == ManaConsumptionType.POST_STATIC;
+    }
+
+    public void setMaxTargets(int maxTargets, boolean isPerTick) {
+        if (isPerTick)
+            maxTargetsPerTick = maxTargets;
+        else
+            this.maxTargets = maxTargets;
     }
 }

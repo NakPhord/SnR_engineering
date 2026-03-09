@@ -10,11 +10,13 @@
 
   "controls.open_spell_grid": "Open Spell Grid",
 
+
   "rune.name.empty": "Empty",
   "rune.name.start": "Start",
   "rune.name.delay": "Delay",
   "rune.name.max_targets_amount": "Targets limit",
   "rune.name.border": "Border",
+
   "rune.name.right": "Right",
   "rune.name.down": "Down",
   "rune.name.left": "Left",
@@ -26,22 +28,26 @@
   "rune.name.leftright": "Horizontal",
   "rune.name.updown": "Vertical",
   "rune.name.rhombus": "Rhombus",
+
   "rune.name.cubical_area": "Cube",
   "rune.name.ray_area": "Ray",
   "rune.name.self_area": "Self",
   "rune.name.raycast_area": "Sight",
   "rune.name.projectile_area": "Projectile",
   "rune.name.square_area": "Square",
+
   "rune.name.player_type": "Human",
   "rune.name.living_entity_type": "Creature",
   "rune.name.block_type": "Block",
   "rune.name.item_type": "Item",
   "rune.name.entity_type": "Movable",
+
   "rune.name.damage_action": "Damage",
   "rune.name.break_action": "Break",
   "rune.name.heal_action": "Heal",
   "rune.name.dirt_action": "Dirt",
   "rune.name.teleport_action": "Teleport",
+
   "rune.name.random_direction": "Random",
   "rune.name.nearest_direction": "Nearest",
   "rune.name.reduction_direction": "To Axis",
@@ -52,10 +58,17 @@
   "rune.name.rotate_left_direction": "Rotate Left",
   "rune.name.move_up_direction": "Move Up",
   "rune.name.move_down_direction": "Move Down",
+
   "rune.name.nearest_priority": "Nearest",
   "rune.name.farthest_priority": "Farthest",
   "rune.name.more_hp_priority": "More HP",
   "rune.name.less_hp_priority": "Less HP",
+
+  "rune.name.fire_element": "Fire",
+  "rune.name.air_element": "Air",
+  "rune.name.earth_element": "Earth",
+  "rune.name.water_element": "Water",
+
 
   "rune.parameter.delay": "Delay",
   "rune.parameter.damage": "Damage amount",

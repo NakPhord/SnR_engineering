@@ -1,13 +1,14 @@
 package np_mods.snr_engineering.spell.pattern.rune;
 
 import np_mods.snr_engineering.spell.CompiledSpell;
+import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class DirectionRune extends Rune implements Cloneable{
+public class DirectionRune extends Rune<RuneRepresentable> implements Cloneable{
 
     private List<Vector2i> directions;
 
@@ -25,7 +26,7 @@ public class DirectionRune extends Rune implements Cloneable{
         } else {
             for (Vector2i newDirection : directionsCopy) {
                 CompiledSpell newState = new CompiledSpell(state);
-                state.addChildSpell(newState.spell);
+                state.addChildSpell(newState.getSpell());
                 pattern.proceedTile(newState, currentCell, newDirection);
             }
 

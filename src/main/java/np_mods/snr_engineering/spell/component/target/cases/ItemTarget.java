@@ -10,6 +10,6 @@ public class ItemTarget extends EntityTarget {
 
     @Override
     public SpellTargetType getType() {
-        return SpellTargetType.ITEM;
+        return new SpellTargetType(SpellTargetType.ITEM);
     }
 }

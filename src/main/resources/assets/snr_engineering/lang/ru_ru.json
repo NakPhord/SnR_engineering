@@ -10,11 +10,13 @@
 
   "controls.open_spell_grid": "Открыть сетку заклинаний",
 
+
   "rune.name.empty": "Пусто",
   "rune.name.start": "Начало",
   "rune.name.delay": "Задержка",
   "rune.name.max_targets_amount": "Предел целей",
   "rune.name.border": "Граница",
+
   "rune.name.right": "Вправо",
   "rune.name.down": "Вниз",
   "rune.name.left": "Влево",
@@ -26,22 +28,26 @@
   "rune.name.leftright": "Горизонталь",
   "rune.name.updown": "Вертикаль",
   "rune.name.rhombus": "Ромб",
+
   "rune.name.cubical_area": "Куб",
   "rune.name.ray_area": "Луч",
   "rune.name.self_area": "Источник",
   "rune.name.raycast_area": "Взгляд",
   "rune.name.projectile_area": "Снаряд",
   "rune.name.square_area": "Квадрат",
+
   "rune.name.player_type": "Человек",
   "rune.name.living_entity_type": "Существо",
   "rune.name.block_type": "Блок",
   "rune.name.item_type": "Предмет",
   "rune.name.entity_type": "Движимое",
+
   "rune.name.damage_action": "Урон",
   "rune.name.break_action": "Сломать",
   "rune.name.heal_action": "Лечение",
   "rune.name.dirt_action": "Земля",
   "rune.name.teleport_action": "Телепорт",
+
   "rune.name.random_direction": "Случайно",
   "rune.name.nearest_direction": "Ближайшее",
   "rune.name.reduction_direction": "К оси",
@@ -52,10 +58,17 @@
   "rune.name.rotate_left_direction": "Вращение влево",
   "rune.name.move_up_direction": "Поднять",
   "rune.name.move_down_direction": "Опустить",
+
   "rune.name.nearest_priority": "Ближайший",
   "rune.name.farthest_priority": "Дальнейший",
   "rune.name.more_hp_priority": "Больше ОЗ",
   "rune.name.less_hp_priority": "Меньше ОЗ",
+
+  "rune.name.fire_element": "Огонь",
+  "rune.name.air_element": "Воздух",
+  "rune.name.earth_element": "Земля",
+  "rune.name.water_element": "Вода",
+
 
   "rune.parameter.delay": "Задержка",
   "rune.parameter.damage": "Кол-во урона",

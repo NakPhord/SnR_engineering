@@ -1,11 +1,12 @@
 package np_mods.snr_engineering.spell.pattern.rune.system;
 
+import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.pattern.rune.Rune;
 import org.joml.Vector2i;
 
-public class StartRune extends Rune {
+public class StartRune extends Rune<RuneRepresentable> {
 
     public StartRune() {
         super(EMPTY_COMPONENT);

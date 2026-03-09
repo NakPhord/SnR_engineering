@@ -11,6 +11,6 @@ public class PlayerTarget extends LivingEntityTarget {
 
     @Override
     public SpellTargetType getType() {
-        return SpellTargetType.PLAYER;
+        return new SpellTargetType(SpellTargetType.PLAYER);
     }
 }

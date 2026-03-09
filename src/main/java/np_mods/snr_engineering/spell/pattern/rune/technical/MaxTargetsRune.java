@@ -6,7 +6,7 @@ import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.Rune;
 import org.joml.Vector2i;
 
-public class MaxTargetsRune extends Rune {
+public class MaxTargetsRune extends Rune<MaxTargetsAmount> {
 
     public MaxTargetsRune() {
         super(new MaxTargetsAmount());
@@ -14,11 +14,7 @@ public class MaxTargetsRune extends Rune {
 
     @Override
     public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i prevDirection) {
-        MaxTargetsAmount c = ((MaxTargetsAmount) component);
-        if (c.isPerTick())
-            state.maxTargetsPerTick = c.getMaxTargetsAmount();
-        else
-            state.maxTargets = c.getMaxTargetsAmount();
+        state.setMaxTargets(component.getMaxTargetsAmount(), component.isPerTick());
         pattern.proceedTile(state, currentCell, prevDirection);
     }
 }

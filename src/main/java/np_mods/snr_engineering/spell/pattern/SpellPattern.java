@@ -73,7 +73,7 @@ public class SpellPattern {
 
             state.removeUnfinishedChildren();
         }
-        return state.spell;
+        return state.getSpell();
     }
 
     public void proceedTile(CompiledSpell state, Vector2i currentCell, Vector2i direction) {

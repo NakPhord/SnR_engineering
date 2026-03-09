@@ -13,16 +13,19 @@ import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
 
 public class SpellTargetType extends RuneRepresentable implements Cloneable{
 
-    public static final SpellTargetType
-            NOTHING = new SpellTargetType(0), ALL = new SpellTargetType(0xFFFFFFFF),
-            BLOCK = new SpellTargetType(0x1), BLOCK_CONSEQUENCES = new SpellTargetType(0x1),
-            ENTITY = new SpellTargetType(0x2), ENTITY_CONSEQUENCES = new SpellTargetType(0x1E),
-            LIVING_ENTITY = new SpellTargetType(0x4), LIVING_ENTITY_CONSEQUENCES = new SpellTargetType(0xC),
-            PLAYER = new SpellTargetType(0x8), PLAYER_CONSEQUENCES = new SpellTargetType(0x8),
-            ITEM = new SpellTargetType(0x10), ITEM_CONSEQUENCES = new SpellTargetType(0x10);
+    public static final int
+            NOTHING = 0, ALL = 0xFFFFFFFF,
+            BLOCK = 0x1, BLOCK_CONSEQUENCES = 0x1,
+            ENTITY = 0x2, ENTITY_CONSEQUENCES = 0x1E,
+            LIVING_ENTITY = 0x4, LIVING_ENTITY_CONSEQUENCES = 0xC,
+            PLAYER = 0x8, PLAYER_CONSEQUENCES = 0x8,
+            ITEM = 0x10, ITEM_CONSEQUENCES = 0x10;
 
     private int value;
 
+    public SpellTargetType() {
+        this(ALL);
+    }
     public SpellTargetType(int value) {
         addParameter("Negation", new BooleanParameter(Text.translatable("rune.parameter.negation"), false));
         this.value = value;
@@ -36,14 +39,14 @@ public class SpellTargetType extends RuneRepresentable implements Cloneable{
         if (another.getParameterValue("Negation", Boolean.class))
             value &= ~another.value;
         else {
-            if (value == ALL.value)
+            if (value == ALL)
                 value = another.value;
             value |= another.value;
         }
     }
 
-    public boolean is(SpellTargetType type) {
-        return (this.value & type.value) > 0;
+    public boolean is(int typeValue) {
+        return (this.value & typeValue) > 0;
     }
 
     public SpellTarget getTargetFromEntity(Entity entity) {

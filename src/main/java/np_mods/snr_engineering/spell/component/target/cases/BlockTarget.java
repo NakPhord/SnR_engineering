@@ -36,7 +36,7 @@ public class BlockTarget extends SpellTarget {
 
     @Override
     public SpellTargetType getType() {
-        return SpellTargetType.BLOCK;
+        return new SpellTargetType(SpellTargetType.BLOCK);
     }
 
     @Override

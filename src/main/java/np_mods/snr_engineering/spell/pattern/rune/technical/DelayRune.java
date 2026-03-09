@@ -6,7 +6,7 @@ import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.Rune;
 import org.joml.Vector2i;
 
-public class DelayRune extends Rune {
+public class DelayRune extends Rune<Delay> {
 
     public DelayRune() {
         super(new Delay());
@@ -14,7 +14,7 @@ public class DelayRune extends Rune {
 
     @Override
     public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {
-        state.addDelay(((Delay) component).getDelay());
+        state.addDelay(component.getDelay());
         pattern.proceedTile(state, currentCell, direction);
     }
 }

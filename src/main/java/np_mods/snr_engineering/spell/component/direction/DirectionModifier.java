@@ -6,7 +6,7 @@ import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTargetType;
 
 public abstract class DirectionModifier extends RuneRepresentable implements Cloneable{
-    protected SpellTargetType type = SpellTargetType.ALL.clone();
+    protected SpellTargetType type = new SpellTargetType();
 
     public void setType(SpellTargetType type) {
         this.type = type;

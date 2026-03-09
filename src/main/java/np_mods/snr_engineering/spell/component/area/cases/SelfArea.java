@@ -20,7 +20,7 @@ public class SelfArea extends SpellArea {
     @Override
     protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
         Set<SpellTarget> targetList = new HashSet<>();
-        if (targetType.is(origin.getType()))
+        if (targetType.is(origin.getType().getValue()))
             targetList.add(origin.clone());
         return targetList;
     }

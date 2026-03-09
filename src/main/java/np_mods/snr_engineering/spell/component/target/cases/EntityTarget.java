@@ -42,7 +42,7 @@ public class EntityTarget extends SpellTarget {
 
     @Override
     public SpellTargetType getType() {
-        return SpellTargetType.ENTITY;
+        return new SpellTargetType(SpellTargetType.ENTITY);
     }
 
     @Override

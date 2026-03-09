@@ -2,7 +2,7 @@ package np_mods.snr_engineering.spell.component.parameter;
 
 import net.minecraft.text.Text;
 
-public abstract class SpellParameter implements Cloneable{
+public abstract class SpellParameter<T> implements Cloneable{
 
     protected Text name;
 
@@ -18,7 +18,7 @@ public abstract class SpellParameter implements Cloneable{
     public abstract int getByteArrayValueSize();
     public abstract void setByteArrayValue(byte[] bytes);
 
-    public abstract <T> T getValue();
+    public abstract T getValue();
 
     @Override
     public SpellParameter clone() {

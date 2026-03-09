@@ -3,7 +3,7 @@ package np_mods.snr_engineering.spell.component.parameter.cases;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 
-public class BooleanParameter extends SpellParameter implements Cloneable{
+public class BooleanParameter extends SpellParameter<Boolean> implements Cloneable{
 
     private boolean value;
 

@@ -4,6 +4,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
+import np_mods.snr_engineering.spell.component.parameter.ParameterIdentifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -14,10 +15,13 @@ import java.util.Set;
 
 public class SquareArea extends SpellArea {
 
+    private final ParameterIdentifier<NumberParameter> range = new ParameterIdentifier<>("Range");
+    private final ParameterIdentifier<BooleanParameter> affectOnOrigin = new ParameterIdentifier<>("Affect on origin");
+
     public SquareArea() {
         super(10);
-        addParameter("Range", new NumberParameter(Text.translatable("rune.parameter.range"), 11, 1, 100, 1));
-        addParameter("Affect on origin", new BooleanParameter(Text.translatable("rune.parameter.affect_on_origin"), false));
+        addParameter(range, new NumberParameter(Text.translatable("rune.parameter.range"), 11, 1, 100, 1));
+        addParameter(affectOnOrigin, new BooleanParameter(Text.translatable("rune.parameter.affect_on_origin"), false));
     }
 
     @Override
@@ -34,7 +38,7 @@ public class SquareArea extends SpellArea {
         Vec3d guideVec2 = Utils.vectorProduct(direction, guideVec1).normalize().multiply(0.5);
 
         Set<SpellTarget> targetList = new HashSet<>();
-        double range = getParameterValue("Range", Double.class) - 1;
+        double range = getParameterValue(this.range) - 1;
 
         for (double i = -range; i < range; i++) {
             for (double j = -range; j < range; j++) {
@@ -43,8 +47,7 @@ public class SquareArea extends SpellArea {
             }
         }
 
-        boolean affectOnOrigin = getParameterValue("Affect on origin", Boolean.class);
-        if (!affectOnOrigin)
+        if (!getParameterValue(affectOnOrigin))
             targetList.remove(origin);
 
         return targetList;

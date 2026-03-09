@@ -3,13 +3,16 @@ package np_mods.snr_engineering.spell.component.direction.cases;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
+import np_mods.snr_engineering.spell.component.parameter.ParameterIdentifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 public class ToAxisDirection extends DirectionModifier {
 
+    private final ParameterIdentifier<BooleanParameter> ignoreY = new ParameterIdentifier<>("Ignore Y");
+
     public ToAxisDirection() {
-        addParameter("Ignore Y", new BooleanParameter(Text.translatable("rune.parameter.ignore_y"), false));
+        addParameter(ignoreY, new BooleanParameter(Text.translatable("rune.parameter.ignore_y"), false));
     }
 
     @Override
@@ -17,7 +20,7 @@ public class ToAxisDirection extends DirectionModifier {
         double x = Math.abs(direction.x);
         double y = Math.abs(direction.y);
         double z = Math.abs(direction.z);
-        if (getParameterValue("Ignore Y", Boolean.class)) {
+        if (getParameterValue(ignoreY)) {
             if (x > z)
                 return new Vec3d(direction.x, 0, 0).normalize();
             return new Vec3d(0, 0, direction.z).normalize();

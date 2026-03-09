@@ -3,13 +3,16 @@ package np_mods.snr_engineering.spell.component.direction.cases;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
+import np_mods.snr_engineering.spell.component.parameter.ParameterIdentifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 public class MoveDownDirection extends DirectionModifier {
 
+    private final ParameterIdentifier<NumberParameter> degree = new ParameterIdentifier<>("Degree");
+
     public MoveDownDirection() {
-        addParameter("Degree", new NumberParameter(Text.translatable("rune.parameter.degree"), 45, 1, 180, 1));
+        addParameter(degree, new NumberParameter(Text.translatable("rune.parameter.degree"), 45, 1, 180, 1));
     }
 
     @Override
@@ -20,7 +23,7 @@ public class MoveDownDirection extends DirectionModifier {
         double xz_plane = Math.sqrt(1 - y * y);
         double max_angle = (Math.PI / 2) - Math.atan2(y, xz_plane);
 
-        double angle = getParameterValue("Degree", Double.class) / 180 * Math.PI;
+        double angle = getParameterValue(degree) / 180 * Math.PI;
         if (angle > max_angle) return new Vec3d(0, 1, 0);
 
         double sin = Math.sin(angle);

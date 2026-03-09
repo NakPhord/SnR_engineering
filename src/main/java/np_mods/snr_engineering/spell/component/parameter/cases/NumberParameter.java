@@ -3,7 +3,7 @@ package np_mods.snr_engineering.spell.component.parameter.cases;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 
-public class NumberParameter extends SpellParameter implements Cloneable{
+public class NumberParameter extends SpellParameter<Double> implements Cloneable{
 
     private double value, minValue, maxValue, step;
 

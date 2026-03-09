@@ -5,6 +5,7 @@ import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
+import np_mods.snr_engineering.spell.component.parameter.ParameterIdentifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.target.cases.EntityTarget;
 import np_mods.snr_engineering.spell.component.target.cases.ItemTarget;
@@ -21,13 +22,15 @@ public class SpellTargetType extends RuneRepresentable implements Cloneable{
             PLAYER = 0x8, PLAYER_CONSEQUENCES = 0x8,
             ITEM = 0x10, ITEM_CONSEQUENCES = 0x10;
 
+    private final ParameterIdentifier<BooleanParameter> negation = new ParameterIdentifier<>("Negation");
+
     private int value;
 
     public SpellTargetType() {
         this(ALL);
     }
     public SpellTargetType(int value) {
-        addParameter("Negation", new BooleanParameter(Text.translatable("rune.parameter.negation"), false));
+        addParameter(negation, new BooleanParameter(Text.translatable("rune.parameter.negation"), false));
         this.value = value;
     }
 
@@ -36,7 +39,7 @@ public class SpellTargetType extends RuneRepresentable implements Cloneable{
     }
 
     public void merge(SpellTargetType another) {
-        if (another.getParameterValue("Negation", Boolean.class))
+        if (getParameterValue(another.negation))
             value &= ~another.value;
         else {
             if (value == ALL)

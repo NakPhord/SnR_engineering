@@ -7,6 +7,7 @@ import net.minecraft.text.Text;
 import np_mods.snr_engineering.registry.SpellDamageTypes;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
+import np_mods.snr_engineering.spell.component.parameter.ParameterIdentifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.*;
 import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
@@ -16,9 +17,11 @@ import java.util.Set;
 
 public class DamageAction extends SpellAction {
 
+    private final ParameterIdentifier<NumberParameter> damage = new ParameterIdentifier<>("Damage");
+
     public DamageAction () {
         super(5);
-        addParameter("Damage", new NumberParameter(Text.translatable("rune.parameter.damage"), 10, 0, 30, 1));
+        addParameter(damage, new NumberParameter(Text.translatable("rune.parameter.damage"), 10, 0, 30, 1));
     }
 
     @Override
@@ -32,8 +35,7 @@ public class DamageAction extends SpellAction {
                             .entryOf(SpellDamageTypes.BASIC_SPELL_DAMAGE)
             );
 
-            float damage = getParameterValue("Damage", Double.class).floatValue();
-            livingEntity.damage(damageSource, damage);
+            livingEntity.damage(damageSource, getParameterValue(damage).floatValue());
         }
     }
 

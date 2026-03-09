@@ -4,6 +4,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
+import np_mods.snr_engineering.spell.component.parameter.ParameterIdentifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -14,10 +15,11 @@ import java.util.Set;
 
 public class HealAction extends SpellAction {
 
+    private final ParameterIdentifier<NumberParameter> heal = new ParameterIdentifier<>("Heal");
 
     public HealAction(){
         super(10);
-        addParameter("Heal", new NumberParameter(Text.translatable("rune.parameter.heal"), 10, 0, 100, 1));
+        addParameter(heal, new NumberParameter(Text.translatable("rune.parameter.heal"), 10, 0, 100, 1));
     }
 
     @Override
@@ -25,8 +27,7 @@ public class HealAction extends SpellAction {
         for (SpellTarget target : targets) {
             LivingEntity livingEntity = (LivingEntity) ((LivingEntityTarget) target).getEntity();
 
-            float heal = getParameterValue("Heal", Double.class).floatValue();
-            livingEntity.heal(heal);
+            livingEntity.heal(getParameterValue(heal).floatValue());
         }
     }
 

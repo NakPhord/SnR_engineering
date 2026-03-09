@@ -1,33 +1,28 @@
 package np_mods.snr_engineering.spell.component;
 
+import np_mods.snr_engineering.spell.component.parameter.ParameterIdentifier;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class RuneRepresentable implements Cloneable{
 
-    protected ArrayList<SpellParameter> parameters = new ArrayList<>();
-    private final HashMap<String, Integer> idToIndexes = new HashMap<>();
+    private ArrayList<SpellParameter> parameters = new ArrayList<>();
+    private final HashMap<ParameterIdentifier<? extends SpellParameter>, Integer> idToIndexes = new HashMap<>();
 
-    public ArrayList<SpellParameter> getParameters() {
-        return new ArrayList<>(parameters);
-    }
-    public void setParameters(ArrayList<SpellParameter> parameters) {
-        this.parameters = new ArrayList<>();
-        for (SpellParameter parameter : parameters)
-            this.parameters.add(parameter.clone());
-    }
-
-    protected <T extends SpellParameter> void addParameter(String id, T parameter) {
+    protected <T extends SpellParameter> void addParameter(ParameterIdentifier<T> identifier, T parameter) {
         int paramIndex = parameters.size();
         parameters.add(paramIndex, parameter);
-        idToIndexes.put(id, paramIndex);
+        idToIndexes.put(identifier, paramIndex);
     }
-    protected <T extends SpellParameter, V> V getParameterValue(String id, Class<V> clazz) {
-        int paramIndex = idToIndexes.get(id);
-        SpellParameter parameter = parameters.get(paramIndex);
-        return parameter.getValue();
+
+    protected <V, T extends SpellParameter<V>> V getParameterValue(ParameterIdentifier<T> identifier) {
+        return ((SpellParameter<V>) parameters.get(idToIndexes.get(identifier))).getValue();
+    }
+    public List<SpellParameter> getParameters() {
+        return parameters;
     }
 
     @Override

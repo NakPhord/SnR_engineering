@@ -170,7 +170,7 @@ public class SpellPattern {
 
         for (int i = 0; i < length; i++) {
             for (int j = 0; j < width; j++) {
-                RuneData data = Runes.getRuneData(helper.readLong());
+                RuneData data = Runes.getRuneData(helper.readLong()).clone();
                 runeGrid[i][j] = data;
                 Rune rune = data.getRune();
 

@@ -4,6 +4,7 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
+import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.priority.TargetPriority;
 import np_mods.snr_engineering.spell.component.priority.TargetPriorityComparator;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -11,12 +12,11 @@ import np_mods.snr_engineering.spell.component.target.SpellTargetType;
 
 import java.util.*;
 
-public abstract class SpellArea extends RuneRepresentable implements Cloneable{
+public abstract class SpellArea extends RuneRepresentable implements Cloneable, ManaConsumable {
 
     protected static final int INSTANT = 0;
     protected static final int INFINITE = -1;
 
-    private double manaCost;
     protected int maxTargets, maxTargetsPerTick;
 
     protected SpellTargetType targetType;
@@ -27,8 +27,7 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable{
     protected World world = null;
     protected int targetsAmount = 0;
 
-    public SpellArea (double manaCost) {
-        this.manaCost = manaCost;
+    public SpellArea () {
         this.targetType = new SpellTargetType();
         maxTargets = INFINITE;
         maxTargetsPerTick = INFINITE;
@@ -47,10 +46,6 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable{
     }
     public void setDirection(Vec3d direction) {
         this.direction = direction;
-    }
-
-    public double getManaCost() {
-        return manaCost;
     }
 
     public int getMaxTargets() {
@@ -109,7 +104,6 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable{
     public SpellArea clone() {
         SpellArea clone = (SpellArea) super.clone();
         clone.targetType = targetType.clone();
-        clone.manaCost = manaCost;
         clone.maxTargets = maxTargets;
         clone.maxTargetsPerTick = maxTargetsPerTick;
         clone.directionModifiers = new ArrayList<>(directionModifiers);

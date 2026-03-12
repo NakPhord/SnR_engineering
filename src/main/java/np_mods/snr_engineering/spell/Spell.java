@@ -4,41 +4,25 @@ import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.area.NoArea;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.*;
 
-public class Spell {
-
-    List<SpellAction> actions;
-    List<Spell> childSpells;
-    SpellArea area;
-
+public class Spell implements ManaConsumable {
     private static final boolean NOT_ENOUGH_MANA = true;
-    ManaConsumptionType manaConsumptionType;
-
-    int tickDelay;
-
     private static final int MAX_CAST_COUNT = 100;
     private int castCount = 0;
 
-    Spell(ManaConsumptionType manaConsumptionType, int tickDelay) {
-        area = new NoArea();
-        actions = new ArrayList<>();
-        childSpells = new ArrayList<>();
+    List<SpellAction> actions = new ArrayList<>();
+    List<Spell> childSpells = new ArrayList<>();
+    SpellArea area = new NoArea();
 
-        this.manaConsumptionType = manaConsumptionType;
-        this.tickDelay = tickDelay;
-    }
+    ManaConsumptionType manaConsumptionType = ManaConsumptionType.DYNAMIC;
 
-    public List<SpellAction> getActions() {
-        return Collections.unmodifiableList(actions);
-    }
-    public List<Spell> getChildSpells() {
-        return Collections.unmodifiableList(childSpells);
-    }
+    int tickDelay = 0;
 
     public boolean isComplete() {
         return !(area instanceof NoArea);
@@ -80,7 +64,7 @@ public class Spell {
         targets.forEach(SpellTarget::normalizeDirection);
 
         for (SpellAction action : actions) {
-            if (spentMidCastMana(owner, targets, action) == NOT_ENOUGH_MANA)
+            if (spentMidCastMana(owner, targets.size(), action) == NOT_ENOUGH_MANA)
                 return;
 
             SnREngineering.TASK_HANDLER.addTask(
@@ -98,18 +82,21 @@ public class Spell {
 
     private boolean spentPreCastMana(SpellOwner owner) {
         if (manaConsumptionType == ManaConsumptionType.STATIC)
-            return owner.changeMana(-getManaCost());
+            return this.spentMana(owner);
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC)
-            return owner.changeMana(-area.getManaCost());
+            return area.spentMana(owner);
         return false;
     }
-    private boolean spentMidCastMana(SpellOwner owner, Set<SpellTarget> targets, SpellAction action) {
+    private boolean spentMidCastMana(SpellOwner owner, int amount, SpellAction action) {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC) {
-            return owner.changeMana(targets.size() * -action.getManaCost());
+            for (int i = 0; i < amount; i++) {
+                action.spentMana(owner);
+            }
         }
         return false;
     }
 
+    @Override
     public double getManaCost() {
         double actionsManaCost = 0;
         for (SpellAction action : actions)

@@ -28,17 +28,8 @@ public class NumberParameter extends SpellParameter<Double> implements Cloneable
         return value;
     }
 
-    public void setValue(double value) {
-        double downStep = value - value % step;
-        double upStep = downStep + step;
-
-        if (upStep - value > value - downStep)
-            value = downStep;
-        else
-            value = upStep;
-
-        if (value > maxValue) value = maxValue;
-        if (value < minValue) value = minValue;
+    @Override
+    public void setValue(Double value) {
         this.value = value;
     }
 

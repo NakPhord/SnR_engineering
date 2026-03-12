@@ -1,6 +1,7 @@
 package np_mods.snr_engineering.client.hud;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
@@ -12,7 +13,7 @@ public class ManaBarHud {
     private static final Identifier MANA_BAR = new Identifier(SnREngineering.MOD_ID, "textures/hud/mana_bar.png");
     private static final Identifier MANA_LINE = new Identifier(SnREngineering.MOD_ID, "textures/hud/mana_line.png");
 
-    public void onHudRender(DrawContext drawContext) {
+    public void onHudRender(DrawContext drawContext, TextRenderer renderer) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client == null)
             return;

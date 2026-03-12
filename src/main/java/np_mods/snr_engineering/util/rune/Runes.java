@@ -135,7 +135,7 @@ public class Runes {
         RuneData data = runes.get(id);
         if (data == null)
             return EMPTY_DATA;
-        return data.clone();
+        return data;
     }
 
     public static ArrayList<Identifier> getTabsOrder() {

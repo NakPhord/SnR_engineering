@@ -19,6 +19,7 @@ public abstract class SpellParameter<T> implements Cloneable{
     public abstract void setByteArrayValue(byte[] bytes);
 
     public abstract T getValue();
+    public abstract void setValue(T value);
 
     @Override
     public SpellParameter clone() {

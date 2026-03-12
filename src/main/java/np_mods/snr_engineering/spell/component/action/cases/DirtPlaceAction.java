@@ -18,10 +18,6 @@ public class DirtPlaceAction extends SpellAction {
 
     private static final int DIRT_ID = 10;
 
-    public DirtPlaceAction() {
-        super(5);
-    }
-
     @Override
     public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
         for (SpellTarget target : targets) {
@@ -53,5 +49,10 @@ public class DirtPlaceAction extends SpellAction {
             successTargets.add(target);
         }
         return successTargets;
+    }
+
+    @Override
+    public double getManaCost() {
+        return 5;
     }
 }

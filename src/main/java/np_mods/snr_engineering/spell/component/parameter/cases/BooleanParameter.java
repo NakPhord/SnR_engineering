@@ -16,8 +16,9 @@ public class BooleanParameter extends SpellParameter<Boolean> implements Cloneab
         return value;
     }
 
-    public void setValue(boolean newValue) {
-        this.value = newValue;
+    @Override
+    public void setValue(Boolean value) {
+        this.value = value;
     }
 
     @Override

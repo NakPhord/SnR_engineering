@@ -14,10 +14,6 @@ import java.util.Set;
 
 public class BreakBlockAction extends SpellAction {
 
-    public BreakBlockAction() {
-        super(0.2);
-    }
-
     @Override
     public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
         for (SpellTarget target : targets) {
@@ -48,5 +44,10 @@ public class BreakBlockAction extends SpellAction {
             successTargets.add(target);
         }
         return successTargets;
+    }
+
+    @Override
+    public double getManaCost() {
+        return 0.2;
     }
 }

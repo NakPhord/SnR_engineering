@@ -3,21 +3,17 @@ package np_mods.snr_engineering.spell.component.action;
 import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.component.element.Element;
+import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.Set;
 
-public abstract class SpellAction extends RuneRepresentable implements Cloneable{
+public abstract class SpellAction extends RuneRepresentable implements Cloneable, ManaConsumable {
 
-    private double manaCost;
     private Spell successSpell = null;
 
     protected Element element = Element.NO_ELEMENT;
-
-    public SpellAction(double manaCost) {
-        this.manaCost = manaCost;
-    }
 
     public void setSuccessSpell(Spell successSpell) {
         this.successSpell = successSpell;
@@ -38,14 +34,8 @@ public abstract class SpellAction extends RuneRepresentable implements Cloneable
             successSpell.massiveCast(owner, successTargets);
     }
 
-    public double getManaCost() {
-        return manaCost;
-    }
-
     @Override
     public SpellAction clone() {
-        SpellAction clone = (SpellAction) super.clone();
-        clone.manaCost = manaCost;
-        return clone;
+        return (SpellAction) super.clone();
     }
 }

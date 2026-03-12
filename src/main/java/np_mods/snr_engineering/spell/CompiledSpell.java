@@ -22,7 +22,7 @@ public class CompiledSpell {
     private int maxTargets, maxTargetsPerTick;
 
     public CompiledSpell() {
-        spell = new Spell(ManaConsumptionType.DYNAMIC, 0);
+        spell = new Spell();
 
         targetType = new SpellTargetType();
         directionModifiers = new ArrayList<>();
@@ -31,8 +31,10 @@ public class CompiledSpell {
         maxTargetsPerTick = INFINITE;
     }
     public CompiledSpell(CompiledSpell parentState) {
-        spell = new Spell(parentState.spell.manaConsumptionType, parentState.spell.tickDelay);
+        spell = new Spell();
 
+        spell.manaConsumptionType = parentState.spell.manaConsumptionType;
+        spell.tickDelay = parentState.spell.tickDelay;
         directionModifiers = new ArrayList<>(parentState.directionModifiers);
         targetPriorities = new ArrayList<>(parentState.targetPriorities);
         targetType = parentState.targetType.clone();
@@ -56,7 +58,6 @@ public class CompiledSpell {
     public void addChildSpell(Spell childSpell) {
         spell.childSpells.add(childSpell);
     }
-
     public void removeUnfinishedChildren () {
         List<SpellAction> childActions = new ArrayList<>();
         List<Spell> childChildSpells = new ArrayList<>();
@@ -65,8 +66,8 @@ public class CompiledSpell {
             if (childSpell.isComplete())
                 continue;
 
-            childActions.addAll(childSpell.getActions());
-            childChildSpells.addAll(childSpell.getChildSpells());
+            childActions.addAll(childSpell.actions);
+            childChildSpells.addAll(childSpell.childSpells);
             spell.childSpells.remove(childSpell);
         }
 

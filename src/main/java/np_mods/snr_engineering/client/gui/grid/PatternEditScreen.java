@@ -107,7 +107,7 @@ public class PatternEditScreen extends Screen {
     }
 
     public RuneData changeGridTile(Vector2i coordinates, boolean clear) {
-        RuneData data = Runes.getRuneData(state.getSelectedRune());
+        RuneData data = Runes.getRuneData(state.getSelectedRune()).clone();
         if (clear)
             data = Runes.EMPTY_DATA.clone();
 

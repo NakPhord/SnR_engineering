@@ -8,7 +8,6 @@ import java.util.Set;
 public class NoArea extends SpellArea{
 
     public NoArea() {
-        super(0);
     }
 
     @Override
@@ -21,5 +20,10 @@ public class NoArea extends SpellArea{
         Set<SpellTarget> targetList = new HashSet<>();
         targetList.add(origin.clone());
         return targetList;
+    }
+
+    @Override
+    public double getManaCost() {
+        return 0;
     }
 }

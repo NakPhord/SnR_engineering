@@ -8,10 +8,6 @@ import java.util.Set;
 
 public class SelfArea extends SpellArea {
 
-    public SelfArea() {
-        super(0);
-    }
-
     @Override
     public int getDuration() {
         return INSTANT;
@@ -23,5 +19,10 @@ public class SelfArea extends SpellArea {
         if (targetType.is(origin.getType().getValue()))
             targetList.add(origin.clone());
         return targetList;
+    }
+
+    @Override
+    public double getManaCost() {
+        return 0;
     }
 }

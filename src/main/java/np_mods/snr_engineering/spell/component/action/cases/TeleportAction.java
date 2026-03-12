@@ -13,10 +13,6 @@ import java.util.Set;
 
 public class TeleportAction extends SpellAction {
 
-    public TeleportAction() {
-        super(10);
-    }
-
     @Override
     public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
         for (SpellTarget target : targets) {
@@ -37,5 +33,10 @@ public class TeleportAction extends SpellAction {
             successTargets.add(target);
         }
         return successTargets;
+    }
+
+    @Override
+    public double getManaCost() {
+        return 10;
     }
 }

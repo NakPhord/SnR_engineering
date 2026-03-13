@@ -4,7 +4,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.event.SpellTaskHandler;
 import np_mods.snr_engineering.spell.component.owner.cases.PlayerOwner;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;

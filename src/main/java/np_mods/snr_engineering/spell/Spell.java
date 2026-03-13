@@ -12,7 +12,6 @@ import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import java.util.*;
 
 public class Spell implements ManaConsumable {
-    private static final boolean NOT_ENOUGH_MANA = true;
     private static final int MAX_CAST_COUNT = 100;
     private int castCount = 0;
 
@@ -34,12 +33,11 @@ public class Spell implements ManaConsumable {
             return;
         for (SpellTarget target : sourceTargets) cast(owner, target);
     }
-    public void cast(SpellOwner owner, SpellTarget source) {
+    public void cast(SpellOwner owner, SpellTarget source){
         if (!source.isExist())
             return;
 
-        if (spentPreCastMana(owner) == NOT_ENOUGH_MANA)
-            return;
+        spentPreCastMana(owner);
 
         SpellArea area = this.area.clone();
         area.applyToSource(source);
@@ -48,13 +46,14 @@ public class Spell implements ManaConsumable {
         for (int tick = 0; tick <= area.getDuration(); tick++) {
             final int finalTick = tick;
             SnREngineering.TASK_HANDLER.addTask(
+                    owner,
                     () -> processCastTick(owner, source, area, usedTargets, finalTick),
                     finalTick
             );
         }
     }
 
-    private void processCastTick(SpellOwner owner, SpellTarget source, SpellArea area, Set<SpellTarget> usedTargets, int tick) {
+    private void processCastTick(SpellOwner owner, SpellTarget source, SpellArea area, Set<SpellTarget> usedTargets, int tick){
         Set<SpellTarget> targets = new HashSet<>(area.getTargets(source, tick));
 
         targets.removeAll(usedTargets);
@@ -64,36 +63,35 @@ public class Spell implements ManaConsumable {
         targets.forEach(SpellTarget::normalizeDirection);
 
         for (SpellAction action : actions) {
-            if (spentMidCastMana(owner, targets.size(), action) == NOT_ENOUGH_MANA)
-                return;
+            spentMidCastMana(owner, targets.size(), action);
 
             SnREngineering.TASK_HANDLER.addTask(
+                    owner,
                     () -> action.execute(owner, targets),
                     tickDelay
             );
         }
         for (Spell spell : childSpells) {
             SnREngineering.TASK_HANDLER.addTask(
+                    owner,
                     () -> spell.massiveCast(owner, targets),
                     tickDelay
             );
         }
     }
 
-    private boolean spentPreCastMana(SpellOwner owner) {
+    private void spentPreCastMana(SpellOwner owner) {
         if (manaConsumptionType == ManaConsumptionType.STATIC)
-            return this.spentMana(owner);
+            this.spentMana(owner);
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC)
-            return area.spentMana(owner);
-        return false;
+            area.spentMana(owner);
     }
-    private boolean spentMidCastMana(SpellOwner owner, int amount, SpellAction action) {
+    private void spentMidCastMana(SpellOwner owner, int amount, SpellAction action) {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC) {
             for (int i = 0; i < amount; i++) {
                 action.spentMana(owner);
             }
         }
-        return false;
     }
 
     @Override

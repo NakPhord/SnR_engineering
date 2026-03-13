@@ -23,4 +23,11 @@ public class PlayerOwner implements SpellOwner {
     public SpellTarget getTarget() {
         return player;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!(obj instanceof PlayerOwner))
+            return false;
+        return player.equals(((PlayerOwner) obj).player);
+    }
 }

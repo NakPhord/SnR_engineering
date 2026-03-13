@@ -9,7 +9,7 @@ import np_mods.snr_engineering.network.ModPackets;
 
 public class ManaData {
 
-    private static final double MAX_MANA = 10000;
+    private static final double MAX_MANA = 100;
 
     public static double changeMana(EntityDataSaver player, double amount) {
         NbtCompound nbt = player.getPersistentData();

@@ -1,6 +1,8 @@
 {
   "death.attack.basic_spell_damage": "%1$s was disintegrated by magic",
 
+  "attribute.name.generic.max_mana" : "Max Mana",
+
   "block.snr_engineering.rune_table": "Rune Table",
 
   "item.snr_engineering.spell_book": "Spell Book",

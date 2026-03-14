@@ -6,30 +6,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Element extends RuneRepresentable implements Cloneable{
-
-    public static final Element
-            NO_ELEMENT = new Element(),
-            FIRE = new Element(),
-            WATER = new Element(),
-            AIR = new Element(),
-            EARTH = new Element();
-
-    static {
-        FIRE.weaknesses.add(WATER);
-        WATER.weaknesses.add(AIR);
-        AIR.weaknesses.add(EARTH);
-        EARTH.weaknesses.add(FIRE);
-    }
+public class Element extends RuneRepresentable {
 
     private final List<Element> weaknesses = new ArrayList<>();
 
-    public List<Element> getWeaknesses() {
-        return Collections.unmodifiableList(weaknesses);
+    public void addWeakness(Element weakness) {
+        weaknesses.add(weakness);
     }
 
-    @Override
-    public Element clone() {
-        return (Element) super.clone();
+    public List<Element> getWeaknesses() {
+        return Collections.unmodifiableList(weaknesses);
     }
 }

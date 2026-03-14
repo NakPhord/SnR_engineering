@@ -9,7 +9,7 @@ import org.joml.Vector2i;
 public class ElementRune extends Rune<Element> {
 
     public ElementRune(Element element) {
-        super(element.clone());
+        super(element);
     }
 
     @Override

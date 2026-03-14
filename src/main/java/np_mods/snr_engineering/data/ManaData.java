@@ -2,14 +2,20 @@ package np_mods.snr_engineering.data;
 
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.server.network.ServerPlayerEntity;
 import np_mods.snr_engineering.network.ModPackets;
+import np_mods.snr_engineering.registry.ModAttributes;
 
 public class ManaData {
 
-    private static final double MAX_MANA = 100;
+    private static double getMaxMana(EntityDataSaver player) {
+        EntityAttributeInstance attribute = ((LivingEntity) player).getAttributeInstance(ModAttributes.GENERIC_MAX_MANA);
+        return attribute == null ? 1 : attribute.getBaseValue();
+    }
 
     public static double changeMana(EntityDataSaver player, double amount) {
         NbtCompound nbt = player.getPersistentData();
@@ -18,8 +24,9 @@ public class ManaData {
 
         mana += amount;
 
-        if (mana > MAX_MANA)
-            mana = MAX_MANA;
+        double maxMana = getMaxMana(player);
+        if (mana > maxMana)
+            mana = maxMana;
 
         if (mana < 0)
             mana = 0;
@@ -45,6 +52,6 @@ public class ManaData {
 
         nbt.putDouble("mana", mana);
 
-        return mana / MAX_MANA;
+        return mana / getMaxMana(player);
     }
 }

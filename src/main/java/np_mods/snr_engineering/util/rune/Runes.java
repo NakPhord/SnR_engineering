@@ -6,7 +6,7 @@ import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.action.cases.*;
 import np_mods.snr_engineering.spell.component.area.cases.*;
 import np_mods.snr_engineering.spell.component.direction.cases.*;
-import np_mods.snr_engineering.spell.component.element.Element;
+import np_mods.snr_engineering.spell.component.element.Elements;
 import np_mods.snr_engineering.spell.component.priority.cases.FarthestPriority;
 import np_mods.snr_engineering.spell.component.priority.cases.LessHpPriority;
 import np_mods.snr_engineering.spell.component.priority.cases.MoreHpPriority;
@@ -97,10 +97,10 @@ public class Runes {
         registryRune(priority, "less_hp_priority", new PriorityRune(new LessHpPriority()), Text.translatable("rune.name.less_hp_priority"), 4, 6);
 
         Identifier element = registryRuneTab("element");
-        registryRune(element, "fire_element", new ElementRune(Element.FIRE), Text.translatable("rune.name.fire_element"), 1, 7);
-        registryRune(element, "air_element", new ElementRune(Element.AIR), Text.translatable("rune.name.air_element"), 2, 7);
-        registryRune(element, "earth_element", new ElementRune(Element.EARTH), Text.translatable("rune.name.earth_element"), 3, 7);
-        registryRune(element, "water_element", new ElementRune(Element.WATER), Text.translatable("rune.name.water_element"), 4, 7);
+        registryRune(element, "fire_element", new ElementRune(Elements.FIRE), Text.translatable("rune.name.fire_element"), 1, 7);
+        registryRune(element, "air_element", new ElementRune(Elements.AIR), Text.translatable("rune.name.air_element"), 2, 7);
+        registryRune(element, "earth_element", new ElementRune(Elements.EARTH), Text.translatable("rune.name.earth_element"), 3, 7);
+        registryRune(element, "water_element", new ElementRune(Elements.WATER), Text.translatable("rune.name.water_element"), 4, 7);
     }
 
     private static void registryRune(Identifier tab, String path, Rune rune, Text name, int xImageOffset, int yImageOffset) {

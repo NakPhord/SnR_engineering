@@ -9,6 +9,7 @@ import np_mods.snr_engineering.event.PlayerTickHandler;
 import np_mods.snr_engineering.network.ModPackets;
 import np_mods.snr_engineering.network.C2S.ItemSyncC2SPacket;
 import np_mods.snr_engineering.network.C2S.ManaC2SPacket;
+import np_mods.snr_engineering.registry.ModAttributes;
 import np_mods.snr_engineering.registry.ModBlocks;
 import np_mods.snr_engineering.registry.ModItems;
 import np_mods.snr_engineering.util.rune.Runes;
@@ -22,6 +23,8 @@ public class SnREngineering implements ModInitializer {
     @Override
     public void onInitialize() {
         new Runes();
+        new ModAttributes();
+        ModAttributes.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
         ModCommands.initialize();

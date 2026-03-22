@@ -2,6 +2,10 @@
   "death.attack.basic_spell_damage": "%1$s was disintegrated by magic",
 
   "attribute.name.generic.max_mana" : "Max Mana",
+  "attribute.name.generic.max_mana.air" : "Max Air Mana",
+  "attribute.name.generic.max_mana.earth" : "Max Earth Mana",
+  "attribute.name.generic.max_mana.fire" : "Max Fire Mana",
+  "attribute.name.generic.max_mana.water" : "Max Water Mana",
 
   "block.snr_engineering.rune_table": "Rune Table",
 
@@ -16,6 +20,7 @@
   "rune.name.empty": "Empty",
   "rune.name.start": "Start",
   "rune.name.delay": "Delay",
+  "rune.name.static_consumption": "Static",
   "rune.name.max_targets_amount": "Targets limit",
   "rune.name.border": "Border",
 

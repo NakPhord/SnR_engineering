@@ -4,6 +4,8 @@ import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.area.NoArea;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.element.Element;
+import np_mods.snr_engineering.spell.component.element.Elements;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
@@ -19,6 +21,7 @@ public class Spell implements ManaConsumable {
     List<Spell> childSpells = new ArrayList<>();
     SpellArea area = new NoArea();
 
+    Element element = Elements.NO_ELEMENT;
     ManaConsumptionType manaConsumptionType = ManaConsumptionType.DYNAMIC;
 
     int tickDelay = 0;
@@ -82,14 +85,14 @@ public class Spell implements ManaConsumable {
 
     private void spentPreCastMana(SpellOwner owner) {
         if (manaConsumptionType == ManaConsumptionType.STATIC)
-            this.spentMana(owner);
+            this.spentMana(element, owner);
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC)
-            area.spentMana(owner);
+            area.spentMana(element, owner);
     }
     private void spentMidCastMana(SpellOwner owner, int amount, SpellAction action) {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC) {
             for (int i = 0; i < amount; i++) {
-                action.spentMana(owner);
+                action.spentMana(element, owner);
             }
         }
     }
@@ -97,8 +100,12 @@ public class Spell implements ManaConsumable {
     @Override
     public double getManaCost() {
         double actionsManaCost = 0;
-        for (SpellAction action : actions)
-            actionsManaCost += action.getManaCost();
-        return (area.getManaCost() + Math.ceil(area.getMaxTargets() / 2.0) * actionsManaCost);
+        for (SpellAction action : actions) {
+            actionsManaCost += action.getStaticManaCost();
+        }
+        for (Spell spell : childSpells) {
+            actionsManaCost += spell.getManaCost();
+        }
+        return (area.getManaCost() + (double) ((area.getMaxTargets() + 1) / 2) * actionsManaCost);
     }
 }

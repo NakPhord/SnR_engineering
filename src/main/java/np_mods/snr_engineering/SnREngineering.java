@@ -8,7 +8,6 @@ import np_mods.snr_engineering.event.SpellTaskHandler;
 import np_mods.snr_engineering.event.PlayerTickHandler;
 import np_mods.snr_engineering.network.ModPackets;
 import np_mods.snr_engineering.network.C2S.ItemSyncC2SPacket;
-import np_mods.snr_engineering.network.C2S.ManaC2SPacket;
 import np_mods.snr_engineering.registry.ModAttributes;
 import np_mods.snr_engineering.registry.ModBlocks;
 import np_mods.snr_engineering.registry.ModItems;
@@ -35,7 +34,6 @@ public class SnREngineering implements ModInitializer {
     }
 
     public static void registerC2SPackets() {
-        ServerPlayNetworking.registerGlobalReceiver(ModPackets.MANA_CHANGE_ID, ManaC2SPacket::receive);
         ServerPlayNetworking.registerGlobalReceiver(ModPackets.ITEM_SYNC_ID, ItemSyncC2SPacket::receive);
     }
 }

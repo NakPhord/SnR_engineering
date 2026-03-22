@@ -6,6 +6,8 @@ import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.element.Element;
+import np_mods.snr_engineering.spell.component.element.Elements;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.cases.BlockTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -54,5 +56,10 @@ public class DirtPlaceAction extends SpellAction {
     @Override
     public double getManaCost() {
         return 5;
+    }
+
+    @Override
+    public void spentMana(Element element, SpellOwner owner) {
+        super.spentMana(Elements.EARTH, owner);
     }
 }

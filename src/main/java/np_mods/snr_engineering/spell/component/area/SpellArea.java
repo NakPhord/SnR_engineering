@@ -15,7 +15,7 @@ import java.util.*;
 public abstract class SpellArea extends RuneRepresentable implements Cloneable, ManaConsumable {
 
     protected static final int INSTANT = 0;
-    protected static final int INFINITE = -1;
+    public static final int INFINITE = Integer.MAX_VALUE / 2;
 
     protected int maxTargets, maxTargetsPerTick;
 

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class Element extends RuneRepresentable {
+public abstract class Element extends RuneRepresentable implements Cloneable{
 
     private final List<Element> weaknesses = new ArrayList<>();
 
@@ -16,5 +16,14 @@ public class Element extends RuneRepresentable {
 
     public List<Element> getWeaknesses() {
         return Collections.unmodifiableList(weaknesses);
+    }
+
+    public abstract String getId();
+
+    public abstract int getColor();
+
+    @Override
+    public Element clone() {
+        return this;
     }
 }

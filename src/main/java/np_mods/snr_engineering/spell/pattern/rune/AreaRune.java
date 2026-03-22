@@ -7,7 +7,7 @@ import org.joml.Vector2i;
 
 import java.util.HashMap;
 
-public class AreaRune extends Rune<SpellArea> implements Cloneable{
+public class AreaRune extends Rune<SpellArea>{
 
     private final HashMap<Vector2i, CompiledSpell> savedStates = new HashMap<>();
 
@@ -35,11 +35,5 @@ public class AreaRune extends Rune<SpellArea> implements Cloneable{
         savedStates.remove(direction);
 
        state.removeUnfinishedChildren();
-    }
-
-
-    @Override
-    public AreaRune clone() {
-        return (AreaRune) super.clone();
     }
 }

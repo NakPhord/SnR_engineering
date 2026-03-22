@@ -11,14 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CompiledSpell {
-    private static final int INFINITE = -1;
-
     private final Spell spell;
 
     private SpellTargetType targetType;
     private final List<DirectionModifier> directionModifiers;
     private final List<TargetPriority> targetPriorities;
-    private Element element;
     private int maxTargets, maxTargetsPerTick;
 
     public CompiledSpell() {
@@ -27,8 +24,8 @@ public class CompiledSpell {
         targetType = new SpellTargetType();
         directionModifiers = new ArrayList<>();
         targetPriorities = new ArrayList<>();
-        maxTargets = INFINITE;
-        maxTargetsPerTick = INFINITE;
+        maxTargets = SpellArea.INFINITE;
+        maxTargetsPerTick = SpellArea.INFINITE;
     }
     public CompiledSpell(CompiledSpell parentState) {
         spell = new Spell();
@@ -47,8 +44,8 @@ public class CompiledSpell {
     }
 
     public void addAction(SpellAction action, CompiledSpell successSpell) {
+        if(isStatic()) successSpell.getSpell().manaConsumptionType = ManaConsumptionType.POST_STATIC;
         action.setSuccessSpell(successSpell.getSpell());
-        action.setElement(element);
         spell.actions.add(action);
     }
     public void addActions(List<SpellAction> actions) {
@@ -56,6 +53,7 @@ public class CompiledSpell {
     }
 
     public void addChildSpell(Spell childSpell) {
+        if (isStatic()) childSpell.manaConsumptionType = ManaConsumptionType.POST_STATIC;
         spell.childSpells.add(childSpell);
     }
     public void removeUnfinishedChildren () {
@@ -101,7 +99,7 @@ public class CompiledSpell {
     }
 
     public void setElement(Element element) {
-        this.element = element;
+        spell.element = element;
     }
 
     public void addDelay(int delay) {

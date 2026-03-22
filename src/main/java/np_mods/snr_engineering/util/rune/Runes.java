@@ -17,8 +17,9 @@ import np_mods.snr_engineering.spell.pattern.rune.system.BorderRune;
 import np_mods.snr_engineering.spell.pattern.rune.system.EmptyRune;
 import np_mods.snr_engineering.spell.pattern.rune.system.StartRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.DelayRune;
-import np_mods.snr_engineering.spell.pattern.rune.technical.ElementRune;
+import np_mods.snr_engineering.spell.pattern.rune.ElementRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.MaxTargetsRune;
+import np_mods.snr_engineering.spell.pattern.rune.technical.StaticConsumptionRune;
 import np_mods.snr_engineering.util.Utils;
 import org.joml.Vector2i;
 
@@ -38,7 +39,7 @@ public class Runes {
         registryRune(technical, "empty", new EmptyRune(), Text.translatable("rune.name.empty"), 0, 0);
         EMPTY_DATA = runes.get(Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "empty")));
         registryRune(technical, "delay", new DelayRune(), Text.translatable("rune.name.delay"),2, 0);
-        //registry("technical", new StaticConsumptionRune(), 3, 0);
+        registryRune(technical, "static_consumption", new StaticConsumptionRune(), Text.translatable("rune.name.static_consumption"), 3, 0);
         registryRune(technical, "max_targets", new MaxTargetsRune(), Text.translatable("rune.name.max_targets_amount"),4, 0);
         registryRune(technical, "border", new BorderRune(), Text.translatable("rune.name.border"),5, 0);
         BORDER_DATA = runes.get(Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "border")));

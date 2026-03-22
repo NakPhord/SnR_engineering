@@ -15,6 +15,6 @@ public class StaticConsumptionRune extends Rune<RuneRepresentable> {
     @Override
     public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {
         state.changeToStatic();
-        pattern.proceedTile(state, direction, currentCell);
+        pattern.proceedTile(state, currentCell, direction);
     }
 }

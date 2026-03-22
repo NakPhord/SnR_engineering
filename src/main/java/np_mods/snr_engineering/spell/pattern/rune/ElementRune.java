@@ -1,9 +1,8 @@
-package np_mods.snr_engineering.spell.pattern.rune.technical;
+package np_mods.snr_engineering.spell.pattern.rune;
 
 import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
-import np_mods.snr_engineering.spell.pattern.rune.Rune;
 import org.joml.Vector2i;
 
 public class ElementRune extends Rune<Element> {

@@ -1,10 +1,11 @@
 package np_mods.snr_engineering.spell.component.owner.cases;
 
+import np_mods.snr_engineering.data.mana.ManaData;
+import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.data.EntityDataSaver;
-import np_mods.snr_engineering.data.ManaData;
 
 public class PlayerOwner implements SpellOwner {
 
@@ -16,7 +17,12 @@ public class PlayerOwner implements SpellOwner {
 
     @Override
     public boolean changeMana(double amount) {
-        return ManaData.changeMana(((EntityDataSaver) player.getEntity()), amount) == 0;
+        return new ManaData((EntityDataSaver) player.getEntity()).trySpentRegularMana(amount);
+    }
+
+    @Override
+    public boolean changeElementalMana(Element element, double amount) {
+        return new ManaData((EntityDataSaver) player.getEntity()).trySpentElementalMana(element, amount);
     }
 
     @Override

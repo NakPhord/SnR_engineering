@@ -35,6 +35,8 @@
   "rune.name.leftright": "Horizontal",
   "rune.name.updown": "Vertical",
   "rune.name.rhombus": "Rhombus",
+  "rune.name.random_updown": "Random Horizontal",
+  "rune.name.random_leftright": "Random Vertical",
 
   "rune.name.cubical_area": "Cube",
   "rune.name.ray_area": "Ray",
@@ -89,5 +91,6 @@
   "rune.parameter.degree": "Degree",
   "rune.parameter.amount": "Amount",
   "rune.parameter.ignore_y": "Ignore Y",
-  "rune.parameter.per_tick": "Per Tick"
+  "rune.parameter.per_tick": "Per Tick",
+  "rune.parameter.move_chance": "Chance"
 }

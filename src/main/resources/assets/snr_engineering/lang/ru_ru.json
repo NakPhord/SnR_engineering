@@ -1,6 +1,12 @@
 {
   "death.attack.basic_spell_damage": "%1$s был дезинтегрирован магией",
 
+  "attribute.name.generic.max_mana" : "Максимум маны",
+  "attribute.name.generic.max_mana.air" : "Максимум маны воздуха",
+  "attribute.name.generic.max_mana.earth" : "Максимум маны земли",
+  "attribute.name.generic.max_mana.fire" : "Максимум маны огня",
+  "attribute.name.generic.max_mana.water" : "Максимум маны воды",
+
   "block.snr_engineering.rune_table": "Рунный стол",
 
   "item.snr_engineering.spell_book": "Книга заклинаний",
@@ -29,6 +35,8 @@
   "rune.name.leftright": "Горизонталь",
   "rune.name.updown": "Вертикаль",
   "rune.name.rhombus": "Ромб",
+  "rune.name.random_updown": "Случайная горизонталь",
+  "rune.name.random_leftright": "Случайная вертикаль",
 
   "rune.name.cubical_area": "Куб",
   "rune.name.ray_area": "Луч",
@@ -83,5 +91,6 @@
   "rune.parameter.degree": "Градус",
   "rune.parameter.amount": "Количество",
   "rune.parameter.ignore_y": "Игнорировать Y",
-  "rune.parameter.per_tick": "За тик"
+  "rune.parameter.per_tick": "За тик",
+  "rune.parameter.move_chance": "Шанс"
 }

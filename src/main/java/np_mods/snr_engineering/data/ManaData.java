@@ -1,4 +1,4 @@
-package np_mods.snr_engineering.data.mana;
+package np_mods.snr_engineering.data;
 
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -8,7 +8,6 @@ import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.server.network.ServerPlayerEntity;
-import np_mods.snr_engineering.data.EntityDataSaver;
 import np_mods.snr_engineering.network.ModPackets;
 import np_mods.snr_engineering.registry.ModAttributes;
 import np_mods.snr_engineering.spell.component.element.Element;
@@ -19,7 +18,8 @@ import java.util.HashMap;
 import java.util.List;
 
 public class ManaData {
-    private static final Double CORRECT_ELEMENT_BONUS = 0.5, WRONG_ELEMENT_PENALTY = 2.0;
+    private static final double EPS = 0.0000001;
+    private static final double CORRECT_ELEMENT_BONUS = 0.5, WRONG_ELEMENT_PENALTY = 2.0;
 
     private final EntityDataSaver owner;
 
@@ -57,59 +57,44 @@ public class ManaData {
     }
     private static double getAttribute(EntityDataSaver player, EntityAttribute attribute) {
         EntityAttributeInstance instance = ((LivingEntity) player).getAttributeInstance(attribute);
-        return instance == null ? 1 : instance.getBaseValue();
+        return instance == null ? 1 : instance.getValue();
     }
 
     public void restoreMana(double amount) {
         List<ManaType> manaTypes = new ArrayList<>(elementalMana.values());
         manaTypes.add(regularMana);
 
-        tryChangeMana(manaTypes, amount);
+        changeMana(manaTypes, amount, 1);
+        save();
     }
     public boolean trySpentRegularMana(double amount) {
-        if (regularMana.mana >= amount) {
-            regularMana.mana -= amount;
-            save();
-            return true;
-        }
-
-        amount -= regularMana.mana;
-        regularMana.mana = 0.0;
-
-        return tryChangeMana(elementalMana.values().stream().toList(), -amount);
+        amount = -amount;
+        amount = changeMana(List.of(regularMana), amount, 1);
+        amount = changeMana(elementalMana.values().stream().toList(), amount, 1);
+        save();
+        return (Math.abs(amount) < EPS);
     }
-    public boolean trySpentElementalMana(Element element, Double amount) {
+    public boolean trySpentElementalMana(Element element, double amount) {
         ManaType thisElementMana = elementalMana.get(element);
         if (thisElementMana == null) throw new RuntimeException("Invalid Element in trySpentElementalMana");
 
-        if (thisElementMana.mana >= amount * CORRECT_ELEMENT_BONUS) {
-            thisElementMana.mana -= amount * CORRECT_ELEMENT_BONUS;
-            save();
-            return true;
-        }
-
-        amount -= thisElementMana.mana / CORRECT_ELEMENT_BONUS;
-        thisElementMana.mana = 0.0;
-
-        if (regularMana.mana >= amount) {
-            regularMana.mana -= amount;
-            save();
-            return true;
-        }
-
-        amount -= regularMana.mana;
-        regularMana.mana = 0.0;
-
-        return tryChangeMana(elementalMana.values().stream().toList(), -amount * WRONG_ELEMENT_PENALTY);
+        amount = -amount;
+        amount = changeMana(List.of(thisElementMana), amount, CORRECT_ELEMENT_BONUS);
+        amount = changeMana(List.of(regularMana), amount, 1);
+        amount = changeMana(elementalMana.values().stream().toList(), amount, WRONG_ELEMENT_PENALTY);
+        save();
+        return (Math.abs(amount) < EPS);
     }
 
-    private boolean tryChangeMana(List<ManaType> toChange, Double amount) {
+    private double changeMana(List<ManaType> toChange, double amount, double coeff) {
+        if (Math.abs(amount) < EPS || Math.abs(coeff) < EPS) return 0;
+
         List<ManaType> remainManaTypes = new ArrayList<>(toChange);
-        double remainAmount = amount;
+        double remainAmount = amount * coeff;
         double remainMaxMana = remainManaTypes.stream().mapToDouble(t -> t.maxMana).sum();
         double tempRemainMaxMana = remainMaxMana;
 
-        while (Math.abs(remainAmount) > 0.000001) {
+        while (Math.abs(remainAmount) > EPS && remainMaxMana > EPS) {
             List<ManaType> toRemove = new ArrayList<>();
             double remainCoeff = remainAmount / remainMaxMana;
             for (ManaType type : remainManaTypes) {
@@ -132,15 +117,9 @@ public class ManaData {
                 }
             }
             remainManaTypes.removeAll(toRemove);
-
-            if (remainMaxMana < 0.000001) {
-                save();
-                return false;
-            }
         }
 
-        save();
-        return true;
+        return remainAmount / coeff;
     }
 
     private void save() {

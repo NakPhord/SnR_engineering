@@ -6,7 +6,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.data.EntityDataSaver;
-import np_mods.snr_engineering.data.mana.ManaData;
+import np_mods.snr_engineering.data.ManaData;
 import np_mods.snr_engineering.spell.component.element.Element;
 
 import java.util.HashMap;

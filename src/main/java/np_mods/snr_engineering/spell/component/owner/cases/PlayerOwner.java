@@ -1,6 +1,6 @@
 package np_mods.snr_engineering.spell.component.owner.cases;
 
-import np_mods.snr_engineering.data.mana.ManaData;
+import np_mods.snr_engineering.data.ManaData;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;

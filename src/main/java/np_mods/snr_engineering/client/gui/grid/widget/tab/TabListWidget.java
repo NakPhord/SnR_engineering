@@ -36,7 +36,7 @@ public class TabListWidget implements Drawable, Widget {
         trueEdgeHeight = (int) Math.round(pixelCoeff * EDGE_HEIGHT);
         trueTabHeight = (int) Math.round(pixelCoeff * TAB_HEIGHT);
 
-        bottomY = y + trueEdgeHeight + tabsAmount * trueTabHeight;
+        bottomY = this.y + trueEdgeHeight + tabsAmount * trueTabHeight;
 
         tabs = new TabWidget[tabsAmount];
         for (int i = 0; i < tabsAmount; i++) {

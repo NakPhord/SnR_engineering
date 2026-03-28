@@ -5,8 +5,7 @@ import net.minecraft.command.argument.IdentifierArgumentType;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
-import np_mods.snr_engineering.data.EntityDataSaver;
-import np_mods.snr_engineering.data.OpenedRunesData;
+import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.util.rune.Runes;
 
 import java.util.HashSet;
@@ -45,14 +44,14 @@ public class RuneCommand {
     }
 
     private static void unlockRune(ServerPlayerEntity player, Identifier runeId) {
-        OpenedRunesData.unlockRunes((EntityDataSaver) player, new HashSet<>(List.of(runeId)));
+        CardinalComponents.OPENED_RUNES.get(player).addRunes(new HashSet<>(List.of(runeId)), player);
     }
 
     private static void unlockAllRunes(ServerPlayerEntity player) {
-        OpenedRunesData.unlockRunes((EntityDataSaver) player, new HashSet<>(Runes.getAllRunes()));
+        CardinalComponents.OPENED_RUNES.get(player).addRunes(new HashSet<>(Runes.getAllRunes()), player);
     }
 
     private static void resetRune(ServerPlayerEntity player) {
-        OpenedRunesData.resetRunes((EntityDataSaver) player);
+        CardinalComponents.OPENED_RUNES.get(player).resetRunes(player);
     }
 }

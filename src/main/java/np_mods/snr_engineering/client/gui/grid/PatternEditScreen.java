@@ -12,8 +12,7 @@ import np_mods.snr_engineering.client.gui.grid.widget.grid.RuneGridWidget;
 import np_mods.snr_engineering.client.gui.grid.widget.tab.TabListWidget;
 import np_mods.snr_engineering.client.gui.grid.widget.tab.TabWidget;
 import np_mods.snr_engineering.client.gui.rune_edit.RuneEditScreen;
-import np_mods.snr_engineering.data.EntityDataSaver;
-import np_mods.snr_engineering.data.OpenedRunesData;
+import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.system.StartRune;
 import np_mods.snr_engineering.util.rune.RuneData;
@@ -31,7 +30,7 @@ public class PatternEditScreen extends Screen {
 
     public PatternEditScreen(ClientPlayerEntity player, SpellPattern pattern) {
         super(Text.empty());
-        state = new PatternEditScreenState(OpenedRunesData.getOpenedRunes((EntityDataSaver) player));
+        state = new PatternEditScreenState(CardinalComponents.OPENED_RUNES.get(player).getOpenedRunes());
 
         this.pattern = pattern;
         pattern.resizeRuneGrid(ROW_SIZE, ROW_SIZE);

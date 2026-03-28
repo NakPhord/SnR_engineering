@@ -108,4 +108,19 @@ public class Spell implements ManaConsumable {
         }
         return (area.getManaCost() + (double) ((area.getMaxTargets() + 1) / 2) * actionsManaCost);
     }
+
+    public void printSpell() {
+        System.out.println(this);
+        System.out.println("Actions: {");
+        actions.forEach(d -> System.out.println("    " + d.getClass().getSimpleName()));
+        System.out.println("}");
+        System.out.println("ChildSpells: {");
+        childSpells.forEach(d -> System.out.println("    " + d));
+        System.out.println("}");
+        System.out.println("Area: " + area);
+        area.printParams();
+        System.out.println("Element: " + element);
+        System.out.println("ManaConsumption: " + manaConsumptionType);
+        System.out.println("Delay: " + tickDelay);
+    }
 }

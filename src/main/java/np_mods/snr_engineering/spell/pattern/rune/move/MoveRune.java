@@ -1,25 +1,23 @@
-package np_mods.snr_engineering.spell.pattern.rune;
+package np_mods.snr_engineering.spell.pattern.rune.move;
 
 import np_mods.snr_engineering.spell.CompiledSpell;
-import np_mods.snr_engineering.spell.component.RuneRepresentable;
+import np_mods.snr_engineering.spell.component.move.Move;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
+import np_mods.snr_engineering.spell.pattern.rune.Rune;
 import org.joml.Vector2i;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class DirectionRune extends Rune<RuneRepresentable> implements Cloneable{
+public class MoveRune extends Rune<Move>{
 
-    private List<Vector2i> directions;
-
-    public DirectionRune (List<Vector2i> directions) {
-        super(EMPTY_COMPONENT);
-        this.directions = directions;
+    public MoveRune(Move move) {
+        super(move.clone());
     }
 
     @Override
     public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {
-        List<Vector2i> directionsCopy = new ArrayList<>(directions);
+        List<Vector2i> directionsCopy = new ArrayList<>(component.getDirections());
         directionsCopy.remove(new Vector2i(-direction.x, -direction.y));
         if (directionsCopy.size() == 1) {
             pattern.proceedTile(state, currentCell, directionsCopy.get(0));
@@ -32,12 +30,5 @@ public class DirectionRune extends Rune<RuneRepresentable> implements Cloneable{
 
             state.removeUnfinishedChildren();
         }
-    }
-
-    @Override
-    public DirectionRune clone() {
-        DirectionRune clone = (DirectionRune) super.clone();
-        clone.directions = directions;
-        return clone;
     }
 }

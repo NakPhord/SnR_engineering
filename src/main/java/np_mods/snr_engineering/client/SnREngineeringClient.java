@@ -9,7 +9,6 @@ import np_mods.snr_engineering.network.ModPackets;
 import np_mods.snr_engineering.network.S2C.ItemSyncS2CPacket;
 import np_mods.snr_engineering.network.S2C.ManaSyncS2CPacket;
 import np_mods.snr_engineering.network.S2C.OpenRuneGridS2CPacket;
-import np_mods.snr_engineering.network.S2C.RunesSyncS2CPacket;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 
@@ -38,7 +37,6 @@ public class SnREngineeringClient implements ClientModInitializer {
     }
 
     public static void registerS2CPackets() {
-        ClientPlayNetworking.registerGlobalReceiver(ModPackets.RUNES_SYNC_ID, RunesSyncS2CPacket::receive);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.MANA_SYNC_ID, ManaSyncS2CPacket::receive);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.ITEM_SYNC_ID, ItemSyncS2CPacket::receive);
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.OPEN_RUNE_GRID_ID, OpenRuneGridS2CPacket::receive);

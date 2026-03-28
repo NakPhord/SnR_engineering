@@ -34,6 +34,6 @@ public class AreaRune extends Rune<SpellArea>{
         pattern.proceedTile(savedState, currentCell, direction);
         savedStates.remove(direction);
 
-       state.removeUnfinishedChildren();
+        state.removeUnfinishedChildren();
     }
 }

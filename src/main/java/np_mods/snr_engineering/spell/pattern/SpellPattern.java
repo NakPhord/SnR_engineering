@@ -11,6 +11,7 @@ import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 import np_mods.snr_engineering.spell.pattern.rune.*;
+import np_mods.snr_engineering.spell.pattern.rune.move.MoveRune;
 import np_mods.snr_engineering.util.Utils;
 import np_mods.snr_engineering.util.nbt.NbtHelper;
 import np_mods.snr_engineering.util.rune.RuneData;
@@ -68,7 +69,7 @@ public class SpellPattern {
 
     public Spell spellDerivation() {
         CompiledSpell state = new CompiledSpell();
-        if (getRune(start) instanceof DirectionRune || getRune(start) instanceof ActionRune) {
+        if (getRune(start) instanceof MoveRune || getRune(start) instanceof ActionRune) {
             proceedTile(state, start, new Vector2i(0, 0));
 
             state.removeUnfinishedChildren();

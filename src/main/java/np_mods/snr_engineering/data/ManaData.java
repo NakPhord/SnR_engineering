@@ -144,14 +144,14 @@ public class ManaData {
         elementalMana.forEach((e, t) -> map.put(e, t.mana / allMaxMana));
         return map;
     }
-}
 
-class ManaType {
-    double mana;
-    final double maxMana;
+    private static class ManaType {
+        double mana;
+        final double maxMana;
 
-    ManaType (double mana, double maxMana) {
-        this.mana = mana;
-        this.maxMana = maxMana;
+        ManaType (double mana, double maxMana) {
+            this.mana = mana;
+            this.maxMana = maxMana;
+        }
     }
 }

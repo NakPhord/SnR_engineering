@@ -37,6 +37,8 @@ public class Spell implements ManaConsumable {
         for (SpellTarget target : sourceTargets) cast(owner, target);
     }
     public void cast(SpellOwner owner, SpellTarget source){
+        printSpell();
+
         if (!source.isExist())
             return;
 

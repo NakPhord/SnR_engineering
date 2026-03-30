@@ -7,11 +7,13 @@ import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
 import np_mods.snr_engineering.spell.component.priority.TargetPriority;
 import np_mods.snr_engineering.spell.component.target.SpellTargetType;
+
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CompiledSpell {
-    private final Spell spell;
+public class CompiledSpell<T extends Spell> {
+    protected final T spell;
 
     private SpellTargetType targetType;
     private final List<DirectionModifier> directionModifiers;
@@ -19,7 +21,7 @@ public class CompiledSpell {
     private int maxTargets, maxTargetsPerTick;
 
     public CompiledSpell() {
-        spell = new Spell();
+        spell = (T) new Spell();
 
         targetType = new SpellTargetType();
         directionModifiers = new ArrayList<>();
@@ -28,7 +30,14 @@ public class CompiledSpell {
         maxTargetsPerTick = SpellArea.INFINITE;
     }
     public CompiledSpell(CompiledSpell parentState) {
-        spell = new Spell();
+        this(parentState, (Class<T>) Spell.class);
+    }
+    protected CompiledSpell(CompiledSpell parentState, Class<T> spellClass){
+        try {
+            spell = spellClass.getConstructor().newInstance();
+        } catch (NoSuchMethodException | InvocationTargetException | InstantiationException | IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
 
         spell.manaConsumptionType = parentState.spell.manaConsumptionType;
         spell.tickDelay = parentState.spell.tickDelay;
@@ -39,7 +48,7 @@ public class CompiledSpell {
         maxTargetsPerTick = parentState.maxTargetsPerTick;
     }
 
-    public Spell getSpell() {
+    public T getSpell() {
         return spell;
     }
 
@@ -48,7 +57,7 @@ public class CompiledSpell {
         action.setSuccessSpell(successSpell.getSpell());
         spell.actions.add(action);
     }
-    public void addActions(List<SpellAction> actions) {
+    private void addActions(List<SpellAction> actions) {
         spell.actions.addAll(actions);
     }
 

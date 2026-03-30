@@ -11,7 +11,7 @@ import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 import np_mods.snr_engineering.spell.pattern.rune.*;
-import np_mods.snr_engineering.spell.pattern.rune.move.MoveRune;
+import np_mods.snr_engineering.spell.pattern.rune.move.DefaultMoveRune;
 import np_mods.snr_engineering.util.Utils;
 import np_mods.snr_engineering.util.nbt.NbtHelper;
 import np_mods.snr_engineering.util.rune.RuneData;
@@ -20,7 +20,7 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
 public class SpellPattern {
-    private static final int MAX_BRANCH_DEPTH = 100;
+    private static final int MAX_BRANCH_DEPTH = 200;
     private int branch_depth = 0;
 
     private RuneData[][] runeGrid;
@@ -69,7 +69,7 @@ public class SpellPattern {
 
     public Spell spellDerivation() {
         CompiledSpell state = new CompiledSpell();
-        if (getRune(start) instanceof MoveRune || getRune(start) instanceof ActionRune) {
+        if (getRune(start) instanceof DefaultMoveRune || getRune(start) instanceof ActionRune) {
             proceedTile(state, start, new Vector2i(0, 0));
 
             state.removeUnfinishedChildren();

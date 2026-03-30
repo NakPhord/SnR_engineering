@@ -142,14 +142,14 @@ public class Utils {
         int z = (int) Math.floor(vec.z);
         return new BlockPos(x, y, z);
     }
-}
 
-class RelativeTarget {
-    public SpellTarget target;
-    public double distance;
+    private static class RelativeTarget {
+        public SpellTarget target;
+        public double distance;
 
-    public RelativeTarget(SpellTarget target, double distance) {
-        this.target = target;
-        this.distance = distance;
+        public RelativeTarget(SpellTarget target, double distance) {
+            this.target = target;
+            this.distance = distance;
+        }
     }
 }

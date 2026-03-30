@@ -1,7 +1,7 @@
 package np_mods.snr_engineering.spell.pattern.rune.move;
 
 import np_mods.snr_engineering.spell.CompiledSpell;
-import np_mods.snr_engineering.spell.component.move.Move;
+import np_mods.snr_engineering.spell.component.move.DefaultMove;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.Rune;
 import org.joml.Vector2i;
@@ -9,9 +9,9 @@ import org.joml.Vector2i;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MoveRune extends Rune<Move>{
+public class DefaultMoveRune extends Rune<DefaultMove> {
 
-    public MoveRune(Move move) {
+    public DefaultMoveRune(DefaultMove move) {
         super(move.clone());
     }
 

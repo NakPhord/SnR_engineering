@@ -35,8 +35,8 @@
   "rune.name.leftright": "Горизонталь",
   "rune.name.updown": "Вертикаль",
   "rune.name.rhombus": "Ромб",
-  "rune.name.random_updown": "Случайная горизонталь",
-  "rune.name.random_leftright": "Случайная вертикаль",
+  "rune.name.random_updown": "Случ. горизонталь",
+  "rune.name.random_leftright": "Случ. вертикаль",
 
   "rune.name.cubical_area": "Куб",
   "rune.name.ray_area": "Луч",

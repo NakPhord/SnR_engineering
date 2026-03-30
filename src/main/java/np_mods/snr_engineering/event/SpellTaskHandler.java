@@ -38,16 +38,16 @@ public class SpellTaskHandler implements ServerTickEvents.StartTick{
             runnable.run();
         } catch (RuntimeException ignored) {}
     }
-}
 
-class SpellTask {
-    protected SpellOwner owner;
-    protected Runnable runnable;
-    protected int tickDelay;
+    private static class SpellTask {
+        protected SpellOwner owner;
+        protected Runnable runnable;
+        protected int tickDelay;
 
-    protected SpellTask(SpellOwner owner, Runnable runnable, int tickDelay) {
-        this.owner = owner;
-        this.runnable = runnable;
-        this.tickDelay = tickDelay;
+        protected SpellTask(SpellOwner owner, Runnable runnable, int tickDelay) {
+            this.owner = owner;
+            this.runnable = runnable;
+            this.tickDelay = tickDelay;
+        }
     }
 }

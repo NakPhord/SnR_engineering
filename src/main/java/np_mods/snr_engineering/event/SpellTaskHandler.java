@@ -2,7 +2,6 @@ package np_mods.snr_engineering.event;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
-import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,11 +25,11 @@ public class SpellTaskHandler implements ServerTickEvents.StartTick{
         }
     }
 
-    public void addTask(SpellOwner owner, Runnable runnable, int tickDelay) {
+    public void addTask(Runnable runnable, int tickDelay) {
         if (tickDelay <= 0)
             handledRun(runnable);
         else
-            spellTasks.add(new SpellTask(owner, runnable, tickDelay));
+            spellTasks.add(new SpellTask(runnable, tickDelay));
     }
 
     private void handledRun(Runnable runnable) {
@@ -40,12 +39,10 @@ public class SpellTaskHandler implements ServerTickEvents.StartTick{
     }
 
     private static class SpellTask {
-        protected SpellOwner owner;
         protected Runnable runnable;
         protected int tickDelay;
 
-        protected SpellTask(SpellOwner owner, Runnable runnable, int tickDelay) {
-            this.owner = owner;
+        protected SpellTask(Runnable runnable, int tickDelay) {
             this.runnable = runnable;
             this.tickDelay = tickDelay;
         }

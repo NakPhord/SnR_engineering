@@ -2,6 +2,7 @@ package np_mods.snr_engineering.spell.component.area.cases;
 
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
@@ -31,7 +32,7 @@ public class CubicalArea extends SpellArea {
     }
 
     @Override
-    public double getManaCost() {
+    public double getManaCost(CastData castData) {
         return 10;
     }
 }

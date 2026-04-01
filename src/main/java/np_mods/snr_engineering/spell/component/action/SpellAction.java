@@ -1,5 +1,6 @@
 package np_mods.snr_engineering.spell.component.action;
 
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
@@ -16,11 +17,11 @@ public abstract class SpellAction extends RuneRepresentable implements Cloneable
         this.successSpell = successSpell;
     }
 
-    public void execute(SpellOwner owner, Set<SpellTarget> targets) {
-        Set<SpellTarget> successTargets = getSuccessTargets(owner, targets);
-        applyEffect(owner, successTargets);
+    public void execute(CastData castData, Set<SpellTarget> targets) {
+        Set<SpellTarget> successTargets = getSuccessTargets(castData.getOwner(), targets);
+        applyEffect(castData.getOwner(), successTargets);
         if (successSpell != null)
-            successSpell.massiveCast(owner, successTargets);
+            successSpell.massiveCast(castData, successTargets);
     }
 
     protected abstract void applyEffect(SpellOwner owner, Set<SpellTarget> targets);
@@ -31,7 +32,7 @@ public abstract class SpellAction extends RuneRepresentable implements Cloneable
         return (SpellAction) super.clone();
     }
 
-    public double getStaticManaCost() {
-        return getManaCost() + successSpell.getManaCost();
+    public double getStaticManaCost(CastData castData) {
+        return getManaCost(castData) + successSpell.getManaCost(castData);
     }
 }

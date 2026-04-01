@@ -1,22 +1,23 @@
 package np_mods.snr_engineering.spell.component.mana;
 
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.cases.NoElement;
-import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 
 public interface ManaConsumable {
 
-    double getManaCost();
+    double getManaCost(CastData data);
 
-    default void spentMana(Element element, SpellOwner owner) {
+    default void spentMana(Element element, CastData data) {
+        double manaCost = getManaCost(data);
         if (element instanceof NoElement) {
-            if (!owner.changeMana(getManaCost())) {
+            if (!data.getOwner().changeMana(manaCost)) {
                 throw new RuntimeException("Mana is ended");
             }
             return;
         }
 
-        if (!owner.changeElementalMana(element, getManaCost())) {
+        if (!data.getOwner().changeElementalMana(element, manaCost)) {
             throw new RuntimeException("Mana is ended");
         }
     }

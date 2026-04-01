@@ -1,6 +1,7 @@
 package np_mods.snr_engineering.spell.component.area.cases;
 
 import net.minecraft.text.Text;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -31,7 +32,7 @@ public class RayCastArea extends SpellArea{
     }
 
     @Override
-    public double getManaCost() {
+    public double getManaCost(CastData castData) {
         return 5;
     }
 }

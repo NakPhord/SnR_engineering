@@ -5,6 +5,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.registry.SpellDamageTypes;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
@@ -45,7 +46,7 @@ public class DamageAction extends SpellAction {
     }
 
     @Override
-    public double getManaCost() {
+    public double getManaCost(CastData castData) {
         return 5;
     }
 }

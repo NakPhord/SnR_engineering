@@ -2,6 +2,7 @@ package np_mods.snr_engineering.spell.component.action.cases;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
@@ -42,7 +43,7 @@ public class HealAction extends SpellAction {
     }
 
     @Override
-    public double getManaCost() {
+    public double getManaCost(CastData castData) {
         return 10;
     }
 }

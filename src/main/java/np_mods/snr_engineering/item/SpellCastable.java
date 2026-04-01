@@ -4,6 +4,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
 import np_mods.snr_engineering.SnREngineering;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.owner.cases.PlayerOwner;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
@@ -21,9 +22,8 @@ public interface SpellCastable {
         PlayerOwner owner = new PlayerOwner(initialTarget);
         initialTarget.setDefaultDirection();
         SnREngineering.TASK_HANDLER.addTask(
-                owner,
                 () -> pattern.spellDerivation().cast(
-                        owner,
+                        new CastData(owner),
                         initialTarget
                 ),
                 0

@@ -8,7 +8,6 @@ import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
-import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.*;
@@ -30,19 +29,19 @@ public class Spell implements ManaConsumable {
         return !(area instanceof NoArea);
     }
 
-    public void massiveCast(SpellOwner owner, Set<SpellTarget> sourceTargets) {
+    public void massiveCast(CastData castData, Set<SpellTarget> sourceTargets) {
         castCount++;
         if (castCount >= MAX_CAST_COUNT)
             return;
-        for (SpellTarget target : sourceTargets) cast(owner, target);
+        for (SpellTarget target : sourceTargets) cast(castData, target);
     }
-    public void cast(SpellOwner owner, SpellTarget source){
+    public void cast(CastData castData, SpellTarget source){
         printSpell();
 
         if (!source.isExist())
             return;
 
-        spentPreCastMana(owner);
+        spentPreCastMana(castData);
 
         SpellArea area = this.area.clone();
         area.applyToSource(source);
@@ -51,14 +50,13 @@ public class Spell implements ManaConsumable {
         for (int tick = 0; tick <= area.getDuration(); tick++) {
             final int finalTick = tick;
             SnREngineering.TASK_HANDLER.addTask(
-                    owner,
-                    () -> processCastTick(owner, source, area, usedTargets, finalTick),
+                    () -> processCastTick(castData, source, area, usedTargets, finalTick),
                     finalTick
             );
         }
     }
 
-    private void processCastTick(SpellOwner owner, SpellTarget source, SpellArea area, Set<SpellTarget> usedTargets, int tick){
+    private void processCastTick(CastData castData, SpellTarget source, SpellArea area, Set<SpellTarget> usedTargets, int tick){
         Set<SpellTarget> targets = new HashSet<>(area.getTargets(source, tick));
 
         targets.removeAll(usedTargets);
@@ -68,47 +66,45 @@ public class Spell implements ManaConsumable {
         targets.forEach(SpellTarget::normalizeDirection);
 
         for (SpellAction action : actions) {
-            spentMidCastMana(owner, targets.size(), action);
+            spentMidCastMana(castData, targets.size(), action);
 
             SnREngineering.TASK_HANDLER.addTask(
-                    owner,
-                    () -> action.execute(owner, targets),
+                    () -> action.execute(castData, targets),
                     tickDelay
             );
         }
         for (Spell spell : childSpells) {
             SnREngineering.TASK_HANDLER.addTask(
-                    owner,
-                    () -> spell.massiveCast(owner, targets),
+                    () -> spell.massiveCast(castData, targets),
                     tickDelay
             );
         }
     }
 
-    private void spentPreCastMana(SpellOwner owner) {
+    private void spentPreCastMana(CastData castData) {
         if (manaConsumptionType == ManaConsumptionType.STATIC)
-            this.spentMana(element, owner);
+            this.spentMana(element, castData);
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC)
-            area.spentMana(element, owner);
+            area.spentMana(element, castData);
     }
-    private void spentMidCastMana(SpellOwner owner, int amount, SpellAction action) {
+    private void spentMidCastMana(CastData castData, int amount, SpellAction action) {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC) {
             for (int i = 0; i < amount; i++) {
-                action.spentMana(element, owner);
+                action.spentMana(element, castData);
             }
         }
     }
 
     @Override
-    public double getManaCost() {
+    public double getManaCost(CastData castData) {
         double actionsManaCost = 0;
         for (SpellAction action : actions) {
-            actionsManaCost += action.getStaticManaCost();
+            actionsManaCost += action.getStaticManaCost(castData);
         }
         for (Spell spell : childSpells) {
-            actionsManaCost += spell.getManaCost();
+            actionsManaCost += spell.getManaCost(castData);
         }
-        return (area.getManaCost() + (double) ((area.getMaxTargets() + 1) / 2) * actionsManaCost);
+        return (area.getManaCost(castData) + (double) ((area.getMaxTargets() + 1) / 2) * actionsManaCost);
     }
 
     public void printSpell() {

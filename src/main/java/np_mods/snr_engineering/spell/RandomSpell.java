@@ -1,6 +1,5 @@
 package np_mods.snr_engineering.spell;
 
-import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.ArrayList;
@@ -16,7 +15,7 @@ public class RandomSpell extends Spell{
     }
 
     @Override
-    public void cast(SpellOwner owner, SpellTarget source) {
+    public void cast(CastData data, SpellTarget source) {
         List<Spell> childSpellsCopy = new ArrayList<>(childSpells);
         childSpells = new ArrayList<>();
 
@@ -31,7 +30,7 @@ public class RandomSpell extends Spell{
             }
         }
 
-        super.cast(owner, source);
+        super.cast(data, source);
 
         childSpells = childSpellsCopy;
     }

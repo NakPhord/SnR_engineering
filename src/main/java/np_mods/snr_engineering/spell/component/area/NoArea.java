@@ -1,5 +1,6 @@
 package np_mods.snr_engineering.spell.component.area;
 
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.HashSet;
@@ -23,7 +24,7 @@ public class NoArea extends SpellArea{
     }
 
     @Override
-    public double getManaCost() {
+    public double getManaCost(CastData castData) {
         return 0;
     }
 }

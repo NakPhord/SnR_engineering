@@ -1,14 +1,10 @@
 package np_mods.snr_engineering.data;
 
-import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.PacketByteBuf;
-import net.minecraft.server.network.ServerPlayerEntity;
-import np_mods.snr_engineering.network.ModPackets;
+import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.registry.ModAttributes;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;
@@ -21,24 +17,21 @@ public class ManaData {
     private static final double EPS = 0.0000001;
     private static final double CORRECT_ELEMENT_BONUS = 0.5, WRONG_ELEMENT_PENALTY = 2.0;
 
-    private final EntityDataSaver owner;
+    private final Entity owner;
 
     private final double allMaxMana;
     private final ManaType regularMana;
     private final HashMap<Element, ManaType> elementalMana = new HashMap<>();
 
-    public ManaData(EntityDataSaver player) {
-        this.owner = player;
-
-        NbtCompound nbt = player.getPersistentData();
-
-        double regularMana = Double.isNaN(nbt.getDouble("mana")) ? 0 : nbt.getDouble("mana");
+    public ManaData(Entity owner) {
+        this.owner = owner;
+        double regularMana = CardinalComponents.getMana(owner, Elements.NO_ELEMENT);
         double regularMaxMana = 0;
-        allMaxMana = getAttribute(player, ModAttributes.GENERIC_MAX_MANA);
+        allMaxMana = getAttribute(owner, ModAttributes.GENERIC_MAX_MANA);
 
         for (Element element : Elements.getElements()) {
-            double elementMana = Double.isNaN(nbt.getDouble("mana." + element.getId())) ? 0 : nbt.getDouble("mana." + element.getId());
-            double elementMaxMana = getAttribute(player, ModAttributes.getElementalAttribute(element));
+            double elementMana = CardinalComponents.getMana(owner, element);
+            double elementMaxMana = getAttribute(owner, ModAttributes.getElementalAttribute(element));
             if (elementMana > elementMaxMana) elementMana = elementMaxMana;
             elementalMana.put(element, new ManaType(elementMana, elementMaxMana));
         }
@@ -46,7 +39,8 @@ public class ManaData {
         double sumMaxElementalMana = elementalMana.values().stream().mapToDouble(t -> t.maxMana).sum();
         if (sumMaxElementalMana > allMaxMana) {
             for (Element element : elementalMana.keySet()) {
-                elementalMana.computeIfPresent(element, (k, previous) -> new ManaType(previous.mana, previous.maxMana * (allMaxMana / sumMaxElementalMana)));
+                elementalMana.computeIfPresent(element, (k, previous)
+                        -> new ManaType(Math.max(previous.mana, previous.maxMana * (allMaxMana / sumMaxElementalMana)), previous.maxMana * (allMaxMana / sumMaxElementalMana)));
             }
         } else {
             regularMaxMana = allMaxMana - sumMaxElementalMana;
@@ -55,9 +49,12 @@ public class ManaData {
         if (regularMana > regularMaxMana) regularMana = regularMaxMana;
         this.regularMana = new ManaType(regularMana, regularMaxMana);
     }
-    private static double getAttribute(EntityDataSaver player, EntityAttribute attribute) {
-        EntityAttributeInstance instance = ((LivingEntity) player).getAttributeInstance(attribute);
-        return instance == null ? 1 : instance.getValue();
+    private static double getAttribute(Entity entity, EntityAttribute attribute) {
+        if (entity instanceof LivingEntity livingEntity) {
+            EntityAttributeInstance instance = livingEntity.getAttributeInstance(attribute);
+            return instance == null ? 1 : instance.getValue();
+        }
+        return 0;
     }
 
     public void restoreMana(double amount) {
@@ -123,17 +120,10 @@ public class ManaData {
     }
 
     private void save() {
-        NbtCompound nbt = owner.getPersistentData();
-        PacketByteBuf buf = PacketByteBufs.create();
-
-        nbt.putDouble("mana", regularMana.mana);
-        buf.writeDouble(regularMana.mana);
+        CardinalComponents.setMana(owner, Elements.NO_ELEMENT, regularMana.mana);
         for (Element element : Elements.getElements()) {
-            nbt.putDouble("mana." + element.getId(), elementalMana.get(element).mana);
-            buf.writeDouble(elementalMana.get(element).mana);
+            CardinalComponents.setMana(owner, element, elementalMana.get(element).mana);
         }
-
-        ServerPlayNetworking.send((ServerPlayerEntity) owner, ModPackets.MANA_SYNC_ID, buf);
     }
 
     public double getAllManaPercentage() {

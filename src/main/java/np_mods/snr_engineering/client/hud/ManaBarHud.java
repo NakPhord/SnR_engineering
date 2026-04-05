@@ -5,7 +5,6 @@ import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.data.EntityDataSaver;
 import np_mods.snr_engineering.data.ManaData;
 import np_mods.snr_engineering.spell.component.element.Element;
 
@@ -32,7 +31,7 @@ public class ManaBarHud {
         int rectHeight = barHeight / 20 * 7;
         int maxRectWidth = barWidth / 83 * 58;
 
-        ManaData data = new ManaData((EntityDataSaver) client.player);
+        ManaData data = new ManaData(client.player);
         int rectWidth = (int) Math.round(maxRectWidth * data.getAllManaPercentage());
 
         drawContext.drawTexture(MANA_LINE, rectX, rectY, 0, 0, rectWidth, rectHeight, maxRectWidth, rectHeight);

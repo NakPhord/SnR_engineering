@@ -3,7 +3,6 @@ package np_mods.snr_engineering.event;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
-import np_mods.snr_engineering.data.EntityDataSaver;
 import np_mods.snr_engineering.data.ManaData;
 
 public class PlayerTickHandler implements ServerTickEvents.StartTick {
@@ -16,7 +15,7 @@ public class PlayerTickHandler implements ServerTickEvents.StartTick {
             return;
 
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-            new ManaData((EntityDataSaver) player).restoreMana(100);
+            new ManaData(player).restoreMana(100);
         }
     }
 }

@@ -31,7 +31,12 @@
   },
   "custom": {
     "cardinal-components": [
-      "snr_engineering:opened_runes"
+      "snr_engineering:opened_runes",
+      "snr_engineering:no_element",
+      "snr_engineering:fire",
+      "snr_engineering:water",
+      "snr_engineering:earth",
+      "snr_engineering:air"
     ]
   }
 }

@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 
 public class OpenedRunesComponent implements PlayerComponent, AutoSyncedComponent {
 
-    public Set<Long> rawIds = new HashSet<>(List.of(
+    private Set<Long> rawIds = new HashSet<>(List.of(
             Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "start")),
             Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "empty"))
     ));

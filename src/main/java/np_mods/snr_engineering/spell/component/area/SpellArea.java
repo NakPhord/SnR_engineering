@@ -44,9 +44,6 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
     public Vec3d getDirection() {
         return direction;
     }
-    public void setDirection(Vec3d direction) {
-        this.direction = direction;
-    }
 
     public int getMaxTargets() {
         return maxTargets;

@@ -78,6 +78,10 @@
   "rune.name.earth_element": "Земля",
   "rune.name.water_element": "Вода",
 
+  "rune.name.health_percent_condition": "Процент ОЗ",
+  "rune.name.mana_percent_condition": "Процент ОМ",
+  "rune.name.count_condition": "Счётчик",
+
 
   "rune.parameter.delay": "Задержка",
   "rune.parameter.damage": "Кол-во урона",
@@ -92,5 +96,7 @@
   "rune.parameter.amount": "Количество",
   "rune.parameter.ignore_y": "Игнорировать Y",
   "rune.parameter.per_tick": "За тик",
-  "rune.parameter.move_chance": "Шанс"
+  "rune.parameter.move_chance": "Шанс",
+  "rune.parameter.percent": "Процент",
+  "rune.parameter.greater": "Больше чем"
 }

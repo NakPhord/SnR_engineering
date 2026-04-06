@@ -5,6 +5,9 @@ import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.action.cases.*;
 import np_mods.snr_engineering.spell.component.area.cases.*;
+import np_mods.snr_engineering.spell.component.condition.cases.CountCondition;
+import np_mods.snr_engineering.spell.component.condition.cases.HealthPercentCondition;
+import np_mods.snr_engineering.spell.component.condition.cases.ManaPercentCondition;
 import np_mods.snr_engineering.spell.component.direction.cases.*;
 import np_mods.snr_engineering.spell.component.element.Elements;
 import np_mods.snr_engineering.spell.component.move.DefaultMove;
@@ -108,6 +111,11 @@ public class Runes {
         registryRune(element, "air_element", new ElementRune(Elements.AIR), Text.translatable("rune.name.air_element"), 2, 7);
         registryRune(element, "earth_element", new ElementRune(Elements.EARTH), Text.translatable("rune.name.earth_element"), 3, 7);
         registryRune(element, "water_element", new ElementRune(Elements.WATER), Text.translatable("rune.name.water_element"), 4, 7);
+
+        Identifier condition = registryRuneTab("condition");
+        registryRune(condition, "health_percent_condition", new ConditionRune(new HealthPercentCondition()), Text.translatable("rune.name.health_percent_condition"), 1, 8);
+        registryRune(condition, "mana_percent_condition", new ConditionRune(new ManaPercentCondition()), Text.translatable("rune.name.mana_percent_condition"), 2, 8);
+        registryRune(condition, "count_condition", new ConditionRune(new CountCondition()), Text.translatable("rune.name.count_condition"), 3, 8);
     }
 
     private static void registryRune(Identifier tab, String path, Rune rune, Text name, int xImageOffset, int yImageOffset) {

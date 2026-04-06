@@ -78,6 +78,10 @@
   "rune.name.earth_element": "Earth",
   "rune.name.water_element": "Water",
 
+  "rune.name.health_percent_condition": "HP percent",
+  "rune.name.mana_percent_condition": "MP percent",
+  "rune.name.count_condition": "Counter",
+
 
   "rune.parameter.delay": "Delay",
   "rune.parameter.damage": "Damage amount",
@@ -92,5 +96,7 @@
   "rune.parameter.amount": "Amount",
   "rune.parameter.ignore_y": "Ignore Y",
   "rune.parameter.per_tick": "Per Tick",
-  "rune.parameter.move_chance": "Chance"
+  "rune.parameter.move_chance": "Chance",
+  "rune.parameter.percent": "Percent",
+  "rune.parameter.greater": "Greater than"
 }

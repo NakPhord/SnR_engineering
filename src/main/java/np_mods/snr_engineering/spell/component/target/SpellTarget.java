@@ -16,16 +16,11 @@ public abstract class SpellTarget implements Cloneable{
     public Vec3d getDirection() {
         return Utils.copyVec3d(direction);
     }
+
     public void setDirection(Vec3d direction) {
-        this.direction = direction;
+        this.direction = Utils.copyVec3d(direction);
     }
     public abstract void setDefaultDirection();
-    public void addDirection(Vec3d anotherDirection) {
-        direction = direction.add(anotherDirection);
-    }
-    public void normalizeDirection() {
-        direction.normalize();
-    }
 
     public abstract BlockPos getBlockPos();
     public abstract Vec3d getPos();

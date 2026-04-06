@@ -9,6 +9,9 @@ import np_mods.snr_engineering.spell.component.owner.cases.PlayerOwner;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
 
+import java.util.HashSet;
+import java.util.List;
+
 public interface SpellCastable {
 
     int CAST_COOLDOWN = 5;
@@ -22,9 +25,9 @@ public interface SpellCastable {
         PlayerOwner owner = new PlayerOwner(initialTarget);
         initialTarget.setDefaultDirection();
         SnREngineering.TASK_HANDLER.addTask(
-                () -> pattern.spellDerivation().cast(
+                () -> pattern.spellDerivation().massiveCast(
                         new CastData(owner),
-                        initialTarget
+                        new HashSet<>(List.of(initialTarget))
                 ),
                 0
         );

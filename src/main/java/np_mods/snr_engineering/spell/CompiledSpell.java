@@ -2,6 +2,7 @@ package np_mods.snr_engineering.spell;
 
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
+import np_mods.snr_engineering.spell.component.condition.SpellCondition;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
@@ -41,6 +42,7 @@ public class CompiledSpell<T extends Spell> {
 
         spell.manaConsumptionType = parentState.spell.manaConsumptionType;
         spell.tickDelay = parentState.spell.tickDelay;
+        spell.conditions = new ArrayList<>(parentState.spell.conditions);
         directionModifiers = new ArrayList<>(parentState.directionModifiers);
         targetPriorities = new ArrayList<>(parentState.targetPriorities);
         targetType = parentState.targetType.clone();
@@ -105,6 +107,10 @@ public class CompiledSpell<T extends Spell> {
 
     public void addTargetPriority(TargetPriority priority) {
         targetPriorities.add(priority);
+    }
+
+    public void addCondition(SpellCondition condition) {
+        spell.conditions.add(condition);
     }
 
     public void setElement(Element element) {

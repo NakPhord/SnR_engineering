@@ -4,6 +4,7 @@ import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.area.NoArea;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.condition.SpellCondition;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
@@ -20,6 +21,8 @@ public class Spell implements ManaConsumable {
     List<Spell> childSpells = new ArrayList<>();
     SpellArea area = new NoArea();
 
+    List<SpellCondition> conditions = new ArrayList<>();
+
     Element element = Elements.NO_ELEMENT;
     ManaConsumptionType manaConsumptionType = ManaConsumptionType.DYNAMIC;
 
@@ -31,17 +34,20 @@ public class Spell implements ManaConsumable {
 
     public void massiveCast(CastData castData, Set<SpellTarget> sourceTargets) {
         castCount++;
-        if (castCount >= MAX_CAST_COUNT)
-            return;
-        for (SpellTarget target : sourceTargets) cast(castData, target);
-    }
-    public void cast(CastData castData, SpellTarget source){
-        printSpell();
+        if (castCount >= MAX_CAST_COUNT) return;
 
+        for (SpellTarget target : sourceTargets) {
+            for (SpellCondition condition : conditions) {
+                if (!condition.isMet(castData, target)) return;
+            }
+            cast(castData, target);
+        }
+    }
+    protected void cast(CastData castData, SpellTarget source){
         if (!source.isExist())
             return;
 
-        spentPreCastMana(castData);
+        spendPreCastMana(castData);
 
         SpellArea area = this.area.clone();
         area.applyToSource(source);
@@ -62,11 +68,10 @@ public class Spell implements ManaConsumable {
         targets.removeAll(usedTargets);
         usedTargets.addAll(targets);
 
-        targets.forEach(t -> t.addDirection(area.getDirection()));
-        targets.forEach(SpellTarget::normalizeDirection);
+        targets.forEach(t -> t.setDirection(area.getDirection()));
 
         for (SpellAction action : actions) {
-            spentMidCastMana(castData, targets.size(), action);
+            spendMidCastMana(castData, targets.size(), action);
 
             SnREngineering.TASK_HANDLER.addTask(
                     () -> action.execute(castData, targets),
@@ -81,13 +86,13 @@ public class Spell implements ManaConsumable {
         }
     }
 
-    private void spentPreCastMana(CastData castData) {
+    private void spendPreCastMana(CastData castData) {
         if (manaConsumptionType == ManaConsumptionType.STATIC)
             this.spentMana(element, castData);
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC)
             area.spentMana(element, castData);
     }
-    private void spentMidCastMana(CastData castData, int amount, SpellAction action) {
+    private void spendMidCastMana(CastData castData, int amount, SpellAction action) {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC) {
             for (int i = 0; i < amount; i++) {
                 action.spentMana(element, castData);

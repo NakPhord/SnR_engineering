@@ -16,12 +16,12 @@ public class PlayerOwner implements SpellOwner {
 
     @Override
     public boolean changeMana(double amount) {
-        return new ManaData(player.getEntity()).trySpentRegularMana(amount);
+        return new ManaData(player.getEntity()).trySpendRegularMana(amount);
     }
 
     @Override
     public boolean changeElementalMana(Element element, double amount) {
-        return new ManaData(player.getEntity()).trySpentElementalMana(element, amount);
+        return new ManaData(player.getEntity()).trySpendElementalMana(element, amount);
     }
 
     @Override

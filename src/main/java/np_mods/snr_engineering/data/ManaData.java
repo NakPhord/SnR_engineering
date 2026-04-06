@@ -64,14 +64,14 @@ public class ManaData {
         changeMana(manaTypes, amount, 1);
         save();
     }
-    public boolean trySpentRegularMana(double amount) {
+    public boolean trySpendRegularMana(double amount) {
         amount = -amount;
         amount = changeMana(List.of(regularMana), amount, 1);
         amount = changeMana(elementalMana.values().stream().toList(), amount, 1);
         save();
         return (Math.abs(amount) < EPS);
     }
-    public boolean trySpentElementalMana(Element element, double amount) {
+    public boolean trySpendElementalMana(Element element, double amount) {
         ManaType thisElementMana = elementalMana.get(element);
         if (thisElementMana == null) throw new RuntimeException("Invalid Element in trySpentElementalMana");
 

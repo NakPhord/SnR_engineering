@@ -20,7 +20,6 @@ public class RandomSpell extends Spell{
         childSpells = new ArrayList<>();
 
         double rand = Math.random();
-        System.out.println(rand);
         double currentProbabilitySum = 0.0;
         for (int i = 0; i < childSpellsProbabilities.size(); i++) {
             currentProbabilitySum += childSpellsProbabilities.get(i);

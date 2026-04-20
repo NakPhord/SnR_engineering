@@ -1,4 +1,4 @@
-package np_mods.snr_engineering.event;
+package np_mods.snr_engineering.handler;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;

@@ -6,6 +6,7 @@
   "attribute.name.generic.max_mana.earth" : "Max Earth Mana",
   "attribute.name.generic.max_mana.fire" : "Max Fire Mana",
   "attribute.name.generic.max_mana.water" : "Max Water Mana",
+  "attribute.name.generic.max_passive_spells" : "Max Passive Spells",
 
   "block.snr_engineering.rune_table": "Rune Table",
 
@@ -14,8 +15,6 @@
 
   "itemGroup.snr_engineering": "SnR Engineering",
 
-  "controls.open_spell_grid": "Open Spell Grid",
-
 
   "rune.name.empty": "Empty",
   "rune.name.start": "Start",
@@ -23,6 +22,7 @@
   "rune.name.static_consumption": "Static",
   "rune.name.max_targets_amount": "Targets limit",
   "rune.name.border": "Border",
+  "rune.name.passive": "Passive",
 
   "rune.name.right": "Right",
   "rune.name.down": "Down",

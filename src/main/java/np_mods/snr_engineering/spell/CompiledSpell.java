@@ -129,6 +129,10 @@ public class CompiledSpell<T extends Spell> {
         return manaType == ManaConsumptionType.STATIC || manaType == ManaConsumptionType.POST_STATIC;
     }
 
+    public void makePassive() {
+        spell.isPassive = true;
+    }
+
     public void setMaxTargets(int maxTargets, boolean isPerTick) {
         if (isPerTick)
             maxTargetsPerTick = maxTargets;

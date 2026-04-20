@@ -6,6 +6,7 @@
   "attribute.name.generic.max_mana.earth" : "Максимум маны земли",
   "attribute.name.generic.max_mana.fire" : "Максимум маны огня",
   "attribute.name.generic.max_mana.water" : "Максимум маны воды",
+  "attribute.name.generic.max_passive_spells" : "Максимум пассивных заклинаний",
 
   "block.snr_engineering.rune_table": "Рунный стол",
 
@@ -14,8 +15,6 @@
 
   "itemGroup.snr_engineering": "ЗиР Инженерия",
 
-  "controls.open_spell_grid": "Открыть сетку заклинаний",
-
 
   "rune.name.empty": "Пусто",
   "rune.name.start": "Начало",
@@ -23,6 +22,7 @@
   "rune.name.static_consumption": "Статическое",
   "rune.name.max_targets_amount": "Предел целей",
   "rune.name.border": "Граница",
+  "rune.name.passive": "Пассивное",
 
   "rune.name.right": "Вправо",
   "rune.name.down": "Вниз",

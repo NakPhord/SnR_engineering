@@ -26,6 +26,7 @@ import np_mods.snr_engineering.spell.pattern.rune.system.StartRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.DelayRune;
 import np_mods.snr_engineering.spell.pattern.rune.ElementRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.MaxTargetsRune;
+import np_mods.snr_engineering.spell.pattern.rune.technical.PassiveRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.StaticConsumptionRune;
 import np_mods.snr_engineering.util.Utils;
 import org.joml.Vector2i;
@@ -50,6 +51,8 @@ public class Runes {
         registryRune(technical, "max_targets", new MaxTargetsRune(), Text.translatable("rune.name.max_targets_amount"),4, 0);
         registryRune(technical, "border", new BorderRune(), Text.translatable("rune.name.border"),5, 0);
         BORDER_DATA = runes.get(Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "border")));
+        registryRune(technical, "passive", new PassiveRune(), Text.translatable("rune.name.passive"),6, 0);
+
 
         Identifier directional = registryRuneTab("directional");
         registryRune(directional, "right", new DefaultMoveRune(new DefaultMove(List.of(new Vector2i(1, 0)))), Text.translatable("rune.name.right"),1, 1);

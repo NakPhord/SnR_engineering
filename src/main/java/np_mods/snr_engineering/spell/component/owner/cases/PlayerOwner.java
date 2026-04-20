@@ -25,6 +25,11 @@ public class PlayerOwner implements SpellOwner {
     }
 
     @Override
+    public int getMaxPassiveSpells() {
+        return 3;
+    }
+
+    @Override
     public SpellTarget getTarget() {
         return player;
     }
@@ -34,5 +39,10 @@ public class PlayerOwner implements SpellOwner {
         if (!(obj instanceof PlayerOwner))
             return false;
         return player.equals(((PlayerOwner) obj).player);
+    }
+
+    @Override
+    public int hashCode() {
+        return player.hashCode();
     }
 }

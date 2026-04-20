@@ -5,8 +5,10 @@ import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 public interface SpellOwner {
 
+    SpellTarget getTarget();
+
     boolean changeMana(double amount);
     boolean changeElementalMana(Element element, double amount);
 
-    SpellTarget getTarget();
+    int getMaxPassiveSpells();
 }

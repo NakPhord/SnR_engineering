@@ -1,6 +1,7 @@
 package np_mods.snr_engineering.spell;
 
 import np_mods.snr_engineering.SnREngineering;
+import np_mods.snr_engineering.exception.OutOfManaException;
 import np_mods.snr_engineering.spell.component.area.NoArea;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
@@ -21,6 +22,8 @@ public class Spell implements ManaConsumable {
     List<Spell> childSpells = new ArrayList<>();
     SpellArea area = new NoArea();
 
+    boolean isPassive = false;
+
     List<SpellCondition> conditions = new ArrayList<>();
 
     Element element = Elements.NO_ELEMENT;
@@ -28,24 +31,36 @@ public class Spell implements ManaConsumable {
 
     int tickDelay = 0;
 
-    public boolean isComplete() {
+    boolean isComplete() {
         return !(area instanceof NoArea);
+    }
+    public boolean isConditionsMet(CastData castData, SpellTarget source) {
+        for (SpellCondition condition : conditions) {
+            if (!condition.isMet(castData, source)) return false;
+        }
+        return true;
+    }
+    public List<SpellCondition> getConditions() {
+        return new ArrayList<>(conditions);
     }
 
     public void massiveCast(CastData castData, Set<SpellTarget> sourceTargets) {
         castCount++;
         if (castCount >= MAX_CAST_COUNT) return;
-
-        for (SpellTarget target : sourceTargets) {
-            for (SpellCondition condition : conditions) {
-                if (!condition.isMet(castData, target)) return;
-            }
-            cast(castData, target);
-        }
+        try {
+            for (SpellTarget target : sourceTargets) cast(castData, target);
+        } catch (OutOfManaException ignored) {}
     }
     protected void cast(CastData castData, SpellTarget source){
         if (!source.isExist())
             return;
+
+        if (!isConditionsMet(castData, source)) {
+            if (isPassive) {
+                SnREngineering.PASSIVE_SPELL_HANDLER.addTask(this, castData, source);
+            }
+            return;
+        }
 
         spendPreCastMana(castData);
 
@@ -55,8 +70,12 @@ public class Spell implements ManaConsumable {
         Set<SpellTarget> usedTargets = new HashSet<>();
         for (int tick = 0; tick <= area.getDuration(); tick++) {
             final int finalTick = tick;
-            SnREngineering.TASK_HANDLER.addTask(
-                    () -> processCastTick(castData, source, area, usedTargets, finalTick),
+            SnREngineering.SPELL_HANDLER.addTask(
+                    () -> {
+                        try {
+                            processCastTick(castData, source, area, usedTargets, finalTick);
+                        } catch (OutOfManaException ignored) {}
+                    },
                     finalTick
             );
         }
@@ -73,13 +92,13 @@ public class Spell implements ManaConsumable {
         for (SpellAction action : actions) {
             spendMidCastMana(castData, targets.size(), action);
 
-            SnREngineering.TASK_HANDLER.addTask(
+            SnREngineering.SPELL_HANDLER.addTask(
                     () -> action.execute(castData, targets),
                     tickDelay
             );
         }
         for (Spell spell : childSpells) {
-            SnREngineering.TASK_HANDLER.addTask(
+            SnREngineering.SPELL_HANDLER.addTask(
                     () -> spell.massiveCast(castData, targets),
                     tickDelay
             );

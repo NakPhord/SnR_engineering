@@ -19,6 +19,7 @@ import java.util.Map;
 public class ModAttributes {
 
     public static final EntityAttribute GENERIC_MAX_MANA = register("generic.max_mana", new ClampedEntityAttribute("attribute.name.generic.max_mana", 100, 1, 1000000)).setTracked(true);
+    public static final EntityAttribute GENERIC_MAX_PASSIVE_SPELLS = register("generic.max_passive_spells", new ClampedEntityAttribute("attribute.name.generic.max_passive_spells", 3, 1, 100)).setTracked(true);
     private static final Map<Element, EntityAttribute> elementalMaxManaData = new HashMap<>();
 
     private static EntityAttribute register(String id, EntityAttribute attribute) {
@@ -45,6 +46,7 @@ public class ModAttributes {
 
             builderAttributes.set(builder, new HashMap((Map<EntityAttribute, EntityAttributeInstance>) originalAttributes.get(playerContainer)));
             builder.add(ModAttributes.GENERIC_MAX_MANA, 100);
+            builder.add(ModAttributes.GENERIC_MAX_PASSIVE_SPELLS, 3);
             elementalMaxManaData.values().forEach(v -> builder.add(v, 0));
 
             DEFAULT_ATTRIBUTE_REGISTRY.replace(EntityType.PLAYER, builder.build());

@@ -19,7 +19,7 @@ public class BlockTarget extends SpellTarget {
     }
 
     @Override
-    public void setDefaultDirection() {
+    protected void setDefaultDirection() {
     }
 
     public BlockPos getBlockPos() {

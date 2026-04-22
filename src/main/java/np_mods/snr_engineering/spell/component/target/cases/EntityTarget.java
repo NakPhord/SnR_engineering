@@ -23,7 +23,7 @@ public class EntityTarget extends SpellTarget {
     }
 
     @Override
-    public void setDefaultDirection() {
+    protected void setDefaultDirection() {
         direction = entity.getRotationVecClient();
     }
 

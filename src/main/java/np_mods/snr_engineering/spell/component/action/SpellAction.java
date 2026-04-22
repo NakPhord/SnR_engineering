@@ -21,7 +21,7 @@ public abstract class SpellAction extends RuneRepresentable implements Cloneable
         Set<SpellTarget> successTargets = getSuccessTargets(castData.getOwner(), targets);
         applyEffect(castData.getOwner(), successTargets);
         if (successSpell != null)
-            successSpell.massiveCast(castData, successTargets);
+            successSpell.preCast(castData, successTargets);
     }
 
     protected abstract void applyEffect(SpellOwner owner, Set<SpellTarget> targets);

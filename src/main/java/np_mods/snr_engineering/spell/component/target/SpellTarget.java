@@ -7,20 +7,20 @@ import np_mods.snr_engineering.util.Utils;
 
 public abstract class SpellTarget implements Cloneable{
 
-    protected Vec3d direction;
+    protected Vec3d direction = null;
 
-    public SpellTarget(){
-        direction = new Vec3d(0, 0, 0);
-    }
+    public SpellTarget(){}
 
     public Vec3d getDirection() {
+        if (direction == null)
+            setDefaultDirection();
         return Utils.copyVec3d(direction);
     }
 
     public void setDirection(Vec3d direction) {
         this.direction = Utils.copyVec3d(direction);
     }
-    public abstract void setDefaultDirection();
+    protected abstract void setDefaultDirection();
 
     public abstract BlockPos getBlockPos();
     public abstract Vec3d getPos();

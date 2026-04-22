@@ -16,7 +16,7 @@ import java.util.List;
 public class CompiledSpell<T extends Spell> {
     protected final T spell;
 
-    private SpellTargetType targetType;
+    private final SpellTargetType targetType;
     private final List<DirectionModifier> directionModifiers;
     private final List<TargetPriority> targetPriorities;
     private int maxTargets, maxTargetsPerTick;
@@ -92,17 +92,17 @@ public class CompiledSpell<T extends Spell> {
         spell.area = area;
     }
 
-    private void resetTargetType() {
-        targetType = new SpellTargetType();
-    }
     public void mergeTargetType(SpellTargetType type) {
         targetType.merge(type);
+        updateTargetTypes();
     }
 
     public void addDirectionModifier(DirectionModifier modifier) {
-        modifier.setType(targetType);
         directionModifiers.add(modifier);
-        resetTargetType();
+        updateTargetTypes();
+    }
+    private void updateTargetTypes() {
+        directionModifiers.forEach(m -> m.setType(targetType));
     }
 
     public void addTargetPriority(TargetPriority priority) {

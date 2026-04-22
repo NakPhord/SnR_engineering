@@ -23,9 +23,8 @@ public interface SpellCastable {
 
         PlayerTarget initialTarget = new PlayerTarget(user);
         PlayerOwner owner = new PlayerOwner(initialTarget);
-        initialTarget.setDefaultDirection();
         SnREngineering.SPELL_HANDLER.addTask(
-                () -> pattern.spellDerivation().massiveCast(
+                () -> pattern.spellDerivation().preCast(
                         new CastData(owner),
                         new HashSet<>(List.of(initialTarget))
                 ),

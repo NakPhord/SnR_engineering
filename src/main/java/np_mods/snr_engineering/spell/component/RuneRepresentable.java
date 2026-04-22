@@ -8,14 +8,23 @@ import java.util.List;
 
 public class RuneRepresentable implements Cloneable {
 
+    private <T> void addNotNull(List<T> list, T element) {
+        if (element != null) list.add(element);
+    }
+
     public List<SpellParameter> getParameters() {
         try {
             List<SpellParameter> params = new ArrayList<>();
             for (Field field : this.getClass().getDeclaredFields()) {
                 field.setAccessible(true);
-                Object param = field.get(this);
-                if (param instanceof SpellParameter<?>) {
-                    params.add((SpellParameter<?>) param);
+                Object object = field.get(this);
+                if (object instanceof SpellParameter<?> parameter) {
+                    addNotNull(params, parameter);
+                }
+                if (object instanceof SpellParameter<?>[] parameters) {
+                    for (SpellParameter<?> parameter : parameters) {
+                        addNotNull(params, parameter);
+                    }
                 }
             }
             return params;
@@ -31,11 +40,18 @@ public class RuneRepresentable implements Cloneable {
 
             for (Field field : this.getClass().getDeclaredFields()) {
                 field.setAccessible(true);
-                Object param = field.get(this);
-                if (param instanceof SpellParameter<?>) {
-                    field.set(clone, ((SpellParameter<?>) param).clone());
-                    SpellParameter cloneParam = ((SpellParameter) field.get(clone));
-                    cloneParam.setValue(((SpellParameter<?>) param).getValue());
+                Object object = field.get(this);
+                if (object instanceof SpellParameter<?> parameter) {
+                    field.set(clone, parameter.clone());
+                }
+                if (object instanceof SpellParameter<?>[] parameters) {
+                    SpellParameter<?>[] cloneParameters = new SpellParameter[parameters.length];
+                    for (int i = 0; i < parameters.length; i++) {
+                        if (parameters[i] != null) {
+                            cloneParameters[i] = parameters[i].clone();
+                        }
+                    }
+                    field.set(clone, cloneParameters);
                 }
             }
 

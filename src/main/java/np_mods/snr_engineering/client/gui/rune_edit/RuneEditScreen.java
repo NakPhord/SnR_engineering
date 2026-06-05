@@ -6,10 +6,10 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.gui.GuiUtils;
-import np_mods.snr_engineering.client.gui.grid.PatternEditScreen;
+import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreen;
 import np_mods.snr_engineering.client.gui.rune_edit.widget.ParameterWidget;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
-import np_mods.snr_engineering.util.rune.RuneData;
+import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 
 
 public class RuneEditScreen extends Screen {
@@ -34,6 +34,7 @@ public class RuneEditScreen extends Screen {
     @Override
     protected void init() {
         super.init();
+
         int pixelHeight = 35;
         int pixelWidth = 77;
 
@@ -98,7 +99,7 @@ public class RuneEditScreen extends Screen {
     @Override
     public void close() {
         if (client != null) {
-            this.client.setScreen(parent);
+            client.setScreen(parent);
         }
     }
 }

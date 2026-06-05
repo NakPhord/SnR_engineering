@@ -48,27 +48,22 @@ public class Spell implements ManaConsumable {
     public void preCast(CastData castData, Set<SpellTarget> sourceTargets) {
         castCount++;
         if (castCount >= MAX_CAST_COUNT) return;
-        for (SpellTarget source : sourceTargets) {
-            if (!source.isExist())
-                return;
 
-            if (!isConditionsMet(castData, source)) {
-                if (isPassive) {
-                    spendPreCastMana(castData);
-                    SnREngineering.PASSIVE_SPELL_HANDLER.addTask(this, castData, source);
-                }
-                return;
+        for (SpellTarget source : sourceTargets) {
+            if (!source.isExist()) return;
+
+            if (isConditionsMet(castData, source)) {
+                try { spendPreCastMana(castData); } catch (OutOfManaException ignored) { return; }
+                midCast(castData, source);
             } else {
-                try {
-                    spendPreCastMana(castData);
-                } catch (OutOfManaException ignored) {
-                    return;
-                }
+                if (!isPassive) return;
+                try { spendPreCastMana(castData); } catch (OutOfManaException ignored) { return; }
+                SnREngineering.PASSIVE_SPELL_HANDLER.addTask(this, castData, source);
+                return;
             }
-            cast(castData, source);
         }
     }
-    public void cast(CastData castData, SpellTarget source) {
+    public void midCast(CastData castData, SpellTarget source) {
         SpellArea area = this.area.clone();
         area.applyToSource(source);
 
@@ -78,7 +73,7 @@ public class Spell implements ManaConsumable {
             SnREngineering.SPELL_HANDLER.addTask(
                     () -> {
                         try {
-                            castTick(castData, source, area, usedTargets, finalTick);
+                            midCastTick(castData, source, area, usedTargets, finalTick);
                         } catch (OutOfManaException ignored) {
                         }
                     },
@@ -86,7 +81,7 @@ public class Spell implements ManaConsumable {
             );
         }
     }
-    private void castTick(CastData castData, SpellTarget source, SpellArea area, Set<SpellTarget> usedTargets, int tick) {
+    private void midCastTick(CastData castData, SpellTarget source, SpellArea area, Set<SpellTarget> usedTargets, int tick) {
         Set<SpellTarget> targets = new HashSet<>(area.getTargets(source, tick));
 
         targets.removeAll(usedTargets);
@@ -142,7 +137,7 @@ public class Spell implements ManaConsumable {
         actions.forEach(d -> System.out.println("    " + d.getClass().getSimpleName()));
         System.out.println("}");
         System.out.println("ChildSpells: {");
-        childSpells.forEach(d -> System.out.println("    " + d));
+        childSpells.forEach(Spell::printSpell);
         System.out.println("}");
         System.out.println("Area: " + area);
         area.printParams();

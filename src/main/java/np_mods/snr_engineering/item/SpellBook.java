@@ -1,5 +1,6 @@
 package np_mods.snr_engineering.item;
 
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -9,8 +10,8 @@ import net.minecraft.world.World;
 
 public class SpellBook extends Item implements SpellCastable{
 
-    public SpellBook(Settings settings) {
-        super(settings);
+    public SpellBook() {
+        super(new FabricItemSettings().maxCount(1));
     }
 
     @Override

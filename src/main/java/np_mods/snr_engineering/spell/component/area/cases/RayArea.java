@@ -31,9 +31,9 @@ public class RayArea extends SpellArea {
         Set<SpellTarget> targetList = new HashSet<>();
 
         double width = this.width.getValue();
-        int segments_amount = (int) Math.ceil(range.getValue() / width);
+        int segmentsAmount = (int) Math.ceil(range.getValue() / width);
 
-        for (int i = 0; i < segments_amount; i++) {
+        for (int i = 0; i < segmentsAmount; i++) {
             start = start.add(direction.normalize().multiply(width));
             targetList.addAll(Utils.getTargetsInBox(targetType, Box.of(start, width, width, width), world));
         }

@@ -6,7 +6,7 @@ import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.registry.CardinalComponents;
-import np_mods.snr_engineering.util.rune.Runes;
+import np_mods.snr_engineering.spell.pattern.rune.Runes;
 
 import java.util.HashSet;
 import java.util.List;

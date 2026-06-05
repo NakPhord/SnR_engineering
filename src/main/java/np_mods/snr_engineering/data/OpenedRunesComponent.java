@@ -5,11 +5,10 @@ import dev.onyxstudios.cca.api.v3.entity.PlayerComponent;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
-import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.util.Utils;
 import np_mods.snr_engineering.util.nbt.NbtHelper;
-import np_mods.snr_engineering.util.rune.Runes;
+import np_mods.snr_engineering.spell.pattern.rune.Runes;
 
 import java.util.HashSet;
 import java.util.List;
@@ -19,8 +18,8 @@ import java.util.stream.Collectors;
 public class OpenedRunesComponent implements PlayerComponent, AutoSyncedComponent {
 
     private Set<Long> rawIds = new HashSet<>(List.of(
-            Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "start")),
-            Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "empty"))
+            Utils.longFromIdentifier(Runes.START_DATA.getIdentifier()),
+            Utils.longFromIdentifier(Runes.EMPTY_DATA.getIdentifier())
     ));
 
     public void addRunes(Set<Identifier> runesIdentifiers, ServerPlayerEntity player) {
@@ -31,8 +30,9 @@ public class OpenedRunesComponent implements PlayerComponent, AutoSyncedComponen
 
     public void resetRunes(ServerPlayerEntity player) {
         rawIds = new HashSet<>(List.of(
-                Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "start")),
-                Utils.longFromIdentifier(new Identifier(SnREngineering.MOD_ID, "empty"))
+                Utils.longFromIdentifier(Runes.START_DATA.getIdentifier()),
+                Utils.longFromIdentifier(Runes.EMPTY_DATA.getIdentifier()),
+                Utils.longFromIdentifier(Runes.EXIT_DATA.getIdentifier())
         ));
         CardinalComponents.OPENED_RUNES.sync(player);
     }
@@ -43,16 +43,15 @@ public class OpenedRunesComponent implements PlayerComponent, AutoSyncedComponen
 
     @Override
     public void readFromNbt(NbtCompound nbtCompound) {
-        NbtHelper helper = new NbtHelper(nbtCompound, "opened_runes");
-        helper.get();
+        NbtHelper helper = new NbtHelper(nbtCompound, "opened_runes", NbtHelper.Mode.READ);
         rawIds = helper.readLongSet();
     }
 
     @Override
     public void writeToNbt(NbtCompound nbtCompound) {
-        NbtHelper helper = new NbtHelper(nbtCompound, "opened_runes");
+        NbtHelper helper = new NbtHelper(nbtCompound, "opened_runes", NbtHelper.Mode.WRITE);
         helper.writeLongSet(rawIds);
-        helper.put();
+        helper.save();
     }
 
     @Override

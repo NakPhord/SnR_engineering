@@ -19,7 +19,7 @@ public class PassiveSpellHandler implements ServerTickEvents.StartTick{
         for (List<PassiveSpellTask> ownerTasks : ownersTasks.values()) {
             for (PassiveSpellTask task : ownerTasks) {
                 if (task.spell.isConditionsMet(task.data, task.source)) {
-                    task.spell.cast(task.data, task.source);
+                    task.spell.midCast(task.data, task.source);
                     tasksToRemove.add(task);
                 }
             }

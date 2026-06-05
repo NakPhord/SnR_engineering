@@ -18,7 +18,7 @@ public class MoveDownDirection extends DirectionModifier {
         double max_angle = (Math.PI / 2) - Math.atan2(y, xz_plane);
 
         double angle = degree.getValue() / 180 * Math.PI;
-        if (angle > max_angle) return new Vec3d(0, 1, 0);
+        if (angle > max_angle) return new Vec3d(0, -1, 0);
 
         double sin = Math.sin(angle);
         double cos = Math.cos(angle);

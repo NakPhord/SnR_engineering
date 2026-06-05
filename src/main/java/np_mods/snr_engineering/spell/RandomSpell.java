@@ -15,7 +15,7 @@ public class RandomSpell extends Spell{
     }
 
     @Override
-    public void cast(CastData data, SpellTarget source) {
+    public void midCast(CastData data, SpellTarget source) {
         List<Spell> childSpellsCopy = new ArrayList<>(childSpells);
         childSpells = new ArrayList<>();
 
@@ -29,7 +29,7 @@ public class RandomSpell extends Spell{
             }
         }
 
-        super.cast(data, source);
+        super.midCast(data, source);
 
         childSpells = childSpellsCopy;
     }

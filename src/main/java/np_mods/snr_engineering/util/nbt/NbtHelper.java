@@ -19,29 +19,28 @@ public class NbtHelper {
     private final NbtCompound nbt;
     private final String key;
 
-    public NbtHelper(NbtCompound nbt, String key) {
+    public NbtHelper(NbtCompound nbt, String key, Mode mode) {
         this.nbt = nbt;
         this.key = key;
+
+        switch (mode) {
+            case READ:
+                if (nbt.contains(key))
+                    nbtBytes = byteArrayToList(nbt.getByteArray(key));
+                break;
+            case WRITE:
+                break;
+            case APPEND:
+                if (nbt.contains(key))
+                    nbtBytes = byteArrayToList(nbt.getByteArray(key));
+                pointer = nbtBytes.size();
+        }
     }
 
     public boolean hasntKey() {
         return !nbt.contains(key);
     }
 
-    public void clear() {
-        nbtBytes = new ArrayList<>();
-        pointer = 0;
-    }
-
-    public void append() {
-        if (nbt.contains(key))
-            nbtBytes = byteArrayToList(nbt.getByteArray(key));
-        pointer = nbtBytes.size();
-    }
-    public void get() {
-        if (nbt.contains(key))
-            nbtBytes = byteArrayToList(nbt.getByteArray(key));
-    }
     private static List<Byte> byteArrayToList(byte[] array) {
         List<Byte> list = new ArrayList<>();
         for (int i = 0; i < array.length; i++) {
@@ -49,7 +48,8 @@ public class NbtHelper {
         }
         return list;
     }
-    public void put() {
+
+    public void save() {
         nbt.putByteArray(key, nbtBytes);
     }
 
@@ -123,5 +123,9 @@ public class NbtHelper {
             array.add(readLong());
         }
         return array;
+    }
+
+    public enum Mode {
+        READ, WRITE, APPEND
     }
 }

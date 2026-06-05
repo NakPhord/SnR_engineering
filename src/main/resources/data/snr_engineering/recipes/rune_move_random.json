@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PDE",
+    "DLD",
+    "EDP"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "E": {
+      "item": "minecraft:dispenser"
+    }
+  },
+  "result": {
+    "item": "snr_engineering:rune_move_random"
+  }
+}

@@ -20,16 +20,16 @@ public class ManaBarHud {
         if (client == null)
             return;
 
-        int offset = (int) (MinecraftClient.getInstance().getWindow().getHeight() * 0.04);
+        int offset = (int) (MinecraftClient.getInstance().getWindow().getScaledHeight() * 0.04);
 
-        int barHeight = (offset / 20 + 1) * 20;
+        int barHeight = (offset / 10 + 1) * 20;
         int barWidth = barHeight / 20 * 83;
 
         int rectX = offset + barWidth / 83 * 22;
         int rectY = offset + barHeight / 20 * 5;
 
-        int rectHeight = barHeight / 20 * 7;
         int maxRectWidth = barWidth / 83 * 58;
+        int rectHeight = barHeight / 20 * 7;
 
         ManaData data = new ManaData(client.player);
         int rectWidth = (int) Math.round(maxRectWidth * data.getAllManaPercentage());

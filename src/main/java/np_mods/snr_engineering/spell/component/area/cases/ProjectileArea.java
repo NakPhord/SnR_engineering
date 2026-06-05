@@ -30,8 +30,14 @@ public class ProjectileArea extends SpellArea {
     protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
         Vec3d offset = direction.normalize().multiply(speed.getValue()).multiply(tick);
 
-        double width = this.width.getValue() - 1;
-        Set<SpellTarget> targetList = new HashSet<>(Utils.getTargetsInBox(targetType, Box.of(start.add(offset), width, width, width), world));
+        double width = Math.max(this.width.getValue() - 1, 0.1);
+        Vec3d widthVec =  direction.normalize().multiply(width / 2);
+        int segmentsAmount = (int) Math.ceil(speed.getValue() / width * 2);
+        Set<SpellTarget> targetList = new HashSet<>();
+
+        for (int i = 0; i < segmentsAmount; i++) {
+            targetList.addAll(Utils.getTargetsInBox(targetType, Box.of(start.add(offset).add(widthVec.multiply(i)), width, width, width), world));
+        }
 
         if (!affectOnOrigin.getValue())
             targetList.remove(origin);

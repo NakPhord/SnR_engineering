@@ -7,10 +7,11 @@ import np_mods.snr_engineering.command.ModCommands;
 import np_mods.snr_engineering.handler.PassiveSpellHandler;
 import np_mods.snr_engineering.handler.SpellHandler;
 import np_mods.snr_engineering.handler.PlayerTickHandler;
+import np_mods.snr_engineering.network.C2S.*;
 import np_mods.snr_engineering.network.ModPackets;
-import np_mods.snr_engineering.network.C2S.ItemSyncC2SPacket;
 import np_mods.snr_engineering.registry.*;
-import np_mods.snr_engineering.util.rune.Runes;
+import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.util.MacroUtils;
 
 public class SnREngineering implements ModInitializer {
 
@@ -22,6 +23,10 @@ public class SnREngineering implements ModInitializer {
     @Override
     public void onInitialize() {
         new Runes();
+        for (long id : MacroUtils.getAllIds()) {
+            MacroUtils.MacroParameters parameters = MacroUtils.loadFromFile(id);
+            Runes.registryMacroRune(id, parameters.name(), parameters.pattern());
+        }
         ModAttributes.initialize();
         ModItems.initialize();
         ModBlocks.initialize();
@@ -36,6 +41,10 @@ public class SnREngineering implements ModInitializer {
     }
 
     public static void registerC2SPackets() {
-        ServerPlayNetworking.registerGlobalReceiver(ModPackets.ITEM_SYNC_ID, ItemSyncC2SPacket::receive);
+        ServerPlayNetworking.registerGlobalReceiver(ModPackets.ITEM_SYNC, ItemSyncC2SPacket::receive);
+        ServerPlayNetworking.registerGlobalReceiver(ModPackets.SYNC_MACRO, SyncMacroRunesC2SPacket::receive);
+        ServerPlayNetworking.registerGlobalReceiver(ModPackets.REGISTRY_MACRO, RegistryMacroRuneC2SPacket::receive);
+        ServerPlayNetworking.registerGlobalReceiver(ModPackets.SAVE_MACRO, SaveMacroRuneC2SPacket::receive);
+        ServerPlayNetworking.registerGlobalReceiver(ModPackets.OPEN_MACRO_RUNE, OpenMacroRuneC2SPacket::receive);
     }
 }

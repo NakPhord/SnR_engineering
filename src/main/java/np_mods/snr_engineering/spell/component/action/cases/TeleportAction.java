@@ -4,6 +4,7 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.Vec3d;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -15,7 +16,7 @@ import java.util.Set;
 public class TeleportAction extends SpellAction {
 
     @Override
-    public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
+    public void applyEffect(SpellOwner owner, Element element,Vec3d direction,  Set<SpellTarget> targets) {
         for (SpellTarget target : targets) {
             LivingEntity livingEntity = (LivingEntity) ((LivingEntityTarget) owner.getTarget()).getEntity();
 
@@ -38,6 +39,9 @@ public class TeleportAction extends SpellAction {
 
     @Override
     public double getManaCost(CastData castData) {
-        return 10;
+        if (castData.getTarget() != null) {
+            return castData.getOwner().getTarget().getPos().subtract(castData.getTarget().getPos()).length();
+        }
+        return 0;
     }
 }

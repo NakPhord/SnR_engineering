@@ -9,9 +9,7 @@ import np_mods.snr_engineering.registry.ModAttributes;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import java.util.*;
 
 public class ManaData {
     private static final double EPS = 0.0000001;
@@ -35,12 +33,11 @@ public class ManaData {
             if (elementMana > elementMaxMana) elementMana = elementMaxMana;
             elementalMana.put(element, new ManaType(elementMana, elementMaxMana));
         }
-
         double sumMaxElementalMana = elementalMana.values().stream().mapToDouble(t -> t.maxMana).sum();
         if (sumMaxElementalMana > allMaxMana) {
             for (Element element : elementalMana.keySet()) {
                 elementalMana.computeIfPresent(element, (k, previous)
-                        -> new ManaType(Math.max(previous.mana, previous.maxMana * (allMaxMana / sumMaxElementalMana)), previous.maxMana * (allMaxMana / sumMaxElementalMana)));
+                        -> new ManaType(Math.min(previous.mana, previous.maxMana * (allMaxMana / sumMaxElementalMana)), previous.maxMana * (allMaxMana / sumMaxElementalMana)));
             }
         } else {
             regularMaxMana = allMaxMana - sumMaxElementalMana;
@@ -135,13 +132,27 @@ public class ManaData {
         return map;
     }
 
-    private static class ManaType {
+    public ManaType getRegularManaType() {
+        return regularMana;
+    }
+    public Set<ManaType> getElementalManaTypes() {
+        return new HashSet<>(elementalMana.values());
+    }
+
+    public static class ManaType {
         double mana;
         final double maxMana;
 
         ManaType (double mana, double maxMana) {
             this.mana = mana;
             this.maxMana = maxMana;
+        }
+
+        public double getMaxMana() {
+            return maxMana;
+        }
+        public double getMana() {
+            return mana;
         }
     }
 }

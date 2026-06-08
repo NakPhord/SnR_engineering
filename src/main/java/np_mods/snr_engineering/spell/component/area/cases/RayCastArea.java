@@ -32,7 +32,7 @@ public class RayCastArea extends SpellArea{
     }
 
     @Override
-    public double getManaCost(CastData castData) {
-        return 5;
+    protected double getSelfManaCost(CastData data) {
+        return 0.05 * range.getValue();
     }
 }

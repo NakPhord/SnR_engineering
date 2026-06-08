@@ -29,7 +29,7 @@ public class BooleanParameterWidget extends ParameterWidget{
             context.drawTexture(checkmark, (int) (getX() + 9 * pixelCoeff), (int) (getY() + 0 * pixelCoeff), 0, 0, checkmarkSize, checkmarkSize, checkmarkSize, checkmarkSize);
         }
 
-        GuiUtils.drawTextInBox(context, textRenderer, parameter.getName(), (int) (getX() + 21 * pixelCoeff), (int) (getY() + 1 * pixelCoeff), (int) (49 * pixelCoeff), (int) (10 * pixelCoeff), 0x591800, false);
+        GuiUtils.drawTextInBox(context, textRenderer, parameter.getName(), (int) (getX() + 21 * pixelCoeff), (int) (getY() + 1 * pixelCoeff), (int) (49 * pixelCoeff), (int) (10 * pixelCoeff), 0x591800, new GuiUtils.TextSettings());
     }
 
     @Override

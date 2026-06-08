@@ -1,8 +1,10 @@
 package np_mods.snr_engineering.spell.component.action;
 
+import net.minecraft.util.math.Vec3d;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
+import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -17,14 +19,14 @@ public abstract class SpellAction extends RuneRepresentable implements Cloneable
         this.successSpell = successSpell;
     }
 
-    public void execute(CastData castData, Set<SpellTarget> targets) {
+    public void execute(CastData castData, Element element, Vec3d direction, Set<SpellTarget> targets) {
         Set<SpellTarget> successTargets = getSuccessTargets(castData.getOwner(), targets);
-        applyEffect(castData.getOwner(), successTargets);
+        applyEffect(castData.getOwner(), element, direction, successTargets);
         if (successSpell != null)
             successSpell.preCast(castData, successTargets);
     }
 
-    protected abstract void applyEffect(SpellOwner owner, Set<SpellTarget> targets);
+    protected abstract void applyEffect(SpellOwner owner, Element element, Vec3d direction, Set<SpellTarget> targets);
     protected abstract Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets);
 
     @Override

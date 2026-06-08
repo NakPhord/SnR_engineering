@@ -1,9 +1,9 @@
 package np_mods.snr_engineering.spell.component.action.cases;
 
-
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
@@ -19,10 +19,8 @@ import java.util.Set;
 
 public class DirtPlaceAction extends SpellAction {
 
-    private static final int DIRT_ID = 10;
-
     @Override
-    public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
+    public void applyEffect(SpellOwner owner, Element element, Vec3d direction, Set<SpellTarget> targets) {
         for (SpellTarget target : targets) {
             BlockTarget blockTarget = (BlockTarget) target;
 
@@ -30,7 +28,7 @@ public class DirtPlaceAction extends SpellAction {
             BlockPos blockPos = blockTarget.getBlockPos();
             BlockState state = world.getBlockState(blockPos);
 
-            world.setBlockState(blockPos, Block.getStateFromRawId(DIRT_ID));
+            world.setBlockState(blockPos, Blocks.FIRE.getDefaultState());
         }
     }
 
@@ -56,7 +54,7 @@ public class DirtPlaceAction extends SpellAction {
 
     @Override
     public double getManaCost(CastData castData) {
-        return 5;
+        return 0.2;
     }
 
     @Override

@@ -90,7 +90,7 @@ public class RuneEditScreen extends Screen {
                 (int) (42 * pixelCoeff),
                 (int) (11 * pixelCoeff),
                 0x591800,
-                false
+                new GuiUtils.TextSettings()
         );
 
         super.render(context, mouseX, mouseY, delta);

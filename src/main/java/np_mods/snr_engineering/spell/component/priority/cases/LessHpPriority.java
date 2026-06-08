@@ -2,6 +2,7 @@ package np_mods.snr_engineering.spell.component.priority.cases;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.Vec3d;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.priority.TargetPriority;
 import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -22,5 +23,10 @@ public class LessHpPriority extends TargetPriority {
         double o1Hp = ((LivingEntity) ((LivingEntityTarget) o1).getEntity()).getHealth();
         double o2Hp = ((LivingEntity) ((LivingEntityTarget) o2).getEntity()).getHealth();
         return Double.compare(o1Hp, o2Hp);
+    }
+
+    @Override
+    public double getManaCost(CastData data) {
+        return 2;
     }
 }

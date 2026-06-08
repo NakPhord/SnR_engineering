@@ -92,9 +92,9 @@ public class NumberParameterWidget extends ParameterWidget{
         double pointerOffset = (value - minValue) / (maxValue - minValue) * (lineWidth - pixelCoeff);
         context.drawTexture(pointer, (int) (pointerX + pointerOffset), pointerY, 0, 0, pointerWidth, pointerHeight, pointerWidth, pointerHeight);
 
-        GuiUtils.drawTextInBox(context, textRenderer, parameter.getName(), nameX, nameY, nameWidth, nameHeight, 0x591800, false);
+        GuiUtils.drawTextInBox(context, textRenderer, parameter.getName(), nameX, nameY, nameWidth, nameHeight, 0x591800, new GuiUtils.TextSettings());
 
-        GuiUtils.drawTextInBox(context, textRenderer, Text.literal(valueString), valueX, valueY, valueWidth, valueHeight, 0x591800, false);
+        GuiUtils.drawTextInBox(context, textRenderer, Text.literal(valueString), valueX, valueY, valueWidth, valueHeight, 0x591800, new GuiUtils.TextSettings());
     }
 
     @Override
@@ -146,8 +146,8 @@ public class NumberParameterWidget extends ParameterWidget{
             try {
                 double value = Double.parseDouble(test);
                 valueString = test;
+                parameter.setValue(value);
                 if (doubleToString(value).equals(valueString)) {
-                    parameter.setValue(value);
                     updateValueString();
                 }
             } catch (Exception ignored) {}

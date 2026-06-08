@@ -46,7 +46,7 @@ public class ProjectileArea extends SpellArea {
     }
 
     @Override
-    public double getManaCost(CastData castData) {
-        return 10;
+    protected double getSelfManaCost(CastData data) {
+        return 0.01 * (Math.pow(width.getValue(), 2) * speed.getValue() * duration.getValue() + Math.pow(width.getValue(), 3));
     }
 }

@@ -24,7 +24,7 @@ public class NoArea extends SpellArea{
     }
 
     @Override
-    public double getManaCost(CastData castData) {
+    protected double getSelfManaCost(CastData data) {
         return 0;
     }
 }

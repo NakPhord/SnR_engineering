@@ -62,7 +62,7 @@ public class NameInputWidget extends ClickableWidget {
         String shownText = state.getName() + ((blink && valueInput) ? "|" : "");
         int addToTextWidth = (blink && valueInput) ? 0 : 2;
 
-        GuiUtils.drawTextInBox(context, textRenderer, Text.literal(shownText), getX(), getY() + getHeight() / 4, getWidth(), getHeight() - getHeight() / 2, TEXT_COLOR, false, addToTextWidth);
+        GuiUtils.drawTextInBox(context, textRenderer, Text.literal(shownText), getX(), getY() + getHeight() / 4, getWidth(), getHeight() - getHeight() / 2, TEXT_COLOR, new GuiUtils.TextSettings().addToWidth(addToTextWidth));
     }
 
     @Override

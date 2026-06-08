@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import np_mods.snr_engineering.data.ManaData;
+import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.registry.ModAttributes;
 
 public class PlayerTickHandler implements ServerTickEvents.StartTick {
@@ -16,7 +17,11 @@ public class PlayerTickHandler implements ServerTickEvents.StartTick {
             return;
 
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
-            new ManaData(player).restoreMana(player.getAttributeValue(ModAttributes.GENERIC_MANA_REGENERATION));
+            if (CardinalComponents.MANA_REGENERATION_DELAY.get(player).getValue() <= 0) {
+                new ManaData(player).restoreMana(player.getAttributeValue(ModAttributes.GENERIC_MANA_REGENERATION));
+            } else {
+                CardinalComponents.MANA_REGENERATION_DELAY.get(player).decrement();
+            }
         }
     }
 }

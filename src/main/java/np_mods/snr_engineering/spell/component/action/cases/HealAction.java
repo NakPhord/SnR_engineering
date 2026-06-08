@@ -2,8 +2,10 @@ package np_mods.snr_engineering.spell.component.action.cases;
 
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
+import net.minecraft.util.math.Vec3d;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
@@ -18,7 +20,7 @@ public class HealAction extends SpellAction {
     private final NumberParameter heal = new NumberParameter(Text.translatable("rune.parameter.heal"), 10, 0, 100, 1);
 
     @Override
-    public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
+    public void applyEffect(SpellOwner owner, Element element, Vec3d direction, Set<SpellTarget> targets) {
         for (SpellTarget target : targets) {
             LivingEntity livingEntity = (LivingEntity) ((LivingEntityTarget) target).getEntity();
 
@@ -44,6 +46,6 @@ public class HealAction extends SpellAction {
 
     @Override
     public double getManaCost(CastData castData) {
-        return 10;
+        return 0.7 * heal.getValue();
     }
 }

@@ -90,10 +90,11 @@ public class Spell implements ManaConsumable {
         targets.forEach(t -> t.setDirection(area.getDirection()));
 
         for (SpellAction action : actions) {
-            spendMidCastMana(castData, targets.size(), action);
+            castData.incrementComponentUses(action.getClass());
+            spendMidCastMana(castData, targets, action);
 
             SnREngineering.SPELL_HANDLER.addTask(
-                    () -> action.execute(castData, targets),
+                    () -> action.execute(castData, element, area.getDirection(), targets),
                     tickDelay
             );
         }
@@ -111,10 +112,12 @@ public class Spell implements ManaConsumable {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC)
             area.spentMana(element, castData);
     }
-    private void spendMidCastMana(CastData castData, int amount, SpellAction action) {
+    private void spendMidCastMana(CastData castData, Set<SpellTarget> targets, SpellAction action) {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC) {
-            for (int i = 0; i < amount; i++) {
-                action.spentMana(element, castData);
+            for (SpellTarget target : targets) {
+                CastData cloneData = castData.clone();
+                cloneData.setTarget(target);
+                action.spentMana(element, cloneData);
             }
         }
     }

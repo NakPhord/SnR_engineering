@@ -1,5 +1,9 @@
 {
-  "death.attack.basic_spell_damage": "%1$s был дезинтегрирован магией",
+  "death.attack.no_element_damage": "%1$s был дезинтегрирован магией",
+  "death.attack.air_element_damage": "%1$s был пущен по ветру",
+  "death.attack.earth_element_damage": "%1$s был погребен под землей",
+  "death.attack.fire_element_damage": "%1$s сгорел дотла",
+  "death.attack.water_element_damage": "%1$s был начисто смыт из мира",
 
   "attribute.name.generic.max_mana" : "Максимум маны",
   "attribute.name.generic.mana_regeneration" : "Регенерация маны",
@@ -18,7 +22,11 @@
   "item.snr_engineering.rune_action_break": "Руна действия \"Сломать\"",
   "item.snr_engineering.rune_action_damage": "Руна действия \"Урон\"",
   "item.snr_engineering.rune_action_heal": "Руна действия \"Лечение\"",
+  "item.snr_engineering.rune_action_impulse": "Руна действия \"Толчок\"",
   "item.snr_engineering.rune_action_place_dirt": "Руна действия \"Земля\"",
+  "item.snr_engineering.rune_action_place_fire": "Руна действия \"Огонь\"",
+  "item.snr_engineering.rune_action_place_water": "Руна действия \"Вода\"",
+  "item.snr_engineering.rune_action_shield": "Руна действия \"Щит\"",
   "item.snr_engineering.rune_action_teleport": "Руна действия \"Телепорт\"",
   "item.snr_engineering.rune_area_cubical": "Руна области \"Куб\"",
   "item.snr_engineering.rune_area_projectile": "Руна области \"Снаряд\"",
@@ -99,6 +107,10 @@
   "rune.name.heal_action": "Лечение",
   "rune.name.dirt_action": "Земля",
   "rune.name.teleport_action": "Телепорт",
+  "rune.name.fire_action": "Огонь",
+  "rune.name.water_action": "Вода",
+  "rune.name.impulse_action": "Толчок",
+  "rune.name.shield_action": "Щит",
 
   "rune.name.random_direction": "Случайно",
   "rune.name.nearest_direction": "Ближайшее",
@@ -130,6 +142,7 @@
   "rune.parameter.damage": "Кол-во урона",
   "rune.parameter.duration": "Длительность",
   "rune.parameter.heal": "Кол-во лечения",
+  "rune.parameter.shield": "Кол-во щита",
   "rune.parameter.range": "Дальность",
   "rune.parameter.width": "Ширина",
   "rune.parameter.affect_on_origin": "Влияние на источник",
@@ -141,5 +154,6 @@
   "rune.parameter.per_tick": "За тик",
   "rune.parameter.move_chance": "Шанс",
   "rune.parameter.percent": "Процент",
-  "rune.parameter.greater": "Больше чем"
+  "rune.parameter.greater": "Больше чем",
+  "rune.parameter.power": "Мощность"
 }

@@ -2,6 +2,7 @@ package np_mods.snr_engineering.spell.component.area;
 
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
@@ -96,6 +97,16 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
     }
 
     protected abstract Set<SpellTarget> getRawTargets(SpellTarget origin, int tick);
+
+    @Override
+    public double getManaCost(CastData data) {
+        double mana = getSelfManaCost(data);
+        for (DirectionModifier modifier : directionModifiers) mana += modifier.getManaCost(data);
+        for (TargetPriority priority : priorities) mana += priority.getManaCost(data);
+        return mana;
+    }
+
+    protected abstract double getSelfManaCost(CastData data);
 
     @Override
     public SpellArea clone() {

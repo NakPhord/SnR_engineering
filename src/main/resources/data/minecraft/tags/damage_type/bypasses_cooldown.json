@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "snr_engineering:basic_spell_damage"
+    "snr_engineering:no_element_damage",
+    "snr_engineering:air_element_damage",
+    "snr_engineering:earth_element_damage",
+    "snr_engineering:fire_element_damage",
+    "snr_engineering:water_element_damage"
   ]
 }

@@ -32,7 +32,7 @@ public class CubicalArea extends SpellArea {
     }
 
     @Override
-    public double getManaCost(CastData castData) {
-        return 10;
+    protected double getSelfManaCost(CastData data) {
+        return Math.pow(range.getValue(), 3) * 0.1;
     }
 }

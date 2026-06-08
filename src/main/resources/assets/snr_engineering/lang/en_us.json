@@ -1,5 +1,9 @@
 {
-  "death.attack.basic_spell_damage": "%1$s was disintegrated by magic",
+  "death.attack.no_element_damage": "%1$s was disintegrated by magic",
+  "death.attack.air_element_damage": "%1$s was thrown to the wind",
+  "death.attack.earth_element_damage": "%1$s was buried in the ground",
+  "death.attack.fire_element_damage": "%1$s was burned to ashes",
+  "death.attack.water_element_damage": "%1$s was completely washed away",
 
   "attribute.name.generic.max_mana" : "Max Mana",
   "attribute.name.generic.mana_regeneration" : "Mana Regeneration",
@@ -18,7 +22,11 @@
   "item.snr_engineering.rune_action_break": "Action rune \"Break\"",
   "item.snr_engineering.rune_action_damage": "Action rune \"Damage\"",
   "item.snr_engineering.rune_action_heal": "Action rune \"Heal\"",
-  "item.snr_engineering.rune_action_place_dirt": "Action rune \"Place Dirt\"",
+  "item.snr_engineering.rune_action_impulse": "Action rune \"Impulse\"",
+  "item.snr_engineering.rune_action_place_dirt": "Action rune \"Dirt\"",
+  "item.snr_engineering.rune_action_place_fire": "Action rune \"Fire\"",
+  "item.snr_engineering.rune_action_place_water": "Action rune \"Water\"",
+  "item.snr_engineering.rune_action_shield": "Action rune \"Shield\"",
   "item.snr_engineering.rune_action_teleport": "Action rune \"Teleport\"",
   "item.snr_engineering.rune_area_cubical": "Area rune \"Cube\"",
   "item.snr_engineering.rune_area_projectile": "Area rune \"Projectile\"",
@@ -98,6 +106,10 @@
   "rune.name.heal_action": "Heal",
   "rune.name.dirt_action": "Dirt",
   "rune.name.teleport_action": "Teleport",
+  "rune.name.fire_action": "Fire",
+  "rune.name.water_action": "Water",
+  "rune.name.impulse_action": "Impulse",
+  "rune.name.shield_action": "Shield",
 
   "rune.name.random_direction": "Random",
   "rune.name.nearest_direction": "Nearest",
@@ -129,6 +141,7 @@
   "rune.parameter.damage": "Damage amount",
   "rune.parameter.duration": "Duration",
   "rune.parameter.heal": "Heal amount",
+  "rune.parameter.shield": "Shield amount",
   "rune.parameter.range": "Range",
   "rune.parameter.width": "Width",
   "rune.parameter.affect_on_origin": "Affect on origin",
@@ -140,5 +153,6 @@
   "rune.parameter.per_tick": "Per Tick",
   "rune.parameter.move_chance": "Chance",
   "rune.parameter.percent": "Percent",
-  "rune.parameter.greater": "Greater than"
+  "rune.parameter.greater": "Greater than",
+  "rune.parameter.power": "Power"
 }

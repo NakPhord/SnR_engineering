@@ -93,6 +93,10 @@ public class Runes {
         registryRune(action, "break", new ActionRune(new BreakBlockAction()), Text.translatable("rune.name.break_action"));
         registryRune(action, "place_dirt", new ActionRune(new DirtPlaceAction()), Text.translatable("rune.name.dirt_action"));
         registryRune(action, "teleport", new ActionRune(new TeleportAction()), Text.translatable("rune.name.teleport_action"));
+        registryRune(action, "fire", new ActionRune(new FirePlaceAction()), Text.translatable("rune.name.fire_action"));
+        registryRune(action, "water", new ActionRune(new WaterPlaceAction()), Text.translatable("rune.name.water_action"));
+        registryRune(action, "impulse", new ActionRune(new ImpulseAction()), Text.translatable("rune.name.impulse_action"));
+        registryRune(action, "shield", new ActionRune(new ShieldAction()), Text.translatable("rune.name.shield_action"));
 
         Identifier direction = registryRuneTab("direction");
         registryRune(direction, "x", new DirectionModifierRune(new XAxisDirection()), Text.translatable("rune.name.x_direction"));

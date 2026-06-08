@@ -2,6 +2,7 @@ package np_mods.snr_engineering.spell.component.direction.cases;
 
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -26,5 +27,10 @@ public class ToAxisDirection extends DirectionModifier {
             return new Vec3d(0, 0, direction.z).normalize();
         return new Vec3d(0, direction.y, 0).normalize();
 
+    }
+
+    @Override
+    public double getManaCost(CastData data) {
+        return 1;
     }
 }

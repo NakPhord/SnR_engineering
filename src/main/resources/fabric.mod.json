@@ -32,6 +32,8 @@
   "custom": {
     "cardinal-components": [
       "snr_engineering:opened_runes",
+      "snr_engineering:mana_delay",
+      "snr_engineering:mana_shield",
       "snr_engineering:no_element",
       "snr_engineering:fire",
       "snr_engineering:water",

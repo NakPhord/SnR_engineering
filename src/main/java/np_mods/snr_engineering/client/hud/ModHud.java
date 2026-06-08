@@ -10,10 +10,12 @@ import np_mods.snr_engineering.spell.component.element.Element;
 
 import java.util.HashMap;
 
-public class ManaBarHud {
+public class ModHud {
 
     private static final Identifier MANA_BAR = new Identifier(SnREngineering.MOD_ID, "textures/hud/mana_bar.png");
     private static final Identifier MANA_LINE = new Identifier(SnREngineering.MOD_ID, "textures/hud/mana_line.png");
+
+    private static final int BAR_PIXEL_WIDTH = 83, BAR_PIXEL_HEIGHT = 20;
 
     public void onHudRender(DrawContext drawContext, TextRenderer renderer) {
         MinecraftClient client = MinecraftClient.getInstance();
@@ -22,14 +24,15 @@ public class ManaBarHud {
 
         int offset = (int) (MinecraftClient.getInstance().getWindow().getScaledHeight() * 0.04);
 
-        int barHeight = (offset / 10 + 1) * 20;
-        int barWidth = barHeight / 20 * 83;
+        int barHeight = (offset / 10 + 1) * BAR_PIXEL_HEIGHT;
+        double pixelCoeff = (double) barHeight / BAR_PIXEL_HEIGHT;
+        int barWidth = (int) (pixelCoeff * BAR_PIXEL_WIDTH);
 
-        int rectX = offset + barWidth / 83 * 22;
-        int rectY = offset + barHeight / 20 * 5;
+        int rectX = offset + (int) (pixelCoeff * 22);
+        int rectY = offset + (int) (pixelCoeff * 5);
 
-        int maxRectWidth = barWidth / 83 * 58;
-        int rectHeight = barHeight / 20 * 7;
+        int maxRectWidth = (int) (pixelCoeff * 58);
+        int rectHeight = (int) (pixelCoeff * 7);
 
         ManaData data = new ManaData(client.player);
         int rectWidth = (int) Math.round(maxRectWidth * data.getAllManaPercentage());

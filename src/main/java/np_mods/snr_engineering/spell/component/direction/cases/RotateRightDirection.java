@@ -2,6 +2,7 @@ package np_mods.snr_engineering.spell.component.direction.cases;
 
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -19,5 +20,10 @@ public class RotateRightDirection extends DirectionModifier {
         double y = direction.y;
         double z = direction.z;
         return new Vec3d(cos * x - sin * z, y, sin * x + cos * z);
+    }
+
+    @Override
+    public double getManaCost(CastData data) {
+        return 0;
     }
 }

@@ -32,7 +32,11 @@ public class ModItems {
     public static final Item ACTION_RUNE_BREAK = register(new RuneItem( "action/break"), "rune_action_break");
     public static final Item ACTION_RUNE_DAMAGE = register(new RuneItem( "action/damage"), "rune_action_damage");
     public static final Item ACTION_RUNE_HEAL = register(new RuneItem( "action/heal"), "rune_action_heal");
+    public static final Item ACTION_RUNE_IMPULSE = register(new RuneItem( "action/impulse"), "rune_action_impulse");
     public static final Item ACTION_RUNE_PlACE_DIRT = register(new RuneItem( "action/place_dirt"), "rune_action_place_dirt");
+    public static final Item ACTION_RUNE_PlACE_FIRE = register(new RuneItem( "action/fire"), "rune_action_place_fire");
+    public static final Item ACTION_RUNE_PlACE_WATER = register(new RuneItem( "action/water"), "rune_action_place_water");
+    public static final Item ACTION_RUNE_SHIELD = register(new RuneItem( "action/shield"), "rune_action_shield");
     public static final Item ACTION_RUNE_TELEPORT = register(new RuneItem( "action/teleport"), "rune_action_teleport");
     public static final Item AREA_RUNE_CUBICAL = register(new RuneItem( "area/cubical"), "rune_area_cubical");
     public static final Item AREA_RUNE_PROJECTILE = register(new RuneItem( "area/projectile"), "rune_area_projectile");
@@ -87,9 +91,13 @@ public class ModItems {
             itemGroup.add(MOVE_RUNES_RANDOM);
 
             itemGroup.add(ACTION_RUNE_DAMAGE);
+            itemGroup.add(ACTION_RUNE_SHIELD);
             itemGroup.add(ACTION_RUNE_HEAL);
             itemGroup.add(ACTION_RUNE_BREAK);
             itemGroup.add(ACTION_RUNE_PlACE_DIRT);
+            itemGroup.add(ACTION_RUNE_PlACE_FIRE);
+            itemGroup.add(ACTION_RUNE_PlACE_WATER);
+            itemGroup.add(ACTION_RUNE_IMPULSE);
             itemGroup.add(ACTION_RUNE_TELEPORT);
 
             itemGroup.add(AREA_RUNE_SELF);

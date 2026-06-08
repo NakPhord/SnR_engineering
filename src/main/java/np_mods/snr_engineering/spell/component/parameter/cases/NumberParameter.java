@@ -30,7 +30,7 @@ public class NumberParameter extends SpellParameter<Double> implements Cloneable
 
     @Override
     public void setValue(Double value) {
-        this.value = value;
+        this.value = Math.min(Math.max(value, minValue), maxValue);
     }
 
     @Override

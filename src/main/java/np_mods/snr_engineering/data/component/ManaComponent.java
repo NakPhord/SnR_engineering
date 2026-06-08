@@ -1,4 +1,4 @@
-package np_mods.snr_engineering.data;
+package np_mods.snr_engineering.data.component;
 
 import dev.onyxstudios.cca.api.v3.component.sync.AutoSyncedComponent;
 import net.minecraft.entity.Entity;

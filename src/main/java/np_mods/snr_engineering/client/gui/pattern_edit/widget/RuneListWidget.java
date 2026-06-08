@@ -115,7 +115,7 @@ public class RuneListWidget extends ClickableWidget {
                     (int) Math.round(pixelCoeff * 75),
                     (int) Math.round(pixelCoeff * 8),
                     0x591800,
-                    false
+                    new GuiUtils.TextSettings()
             );
         }
     }

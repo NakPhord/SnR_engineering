@@ -27,4 +27,11 @@ public class Elements {
     public static List<Element> getElements() {
         return elements;
     }
+
+    public static Element getElement(String id) {
+        for (Element element : elements) {
+            if (element.getId().equals(id)) return element; //Not effective, add HashMap later
+        }
+        return NO_ELEMENT;
+    }
 }

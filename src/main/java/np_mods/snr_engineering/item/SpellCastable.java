@@ -14,7 +14,7 @@ import java.util.List;
 
 public interface SpellCastable {
 
-    int CAST_COOLDOWN = 5;
+    int CAST_COOLDOWN = 8;
 
     default void castSpell(PlayerEntity user, Hand hand) {
         ItemStack itemStack = user.getStackInHand(hand);

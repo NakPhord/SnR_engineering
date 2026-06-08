@@ -3,6 +3,7 @@ package np_mods.snr_engineering.spell.component.direction.cases;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
+import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
@@ -29,5 +30,10 @@ public class NearestTargetDirection extends DirectionModifier {
             return new Vec3d(0, 0, 0);
 
         return targets.get(0).getPos().subtract(sourceTarget.getPos());
+    }
+
+    @Override
+    public double getManaCost(CastData data) {
+        return 10;
     }
 }

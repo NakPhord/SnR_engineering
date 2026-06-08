@@ -4,9 +4,10 @@ import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
-import np_mods.snr_engineering.registry.SpellDamageTypes;
+import net.minecraft.util.math.Vec3d;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.*;
@@ -20,14 +21,14 @@ public class DamageAction extends SpellAction {
     private final NumberParameter damage = new NumberParameter(Text.translatable("rune.parameter.damage"), 10, 0, 30, 1);
 
     @Override
-    public void applyEffect(SpellOwner owner, Set<SpellTarget> targets) {
+    public void applyEffect(SpellOwner owner, Element element, Vec3d direction, Set<SpellTarget> targets) {
         for (SpellTarget target : targets) {
             LivingEntity livingEntity = (LivingEntity) ((LivingEntityTarget) target).getEntity();
 
             DamageSource damageSource = new DamageSource(
                     target.getWorld().getRegistryManager()
                             .get(RegistryKeys.DAMAGE_TYPE)
-                            .entryOf(SpellDamageTypes.BASIC_SPELL_DAMAGE)
+                            .entryOf(element.getDamageType())
             );
 
             livingEntity.damage(damageSource, damage.getValue().floatValue());
@@ -47,6 +48,6 @@ public class DamageAction extends SpellAction {
 
     @Override
     public double getManaCost(CastData castData) {
-        return 5;
+        return Math.pow(damage.getValue(), 1.2) * castData.getComponentUses(getClass());
     }
 }

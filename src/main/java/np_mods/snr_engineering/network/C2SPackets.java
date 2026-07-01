@@ -4,8 +4,8 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
+import np_mods.snr_engineering.spell.pattern.PatternUtils;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 
 public class C2SPackets {
@@ -19,9 +19,7 @@ public class C2SPackets {
         PacketByteBuf buf = PacketByteBufs.create();
         buf.writeLong(id);
         buf.writeString(name);
-        NbtCompound nbt = new NbtCompound();
-        SpellPattern.addSpellPatternToNBT(nbt, pattern);
-        buf.writeNbt(nbt);
+        buf.writeNbt(PatternUtils.getNbtFromPattern(pattern));
         buf.writeInt(icon.getWidth());
         buf.writeInt(icon.getHeight());
         for (int x = 0; x < icon.getWidth(); x++) {
@@ -30,16 +28,6 @@ public class C2SPackets {
             }
         }
         ClientPlayNetworking.send(ModPackets.SAVE_MACRO, buf);
-    }
-
-    public static void registryMacro(long id) {
-        PacketByteBuf buf = PacketByteBufs.create();
-        buf.writeLong(id);
-        ClientPlayNetworking.send(ModPackets.REGISTRY_MACRO, buf);
-    }
-
-    public static void syncMacro() {
-        ClientPlayNetworking.send(ModPackets.SYNC_MACRO, PacketByteBufs.empty());
     }
 
     public static void openMacro(long id) {

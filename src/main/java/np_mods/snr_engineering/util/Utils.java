@@ -44,10 +44,10 @@ public class Utils {
 
     public static List<SpellTarget> getClosestTargets(SpellTarget source, Box box, SpellTargetType type) {
         List<RelativeTarget> targets = new ArrayList<>();
-        Vec3d sourcePos = source.getPos();
+        Vec3d sourcePos = source.getCastPos();
 
         for (SpellTarget target : getTargetsInBox(type, box, source.getWorld())) {
-            targets.add(new RelativeTarget(target, target.getPos().squaredDistanceTo(sourcePos)));
+            targets.add(new RelativeTarget(target, target.getCastPos().squaredDistanceTo(sourcePos)));
         }
         targets.sort(Comparator.comparingDouble(t -> t.distance));
 

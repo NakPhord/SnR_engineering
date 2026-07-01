@@ -23,6 +23,11 @@ public class NoElement extends Element {
 
     @Override
     public int getColor() {
-        return 0x80808080;
+        return 0xB08b8c8c;
+    }
+
+    @Override
+    public int getOutlineColor() {
+        return 0xFF1C1C1C;
     }
 }

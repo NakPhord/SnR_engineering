@@ -126,17 +126,15 @@ public class ManaData {
     public double getAllManaPercentage() {
         return (regularMana.mana + elementalMana.values().stream().mapToDouble(t -> t.mana).sum()) / allMaxMana;
     }
-    public HashMap<Element, Double> getElementalManaPercentage() {
-        HashMap<Element, Double> map = new HashMap<>();
-        elementalMana.forEach((e, t) -> map.put(e, t.mana / allMaxMana));
-        return map;
-    }
 
-    public ManaType getRegularManaType() {
-        return regularMana;
-    }
-    public Set<ManaType> getElementalManaTypes() {
-        return new HashSet<>(elementalMana.values());
+    public List<ManaTypeInfo> getNotZeroManaTypes() {
+        List<ManaTypeInfo> type = new ArrayList<>();
+        elementalMana.forEach((element, manaType) -> {
+            if (manaType.maxMana > EPS) {
+                type.add(new ManaTypeInfo(element, manaType, manaType.mana / allMaxMana));
+            }});
+        if (regularMana.maxMana > EPS) type.add(new ManaTypeInfo(Elements.NO_ELEMENT, regularMana, regularMana.mana / allMaxMana));
+        return type;
     }
 
     public static class ManaType {
@@ -155,4 +153,6 @@ public class ManaData {
             return mana;
         }
     }
+
+    public record ManaTypeInfo (Element element, ManaType manaType, double percentage) {}
 }

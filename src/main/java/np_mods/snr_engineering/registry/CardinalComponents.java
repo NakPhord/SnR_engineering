@@ -7,10 +7,7 @@ import dev.onyxstudios.cca.api.v3.entity.EntityComponentInitializer;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.data.component.IntComponent;
-import np_mods.snr_engineering.data.component.ManaComponent;
-import np_mods.snr_engineering.data.component.OpenedRunesComponent;
-import np_mods.snr_engineering.data.component.ShieldComponent;
+import np_mods.snr_engineering.data.component.*;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;
 
@@ -18,6 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class CardinalComponents implements EntityComponentInitializer {
+
     public static final ComponentKey<OpenedRunesComponent> OPENED_RUNES = ComponentRegistry.getOrCreate(Identifier.of(SnREngineering.MOD_ID, "opened_runes"), OpenedRunesComponent.class);
 
     public static final ComponentKey<IntComponent> MANA_REGENERATION_DELAY = ComponentRegistry.getOrCreate(Identifier.of(SnREngineering.MOD_ID, "mana_delay"), IntComponent.class);

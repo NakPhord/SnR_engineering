@@ -11,7 +11,7 @@ import np_mods.snr_engineering.client.gui.macro.widget.NameInputWidget;
 import np_mods.snr_engineering.client.gui.macro.widget.SaveButtonWidget;
 
 public class MacroEditScreen extends Screen {
-    private static final Identifier background = new Identifier(SnREngineering.MOD_ID, "textures/gui/macro_edit_back.png");
+    private static final Identifier BACKGROUND = new Identifier(SnREngineering.MOD_ID, "textures/gui/macro_edit_back.png");
 
     private final MacroState state;
     private final Screen parentScreen;
@@ -29,7 +29,7 @@ public class MacroEditScreen extends Screen {
         int pixelWidth = 55;
         int pixelHeight = 60;
 
-        windowWidth = (width / 4);
+        windowWidth = ((width / 4) / 55) * 55;
         double pixelCoeff = (double) windowWidth / pixelWidth;
         windowHeight = (int) (pixelCoeff * pixelHeight);
 
@@ -70,7 +70,7 @@ public class MacroEditScreen extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context);
 
-        context.drawTexture(background, windowX, windowY, 0, 0, windowWidth, windowHeight, windowWidth, windowHeight);
+        context.drawTexture(BACKGROUND, windowX, windowY, 0, 0, windowWidth, windowHeight, windowWidth, windowHeight);
         super.render(context, mouseX, mouseY, delta);
     }
 

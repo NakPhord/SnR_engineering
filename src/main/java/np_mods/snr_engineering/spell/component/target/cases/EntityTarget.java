@@ -32,10 +32,17 @@ public class EntityTarget extends SpellTarget {
         return entity.getBlockPos();
     }
 
-    public Vec3d getPos() {
+    @Override
+    public Vec3d getCastPos() {
         return entity.getEyePos();
     }
 
+    @Override
+    public Vec3d getRealPos() {
+        return entity.getPos();
+    }
+
+    @Override
     public World getWorld() {
         return entity.getWorld();
     }

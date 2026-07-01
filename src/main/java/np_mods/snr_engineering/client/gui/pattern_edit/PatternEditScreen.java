@@ -13,8 +13,8 @@ import np_mods.snr_engineering.client.gui.pattern_edit.widget.grid.RuneGridWidge
 import np_mods.snr_engineering.client.gui.pattern_edit.widget.tab.TabListWidget;
 import np_mods.snr_engineering.client.gui.pattern_edit.widget.tab.TabWidget;
 import np_mods.snr_engineering.client.gui.rune_edit.RuneEditScreen;
-import np_mods.snr_engineering.network.C2SPackets;
 import np_mods.snr_engineering.registry.CardinalComponents;
+import np_mods.snr_engineering.spell.pattern.PatternUtils;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.system.StartRune;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
@@ -36,7 +36,6 @@ public class PatternEditScreen extends Screen {
     public PatternEditScreen(ClientPlayerEntity player, SpellPattern pattern) {
         super(Text.empty());
         state = new PatternEditScreenState(getAvailableRunes(player));
-        C2SPackets.syncMacro();
 
         this.pattern = pattern;
         pattern.resizeRuneGrid(ROW_SIZE, ROW_SIZE);
@@ -47,6 +46,10 @@ public class PatternEditScreen extends Screen {
         Set<Identifier> availableIdentifiers = new HashSet<>();
         identifiers.stream().filter(i -> Runes.getRuneData(i) != Runes.EXIT_DATA).forEach(availableIdentifiers::add);
         return availableIdentifiers;
+    }
+
+    public Vector2i getPatternStart() {
+        return pattern.getStart();
     }
 
     @Override
@@ -126,8 +129,7 @@ public class PatternEditScreen extends Screen {
 
         if (data.getRune() instanceof StartRune) {
             pattern.setStart(coordinates);
-            close();
-            return Runes.EMPTY_DATA;
+            return pattern.getRuneData(coordinates);
         }
 
         pattern.setTile(coordinates, data);
@@ -151,7 +153,7 @@ public class PatternEditScreen extends Screen {
     public void close() {
         if (client != null) {
             assert client.player != null;
-            SpellPattern.saveSpellPatternAsNBT(client.player.getMainHandStack(), pattern);
+            PatternUtils.saveSpellPatternAsNBT(client.player.getMainHandStack(), pattern);
             client.setScreen(null);
         }
     }

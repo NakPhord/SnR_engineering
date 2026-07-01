@@ -20,7 +20,7 @@ public class TeleportAction extends SpellAction {
         for (SpellTarget target : targets) {
             LivingEntity livingEntity = (LivingEntity) ((LivingEntityTarget) owner.getTarget()).getEntity();
 
-            Vec3d pos = target.getPos();
+            Vec3d pos = target.getCastPos();
             livingEntity.teleport(pos.x, pos.y, pos.z);
         }
     }
@@ -40,7 +40,7 @@ public class TeleportAction extends SpellAction {
     @Override
     public double getManaCost(CastData castData) {
         if (castData.getTarget() != null) {
-            return castData.getOwner().getTarget().getPos().subtract(castData.getTarget().getPos()).length();
+            return castData.getOwner().getTarget().getRealPos().subtract(castData.getTarget().getRealPos()).length();
         }
         return 0;
     }

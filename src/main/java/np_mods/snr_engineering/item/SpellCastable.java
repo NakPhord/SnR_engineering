@@ -6,6 +6,7 @@ import net.minecraft.util.Hand;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.owner.cases.PlayerOwner;
+import np_mods.snr_engineering.spell.pattern.PatternUtils;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
 
@@ -19,7 +20,7 @@ public interface SpellCastable {
     default void castSpell(PlayerEntity user, Hand hand) {
         ItemStack itemStack = user.getStackInHand(hand);
 
-        SpellPattern pattern = SpellPattern.getSpellPatternFromNBT(itemStack);
+        SpellPattern pattern = PatternUtils.getSpellPatternFromNBT(itemStack);
 
         PlayerTarget initialTarget = new PlayerTarget(user);
         PlayerOwner owner = new PlayerOwner(initialTarget);

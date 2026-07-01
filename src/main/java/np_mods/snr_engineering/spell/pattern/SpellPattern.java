@@ -1,19 +1,12 @@
 package np_mods.snr_engineering.spell.pattern;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
-import np_mods.snr_engineering.item.SpellCastable;
-import np_mods.snr_engineering.network.C2SPackets;
 import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.CompiledSpell;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
-import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 import np_mods.snr_engineering.spell.pattern.rune.*;
 import np_mods.snr_engineering.spell.pattern.rune.misc.ActionRune;
 import np_mods.snr_engineering.spell.pattern.rune.move.DefaultMoveRune;
 import np_mods.snr_engineering.spell.pattern.rune.system.ExitRune;
-import np_mods.snr_engineering.util.Utils;
-import np_mods.snr_engineering.util.nbt.NbtHelper;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
 import org.jetbrains.annotations.NotNull;
@@ -42,6 +35,19 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
         width = 1;
         start = new Vector2i(0, 0);
         runeGrid = new RuneData[][] {{Runes.EMPTY_DATA}};
+    }
+
+    public Vector2i getStart() {
+        return start;
+    }
+    public short getLength() {
+        return length;
+    }
+    public short getWidth() {
+        return width;
+    }
+    public RuneData[][] getRuneGrid() {
+        return runeGrid;
     }
 
     public void setCallbackState(CallbackState callbackState) {
@@ -92,9 +98,9 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
 
         if (branch_depth >= MAX_BRANCH_DEPTH)
             return;
+
         branch_depth++;
         if (callbackState != null && rune instanceof ExitRune) {
-            System.out.println("Jump to: " + callbackState.currentCell() + " " + callbackState.direction());
             callbackState.pattern.proceedTile(state, callbackState.currentCell, callbackState.direction);
         } else {
             rune.proceedRune(this, state, currentCell, direction);
@@ -117,93 +123,6 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
 
     private boolean isInRange(int coordinate, int size) {
         return coordinate >= 0 && coordinate < size;
-    }
-
-    public static void saveSpellPatternAsNBT(ItemStack itemStack, SpellPattern pattern) {
-        if (itemStack == null)
-            return;
-        if (!(itemStack.getItem() instanceof SpellCastable))
-            return;
-
-        NbtCompound nbt = new NbtCompound();
-        if (itemStack.hasNbt())
-            nbt = itemStack.getNbt();
-
-        addSpellPatternToNBT(nbt, pattern);
-        itemStack.setNbt(nbt);
-
-        C2SPackets.syncItem(itemStack);
-    }
-    public static void addSpellPatternToNBT(NbtCompound nbt, SpellPattern pattern) {
-        NbtHelper helper = new NbtHelper(nbt, "spell", NbtHelper.Mode.WRITE);
-
-        helper.writeShort(pattern.length);
-        helper.writeShort(pattern.width);
-
-        helper.writeShort((short) pattern.start.x);
-        helper.writeShort((short) pattern.start.y);
-
-        for (int i = 0; i < pattern.length; i++) {
-            for (int j = 0; j < pattern.width; j++) {
-                RuneData data = pattern.runeGrid[i][j];
-                Rune rune = data.getRune();
-                helper.writeLong(Utils.longFromIdentifier(data.getIdentifier()));
-
-                if (rune.getComponent() == null)
-                    continue;
-
-                for (SpellParameter parameter : rune.getComponent().getParameters()) {
-                    helper.writeByteArray(parameter.getByteArrayValue());
-                }
-            }
-        }
-
-        helper.save();
-    }
-    public static SpellPattern getSpellPatternFromNBT(ItemStack itemStack) {
-        if (itemStack == null)
-            return new SpellPattern();
-        if (!(itemStack.getItem() instanceof SpellCastable))
-            return new SpellPattern();
-        if (!itemStack.hasNbt())
-            return new SpellPattern();
-
-        return getSpellPatternFromNBT(itemStack.getNbt());
-    }
-    public static SpellPattern getSpellPatternFromNBT(NbtCompound nbt) {
-
-        NbtHelper helper = new NbtHelper(nbt, "spell", NbtHelper.Mode.READ);
-
-        if (helper.hasntKey())
-            return new SpellPattern();
-
-        short length = helper.readShort();
-        short width = helper.readShort();
-
-        RuneData[][] runeGrid = new RuneData[length][width];
-
-        short startX = helper.readShort();
-        short startY = helper.readShort();
-
-        for (int i = 0; i < length; i++) {
-            for (int j = 0; j < width; j++) {
-                RuneData data = Runes.getRuneData(helper.readLong()).clone();
-                runeGrid[i][j] = data;
-                Rune rune = data.getRune();
-
-                if (rune.getComponent() == null)
-                    continue;
-
-                for (SpellParameter parameter : rune.getComponent().getParameters()) {
-                    parameter.setByteArrayValue(helper.readByteArray());
-                }
-            }
-        }
-
-        SpellPattern pattern = new SpellPattern(runeGrid);
-        pattern.setStart(new Vector2i(startX, startY));
-
-        return pattern;
     }
 
     @Override

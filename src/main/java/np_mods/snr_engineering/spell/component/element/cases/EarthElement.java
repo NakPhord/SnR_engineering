@@ -23,6 +23,11 @@ public class EarthElement extends Element {
 
     @Override
     public int getColor() {
-        return 0x807b2500;
+        return 0xB0972D05;
+    }
+
+    @Override
+    public int getOutlineColor() {
+        return 0xFF1C0800;
     }
 }

@@ -11,16 +11,19 @@ import java.util.Random;
 
 public class MacroState {
 
-    private final static Random generator = new Random();
-    private SpellPattern pattern;
+    private final static Random GENERATOR = new Random();
+
     private Color selectedColor = Color.BACKGROUND;
+
+    private SpellPattern pattern;
     private NativeImage icon;
     private String name = "Name";
+
     private final long id;
     private final boolean isNew;
 
     public MacroState() {
-        id = generator.nextLong();
+        id = GENERATOR.nextLong();
         isNew = true;
     }
     public MacroState(long id) {
@@ -61,7 +64,6 @@ public class MacroState {
 
     public void saveMacroRune() {
         C2SPackets.saveMacroOnServer(id, name, pattern, icon);
-        C2SPackets.registryMacro(id);
         C2SPackets.openMacro(id);
     }
 

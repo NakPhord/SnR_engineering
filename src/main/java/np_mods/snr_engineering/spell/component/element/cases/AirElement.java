@@ -23,6 +23,11 @@ public class AirElement extends Element {
 
     @Override
     public int getColor() {
-        return 0x80DEFFF5;
+        return 0xB01B9DB3;
+    }
+
+    @Override
+    public int getOutlineColor() {
+        return 0xFF01181C;
     }
 }

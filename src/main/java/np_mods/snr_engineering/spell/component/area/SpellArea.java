@@ -37,7 +37,7 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
     public void applyToSource(SpellTarget source) {
         this.world = source.getWorld();
         this.direction = source.getDirection();
-        this.start = source.getPos();
+        this.start = source.getCastPos();
         for (DirectionModifier modifier : directionModifiers)
             direction = modifier.apply(direction, source);
     }

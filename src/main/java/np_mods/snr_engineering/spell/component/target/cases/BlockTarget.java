@@ -22,14 +22,22 @@ public class BlockTarget extends SpellTarget {
     protected void setDefaultDirection() {
     }
 
+    @Override
     public BlockPos getBlockPos() {
         return blockPos;
     }
 
-    public Vec3d getPos() {
+    @Override
+    public Vec3d getCastPos() {
         return blockPos.toCenterPos();
     }
 
+    @Override
+    public Vec3d getRealPos() {
+        return blockPos.toCenterPos();
+    }
+
+    @Override
     public World getWorld() {
         return world;
     }
@@ -41,7 +49,7 @@ public class BlockTarget extends SpellTarget {
 
     @Override
     public boolean isExist() {
-        return (getPos().y >= -64) && (getPos().y <= 319);
+        return (getCastPos().y >= -64) && (getCastPos().y <= 319);
     }
 
     @Override

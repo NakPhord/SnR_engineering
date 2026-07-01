@@ -19,7 +19,7 @@ public class NearestTargetDirection extends DirectionModifier {
     public Vec3d apply(Vec3d direction, SpellTarget sourceTarget) {
         double range = this.range.getValue();
 
-        Vec3d pos = sourceTarget.getPos();
+        Vec3d pos = sourceTarget.getCastPos();
         Vec3d shift = new Vec3d(range, range, range);
 
         Vec3d min = Utils.copyVec3d(pos).subtract(shift);
@@ -29,7 +29,7 @@ public class NearestTargetDirection extends DirectionModifier {
         if (targets.isEmpty())
             return new Vec3d(0, 0, 0);
 
-        return targets.get(0).getPos().subtract(sourceTarget.getPos());
+        return targets.get(0).getCastPos().subtract(sourceTarget.getCastPos());
     }
 
     @Override

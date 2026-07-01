@@ -23,6 +23,11 @@ public class FireElement extends Element {
 
     @Override
     public int getColor() {
-        return 0x80FF8a00;
+        return 0xB0FF4E0B;
+    }
+
+    @Override
+    public int getOutlineColor() {
+        return 0xFF590A00;
     }
 }

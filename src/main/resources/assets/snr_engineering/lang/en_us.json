@@ -15,6 +15,9 @@
 
   "block.snr_engineering.rune_table": "Rune Table",
 
+  "category.snr_engineering": "SnR Engineering",
+  "key.snr_engineering.switch_mana_bar_mode": "Switch Mana Bar",
+
   "item.snr_engineering.spell_book": "Spell Book",
   "item.snr_engineering.venus_denua": "Venus Denua",
   "item.snr_engineering.macro_rune": "Macro Rune",

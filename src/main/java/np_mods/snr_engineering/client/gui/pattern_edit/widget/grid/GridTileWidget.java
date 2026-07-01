@@ -1,9 +1,11 @@
 package np_mods.snr_engineering.client.gui.pattern_edit.widget.grid;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
 import net.minecraft.client.gui.widget.ClickableWidget;
+import net.minecraft.client.render.*;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.client.gui.GuiUtils;
@@ -13,10 +15,11 @@ import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
 import org.joml.Vector2i;
 import org.lwjgl.glfw.GLFW;
+import org.lwjgl.opengl.GL11;
 
 public class GridTileWidget extends ClickableWidget {
 
-    private static final Identifier identifier = new Identifier(SnREngineering.MOD_ID, "textures/gui/runes.png");
+    private static final Identifier START_FRAME = new Identifier(SnREngineering.MOD_ID, "textures/gui/start_frame.png");
 
     private final PatternEditScreen parentScreen;
     private RuneData storedData;
@@ -40,6 +43,33 @@ public class GridTileWidget extends ClickableWidget {
     @Override
     protected void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
         GuiUtils.drawRune(storedData, context, x, y, width);
+
+        if (coordinates.equals(parentScreen.getPatternStart())) {
+            RenderSystem.depthFunc(GL11.GL_EQUAL);
+            RenderSystem.enableBlend();
+            RenderSystem.blendFunc(GL11.GL_SRC_COLOR, GL11.GL_ONE);
+
+            RenderSystem.setShaderTexture(0, new Identifier("textures/misc/enchanted_glint_item.png"));
+
+            Tessellator tessellator = Tessellator.getInstance();
+            BufferBuilder buffer = tessellator.getBuffer();
+            buffer.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE);
+
+            float time = (float) (System.currentTimeMillis() % 3000) / 3000f;
+            float uOffset = time * 0.2f;
+            float vOffset = time * 0.1618f;
+
+            buffer.vertex(x, y + height, 0).texture(uOffset, vOffset + 0.1f).next();
+            buffer.vertex(x + width, y + height, 0).texture(uOffset + 0.1f, vOffset + 0.1f).next();
+            buffer.vertex(x + width, y, 0).texture(uOffset + 0.1f, vOffset).next();
+            buffer.vertex(x, y, 0).texture(uOffset, vOffset).next();
+
+            tessellator.draw();
+
+            RenderSystem.defaultBlendFunc();
+            RenderSystem.depthFunc(GL11.GL_LEQUAL);
+            context.drawTexture(START_FRAME, x, y, 0, 0, width, width, width, width);
+        }
     }
 
     @Override

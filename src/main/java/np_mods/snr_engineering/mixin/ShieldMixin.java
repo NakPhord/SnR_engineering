@@ -1,24 +1,30 @@
 package np_mods.snr_engineering.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.spell.component.element.Element;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(PlayerEntity.class)
 public class ShieldMixin {
 
-    @WrapMethod(method = "applyDamage")
-    public void injectApplyDamageMethod(DamageSource source, float amount, Operation<Void> original) {
-        PlayerEntity player = (PlayerEntity) (Object) this;
+    @WrapOperation(
+            method = "applyDamage",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/entity/player/PlayerEntity;modifyAppliedDamage(Lnet/minecraft/entity/damage/DamageSource;F)F"
+            )
+    )
+    public float injectApplyDamageMethod(PlayerEntity player, DamageSource damageSource, float amount, Operation<Float> original) {
         double shieldValue = CardinalComponents.MANA_SHIELD.get(player).getValue();
         Element shieldElement = CardinalComponents.MANA_SHIELD.get(player).getElement();
 
-        Identifier damageIdentifier = source.getTypeRegistryEntry().getKey().get().getValue();
+        Identifier damageIdentifier = damageSource.getTypeRegistryEntry().getKey().get().getValue();
 
         boolean isWeakness = false, isResistance = false;
 
@@ -39,6 +45,6 @@ public class ShieldMixin {
         if (isResistance) min /= 2;
 
         CardinalComponents.MANA_SHIELD.get(player).addShield(-min, shieldElement, player);
-        original.call(source, amount);
+        return original.call(player, damageSource, amount);
     }
 }

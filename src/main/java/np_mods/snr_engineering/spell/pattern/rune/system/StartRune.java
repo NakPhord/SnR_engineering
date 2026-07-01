@@ -13,6 +13,5 @@ public class StartRune extends Rune<RuneRepresentable> {
     }
 
     @Override
-    public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {
-    }
+    public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {}
 }

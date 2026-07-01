@@ -9,6 +9,9 @@ import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.hud.ModHud;
 import np_mods.snr_engineering.registry.CardinalComponents;
+import np_mods.snr_engineering.spell.component.owner.SpellOwner;
+import np_mods.snr_engineering.spell.component.owner.cases.PlayerOwner;
+import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,9 +23,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InGameHud.class)
 public abstract class HudMixin {
     @Unique
-    private static final String path = "textures/hud/shield/";
+    private static final String shieldPath = "textures/hud/shield/";
     @Unique
-    private static final Identifier SHIELD_EMPTY = new Identifier(SnREngineering.MOD_ID, path + "shield_empty.png");
+    private static final Identifier SHIELD_EMPTY = new Identifier(SnREngineering.MOD_ID, shieldPath + "shield_empty.png");
+    @Unique
+    private static final Identifier PASSIVE_FILLED = new Identifier(SnREngineering.MOD_ID, "textures/hud/passive/passive_filled.png");
+    @Unique
+    private static final Identifier PASSIVE_EMPTY = new Identifier(SnREngineering.MOD_ID, "textures/hud/passive/passive_empty.png");
 
     @Shadow public abstract TextRenderer getTextRenderer();
 
@@ -49,26 +56,38 @@ public abstract class HudMixin {
         assert client.player != null;
         if (client.player.getArmor() > 0)
             y -= 9;
+
         double shieldValue = CardinalComponents.MANA_SHIELD.get(client.player).getValue();
         String elementId = CardinalComponents.MANA_SHIELD.get(client.player).getElement().getId();
         int intShieldValue = (int) Math.round(shieldValue);
 
-        for(int w = 0; w < 10; ++w) {
-            if (intShieldValue > 0) {
-                curX = x + w * 8;
-                if (w * 2 + 1 < intShieldValue) {
-                    Identifier shield = new Identifier(SnREngineering.MOD_ID, path + elementId + "/shield.png");
+        if (intShieldValue > 0) {
+            for (int i = 0; i < 10; i++) {
+                curX = x + i * 8;
+                if (i * 2 + 1 < intShieldValue) {
+                    Identifier shield = new Identifier(SnREngineering.MOD_ID, shieldPath + elementId + "/shield.png");
                     context.drawTexture(shield, curX, y, 0, 0, 9, 9, 9, 9);
                 }
 
-                if (w * 2 + 1 == intShieldValue) {
-                    Identifier shield_half = new Identifier(SnREngineering.MOD_ID, path + elementId + "/shield_half.png");
+                if (i * 2 + 1 == intShieldValue) {
+                    Identifier shield_half = new Identifier(SnREngineering.MOD_ID, shieldPath + elementId + "/shield_half.png");
                     context.drawTexture(shield_half, curX, y, 0, 0, 9, 9, 9, 9);
                 }
 
-                if (w * 2 + 1 > intShieldValue) {
+                if (i * 2 + 1 > intShieldValue) {
                     context.drawTexture(SHIELD_EMPTY, curX, y, 0, 0, 9, 9, 9, 9);
                 }
+            }
+            y -= 9;
+        }
+
+        SpellOwner owner = new PlayerOwner(new PlayerTarget(client.player));
+        int passiveSpellsAmount = SnREngineering.PASSIVE_SPELL_HANDLER.getTaskAmount(owner);
+        if (passiveSpellsAmount > 0) {
+            for (int i = 0; i < owner.getMaxPassiveSpells(); i++) {
+                curX = x + i * 8;
+                Identifier texture = (i < passiveSpellsAmount) ? PASSIVE_FILLED : PASSIVE_EMPTY;
+                context.drawTexture(texture, curX, y, 0, 0, 9, 9, 9, 9);
             }
         }
     }

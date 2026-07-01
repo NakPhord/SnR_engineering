@@ -10,8 +10,8 @@ public class FarthestPriority extends TargetPriority {
     @Override
     public int compare(SpellTarget o1, SpellTarget o2, Vec3d sourcePosition) {
         return Double.compare(
-                sourcePosition.subtract(o2.getPos()).length(),
-                sourcePosition.subtract(o1.getPos()).length()
+                sourcePosition.subtract(o2.getCastPos()).length(),
+                sourcePosition.subtract(o1.getCastPos()).length()
         );
     }
 

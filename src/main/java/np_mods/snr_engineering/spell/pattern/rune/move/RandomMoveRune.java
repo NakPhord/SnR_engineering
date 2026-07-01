@@ -16,7 +16,6 @@ public class RandomMoveRune extends Rune<RandomTwoPathsMove> {
     @Override
     public void proceedRune(SpellPattern pattern, CompiledSpell state, Vector2i currentCell, Vector2i direction) {
         CompiledRandomSpell randomSpellState = new CompiledRandomSpell(state);
-        //System.out.println(randomSpellState.getSpell());
         state.addChildSpell(randomSpellState.getSpell());
         for (Vector2i newDirection : component.getDirectionsAndProbabilities().keySet()) {
             CompiledSpell newState = new CompiledSpell(state);

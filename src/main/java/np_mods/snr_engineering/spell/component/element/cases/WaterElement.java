@@ -23,6 +23,11 @@ public class WaterElement extends Element {
 
     @Override
     public int getColor() {
-        return 0x800075FF;
+        return 0xB0265BBD;
+    }
+
+    @Override
+    public int getOutlineColor() {
+        return 0xFF03112F;
     }
 }

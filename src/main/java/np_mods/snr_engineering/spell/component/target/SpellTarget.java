@@ -23,7 +23,8 @@ public abstract class SpellTarget implements Cloneable{
     protected abstract void setDefaultDirection();
 
     public abstract BlockPos getBlockPos();
-    public abstract Vec3d getPos();
+    public abstract Vec3d getCastPos();
+    public abstract Vec3d getRealPos();
     public abstract World getWorld();
 
     public abstract SpellTargetType getType();

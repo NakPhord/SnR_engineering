@@ -25,7 +25,7 @@ public class BreakBlockAction extends SpellAction {
             World world = block.getWorld();
             BlockPos blockPos = block.getBlockPos();
 
-            world.removeBlock(blockPos, false);
+            world.breakBlock(blockPos, true);
         }
     }
 
@@ -52,6 +52,6 @@ public class BreakBlockAction extends SpellAction {
     @Override
     public double getManaCost(CastData castData) {
         if (getSuccessTargets(castData.getOwner(), Set.of(castData.getTarget())).isEmpty()) return 0;
-        return 0.2;
+        return 1;
     }
 }

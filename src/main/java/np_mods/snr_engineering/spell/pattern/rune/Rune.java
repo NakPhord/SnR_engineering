@@ -7,8 +7,7 @@ import org.joml.Vector2i;
 
 public abstract class Rune<T extends RuneRepresentable> implements Cloneable{
 
-    protected final static RuneRepresentable
-            EMPTY_COMPONENT = new RuneRepresentable();
+    protected final static RuneRepresentable EMPTY_COMPONENT = new RuneRepresentable();
 
     protected T component;
 

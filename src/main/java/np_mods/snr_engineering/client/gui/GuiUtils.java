@@ -33,7 +33,7 @@ public class GuiUtils {
         if (settings.addOutline) {
             for (int i = -1; i <= 1; i++) {
                 for (int j = -1; j <= 1; j++) {
-                    context.drawText(textRenderer, text, Math.round((x + xOffset) / scale) + i, Math.round((y + yOffset) / scale) + j, 0xFF000000, settings.shadow);
+                    context.drawText(textRenderer, text, Math.round((x + xOffset) / scale) + i, Math.round((y + yOffset) / scale) + j, settings.outlineColor, settings.shadow);
                 }
             }
         }
@@ -57,20 +57,24 @@ public class GuiUtils {
         int addToWidth;
         boolean shiftToLeft;
         boolean addOutline;
+        int outlineColor;
+
         public TextSettings() {
             shadow = false;
             addToWidth = 0;
             shiftToLeft = false;
             addOutline = false;
+            outlineColor = 0xFF000000;
         }
 
-        public TextSettings hasShadow(boolean shadow) {
-            this.shadow = shadow;
+        public TextSettings addShadow() {
+            shadow = true;
             return this;
         }
 
-        public TextSettings hasOutline(boolean addOutline) {
-            this.addOutline = addOutline;
+        public TextSettings addOutline(int color) {
+            outlineColor = color;
+            addOutline = true;
             return this;
         }
 
@@ -79,8 +83,8 @@ public class GuiUtils {
             return this;
         }
 
-        public TextSettings isShiftToLeft(boolean shiftToLeft) {
-            this.shiftToLeft = shiftToLeft;
+        public TextSettings shiftToLeft() {
+            shiftToLeft = true;
             return this;
         }
     }

@@ -1,4 +1,6 @@
-package np_mods.snr_engineering.command;
+package np_mods.snr_engineering.registry;
+
+import np_mods.snr_engineering.command.RuneCommand;
 
 public class ModCommands {
 

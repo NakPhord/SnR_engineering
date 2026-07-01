@@ -30,6 +30,7 @@ public abstract class Element extends RuneRepresentable implements Cloneable{
     public abstract String getId();
 
     public abstract int getColor();
+    public abstract int getOutlineColor();
     public int getColorWithoutOpacity() {
         return (getColor() % 0xFF000000) + 0xFF000000;
     }

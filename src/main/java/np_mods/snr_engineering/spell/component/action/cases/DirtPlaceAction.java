@@ -28,7 +28,7 @@ public class DirtPlaceAction extends SpellAction {
             BlockPos blockPos = blockTarget.getBlockPos();
             BlockState state = world.getBlockState(blockPos);
 
-            world.setBlockState(blockPos, Blocks.FIRE.getDefaultState());
+            world.setBlockState(blockPos, Blocks.DIRT.getDefaultState());
         }
     }
 

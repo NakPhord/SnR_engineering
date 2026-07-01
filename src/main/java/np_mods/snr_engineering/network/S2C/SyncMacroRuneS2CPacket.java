@@ -9,24 +9,26 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.spell.pattern.SpellPattern;
+import np_mods.snr_engineering.spell.pattern.PatternUtils;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
 
 public class SyncMacroRuneS2CPacket {
+    private static final int IMAGE_SIZE = 16;
 
     public static void receive(MinecraftClient client, ClientPlayNetworkHandler handler,
                                PacketByteBuf buf, PacketSender responseSender) {
         long id = buf.readLong();
         String name = buf.readString();
         NbtCompound nbt = buf.readNbt();
-        Runes.registryMacroRune(id, name, SpellPattern.getSpellPatternFromNBT(nbt));
+        Runes.registryMacroRune(id, name, PatternUtils.getSpellPatternFromNBT(nbt));
 
-        int iconWidth = buf.readInt();
-        int iconHeight = buf.readInt();
-        NativeImage icon = new NativeImage(NativeImage.Format.RGBA, iconWidth, iconHeight, true);
-        for (int x = 0; x < iconWidth; x++) {
-            for (int y = 0; y < iconHeight; y++) {
-                icon.setColor(x, y, buf.readInt());
+        NativeImage icon = new NativeImage(NativeImage.Format.RGBA, IMAGE_SIZE, IMAGE_SIZE, true);
+        int[] colors = buf.readIntArray();
+        int pixel = 0;
+        for (int x = 0; x < IMAGE_SIZE; x++) {
+            for (int y = 0; y < IMAGE_SIZE; y++) {
+                icon.setColor(x, y, colors[pixel]);
+                pixel++;
             }
         }
 

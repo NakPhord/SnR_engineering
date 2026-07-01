@@ -11,6 +11,7 @@ import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.*;
+import np_mods.snr_engineering.spell.component.target.cases.EntityTarget;
 import np_mods.snr_engineering.spell.component.target.cases.LivingEntityTarget;
 
 import java.util.HashSet;
@@ -28,7 +29,8 @@ public class DamageAction extends SpellAction {
             DamageSource damageSource = new DamageSource(
                     target.getWorld().getRegistryManager()
                             .get(RegistryKeys.DAMAGE_TYPE)
-                            .entryOf(element.getDamageType())
+                            .entryOf(element.getDamageType()),
+                    owner.getTarget() instanceof EntityTarget entityTarget ? entityTarget.getEntity() : null
             );
 
             livingEntity.damage(damageSource, damage.getValue().floatValue());

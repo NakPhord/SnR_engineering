@@ -29,6 +29,7 @@ import np_mods.snr_engineering.spell.pattern.rune.technical.DelayRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.MaxTargetsRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.PassiveRune;
 import np_mods.snr_engineering.spell.pattern.rune.technical.StaticConsumptionRune;
+import np_mods.snr_engineering.util.IdentifierComparator;
 import np_mods.snr_engineering.util.Utils;
 import org.joml.Vector2i;
 
@@ -37,8 +38,8 @@ import java.util.*;
 public class Runes {
 
     private final static Map<Long, RuneData> runes = new HashMap<>();
-    private final static Set<Identifier> tabsOrder = new LinkedHashSet<>();
-    private final static Map<Identifier, Set<Identifier>> runesOrderInTab = new HashMap<>();
+    private final static IdentifierComparator tabsOrder = new IdentifierComparator();
+    private final static Map<Identifier, IdentifierComparator> runesOrderInTab = new HashMap<>();
 
     public final static Identifier MACRO_TAB_IDENTIFIER;
     public final static RuneData EMPTY_DATA, START_DATA, EXIT_DATA;
@@ -72,21 +73,6 @@ public class Runes {
         registryRune(directional, "random_up_down", new RandomMoveRune(new RandomTwoPathsMove(new Vector2i(0, -1), new Vector2i(0, 1))), Text.translatable("rune.name.random_updown"));
         registryRune(directional, "random_left_right", new RandomMoveRune(new RandomTwoPathsMove(new Vector2i(-1, 0), new Vector2i(1, 0))), Text.translatable("rune.name.random_leftright"));
 
-        Identifier area = registryRuneTab("area");
-        registryRune(area, "self", new AreaRune(new SelfArea()), Text.translatable("rune.name.self_area"));
-        registryRune(area, "raycast", new AreaRune(new RayCastArea()), Text.translatable("rune.name.raycast_area"));
-        registryRune(area, "ray", new AreaRune(new RayArea()), Text.translatable("rune.name.ray_area"));
-        registryRune(area, "projectile", new AreaRune(new ProjectileArea()), Text.translatable("rune.name.projectile_area"));
-        registryRune(area, "square", new AreaRune(new SquareArea()), Text.translatable("rune.name.square_area"));
-        registryRune(area, "cubical", new AreaRune(new CubicalArea()), Text.translatable("rune.name.cubical_area"));
-
-        Identifier target = registryRuneTab("target");
-        registryRune(target, "block", new TargetTypeRune(new SpellTargetType(SpellTargetType.BLOCK_CONSEQUENCES)), Text.translatable("rune.name.block_type"));
-        registryRune(target, "player", new TargetTypeRune(new SpellTargetType(SpellTargetType.PLAYER_CONSEQUENCES)), Text.translatable("rune.name.player_type"));
-        registryRune(target, "living_entity", new TargetTypeRune(new SpellTargetType(SpellTargetType.LIVING_ENTITY_CONSEQUENCES)), Text.translatable("rune.name.living_entity_type"));
-        registryRune(target, "item", new TargetTypeRune(new SpellTargetType(SpellTargetType.ITEM_CONSEQUENCES)), Text.translatable("rune.name.item_type"));
-        registryRune(target, "entity", new TargetTypeRune(new SpellTargetType(SpellTargetType.ENTITY_CONSEQUENCES)), Text.translatable("rune.name.entity_type"));
-
         Identifier action = registryRuneTab("action");
         registryRune(action, "damage", new ActionRune(new DamageAction()), Text.translatable("rune.name.damage_action"));
         registryRune(action, "heal", new ActionRune(new HealAction()), Text.translatable("rune.name.heal_action"));
@@ -97,6 +83,14 @@ public class Runes {
         registryRune(action, "water", new ActionRune(new WaterPlaceAction()), Text.translatable("rune.name.water_action"));
         registryRune(action, "impulse", new ActionRune(new ImpulseAction()), Text.translatable("rune.name.impulse_action"));
         registryRune(action, "shield", new ActionRune(new ShieldAction()), Text.translatable("rune.name.shield_action"));
+
+        Identifier area = registryRuneTab("area");
+        registryRune(area, "self", new AreaRune(new SelfArea()), Text.translatable("rune.name.self_area"));
+        registryRune(area, "raycast", new AreaRune(new RayCastArea()), Text.translatable("rune.name.raycast_area"));
+        registryRune(area, "ray", new AreaRune(new RayArea()), Text.translatable("rune.name.ray_area"));
+        registryRune(area, "projectile", new AreaRune(new ProjectileArea()), Text.translatable("rune.name.projectile_area"));
+        registryRune(area, "square", new AreaRune(new SquareArea()), Text.translatable("rune.name.square_area"));
+        registryRune(area, "cubical", new AreaRune(new CubicalArea()), Text.translatable("rune.name.cubical_area"));
 
         Identifier direction = registryRuneTab("direction");
         registryRune(direction, "x", new DirectionModifierRune(new XAxisDirection()), Text.translatable("rune.name.x_direction"));
@@ -110,17 +104,24 @@ public class Runes {
         registryRune(direction, "nearest", new DirectionModifierRune(new NearestTargetDirection()), Text.translatable("rune.name.nearest_direction"));
         registryRune(direction, "random", new DirectionModifierRune(new RandomDirection()), Text.translatable("rune.name.random_direction"));
 
-        Identifier priority = registryRuneTab("priority");
-        registryRune(priority, "nearest", new PriorityRune(new NearestPriority()), Text.translatable("rune.name.nearest_priority"));
-        registryRune(priority, "farthest", new PriorityRune(new FarthestPriority()), Text.translatable("rune.name.farthest_priority"));
-        registryRune(priority, "more_hp", new PriorityRune(new MoreHpPriority()), Text.translatable("rune.name.more_hp_priority"));
-        registryRune(priority, "less_hp", new PriorityRune(new LessHpPriority()), Text.translatable("rune.name.less_hp_priority"));
-
         Identifier element = registryRuneTab("element");
         registryRune(element, "fire", new ElementRune(Elements.FIRE), Text.translatable("rune.name.fire_element"));
         registryRune(element, "air", new ElementRune(Elements.AIR), Text.translatable("rune.name.air_element"));
         registryRune(element, "earth", new ElementRune(Elements.EARTH), Text.translatable("rune.name.earth_element"));
         registryRune(element, "water", new ElementRune(Elements.WATER), Text.translatable("rune.name.water_element"));
+
+        Identifier target = registryRuneTab("target");
+        registryRune(target, "block", new TargetTypeRune(new SpellTargetType(SpellTargetType.BLOCK_CONSEQUENCES)), Text.translatable("rune.name.block_type"));
+        registryRune(target, "player", new TargetTypeRune(new SpellTargetType(SpellTargetType.PLAYER_CONSEQUENCES)), Text.translatable("rune.name.player_type"));
+        registryRune(target, "living_entity", new TargetTypeRune(new SpellTargetType(SpellTargetType.LIVING_ENTITY_CONSEQUENCES)), Text.translatable("rune.name.living_entity_type"));
+        registryRune(target, "item", new TargetTypeRune(new SpellTargetType(SpellTargetType.ITEM_CONSEQUENCES)), Text.translatable("rune.name.item_type"));
+        registryRune(target, "entity", new TargetTypeRune(new SpellTargetType(SpellTargetType.ENTITY_CONSEQUENCES)), Text.translatable("rune.name.entity_type"));
+
+        Identifier priority = registryRuneTab("priority");
+        registryRune(priority, "nearest", new PriorityRune(new NearestPriority()), Text.translatable("rune.name.nearest_priority"));
+        registryRune(priority, "farthest", new PriorityRune(new FarthestPriority()), Text.translatable("rune.name.farthest_priority"));
+        registryRune(priority, "more_hp", new PriorityRune(new MoreHpPriority()), Text.translatable("rune.name.more_hp_priority"));
+        registryRune(priority, "less_hp", new PriorityRune(new LessHpPriority()), Text.translatable("rune.name.less_hp_priority"));
 
         Identifier condition = registryRuneTab("condition");
         registryRune(condition, "hp_percent", new ConditionRune(new HealthPercentCondition()), Text.translatable("rune.name.health_percent_condition"));
@@ -153,10 +154,10 @@ public class Runes {
     public static void registryRune(Identifier identifier, RuneData data) {
         Long runeUuid = Utils.longFromIdentifier(identifier);
         runes.put(runeUuid, data);
-        if (runesOrderInTab.containsKey(data.getTab()))
-            runesOrderInTab.get(data.getTab()).add(identifier);
-        else
-            runesOrderInTab.put(data.getTab(), new LinkedHashSet<>(List.of(identifier)));
+
+        IdentifierComparator runesOrder = runesOrderInTab.getOrDefault(data.getTab(), new IdentifierComparator());
+        runesOrder.add(identifier);
+        runesOrderInTab.put(data.getTab(), runesOrder);
     }
     public static Identifier registryRuneTab(Identifier identifier) {
         tabsOrder.add(identifier);
@@ -175,11 +176,11 @@ public class Runes {
         return data;
     }
 
-    public static ArrayList<Identifier> getTabsOrder() {
-        return new ArrayList<>(tabsOrder);
+    public static IdentifierComparator getTabsOrder() {
+        return tabsOrder;
     }
-    public static ArrayList<Identifier> getRunesOrderInTab(Identifier tab) {
-        return new ArrayList<>(runesOrderInTab.get(tab));
+    public static IdentifierComparator getRunesOrderInTab(Identifier tab) {
+        return runesOrderInTab.get(tab);
     }
 
     public static List<Identifier> getAllRunes() {

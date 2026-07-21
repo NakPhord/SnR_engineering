@@ -6,10 +6,13 @@ import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
 import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.client.texture.NativeImageBackedTexture;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.gui.macro.MacroState;
+import org.joml.Matrix4f;
+import org.joml.Vector4f;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -26,8 +29,15 @@ public class ImageCreationWidget extends ClickableWidget {
     private final NativeImage image;
     private final int[][] grid = new int[GRID_SIZE][GRID_SIZE];
 
-    public ImageCreationWidget(MacroState state, int x, int y, int size) {
-        super(x, y, size, size, Text.empty());
+    private final float scaleFactor;
+    private final int x, y, size;
+
+    public ImageCreationWidget(MacroState state, int x, int y, int size, float scaleFactor) {
+        super((int) (x * scaleFactor), (int) (y * scaleFactor), (int) (size * scaleFactor), (int) (size * scaleFactor), Text.empty());
+        this.scaleFactor = scaleFactor;
+        this.x = x;
+        this.y = y;
+        this.size = size;
 
         this.state = state;
         identifier = new Identifier(SnREngineering.MOD_ID, state.getId() + "/icon");
@@ -74,21 +84,33 @@ public class ImageCreationWidget extends ClickableWidget {
 
     @Override
     protected void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
-        context.drawTexture(identifier, getX(), getY(), 0, 0, getHeight(), getWidth(), getHeight(), getWidth());
+        Matrix4f mul_matrix = new Matrix4f(
+                new Vector4f(scaleFactor, 0, 0, 0),
+                new Vector4f(0, scaleFactor, 0, 0),
+                new Vector4f(0, 0, 1F, 0),
+                new Vector4f(0, 0, 0, 1F)
+        );
+        MatrixStack stack = context.getMatrices();
+        stack.push();
+        stack.peek().getPositionMatrix().mul(mul_matrix);
 
-        double pixelSize = ((double) getHeight()) / IMAGE_SIZE;
-        double pixelOffset = pixelSize * OFFSET;
-        for (int x = 0; x < IMAGE_SIZE; x++) {
-            for (int y = 0; y < IMAGE_SIZE; y++) {
-                if (x >= LOW_EDGE && x < HIGH_EDGE && y >= LOW_EDGE && y < HIGH_EDGE) {
-                    int rectX1 = (int) (getX() + (x - OFFSET) * pixelSize + pixelOffset);
-                    int rectX2 = (int) (getX() + (x - OFFSET + 1) * pixelSize + pixelOffset);
-                    int rectY1 = (int) (getY() + (y - OFFSET) * pixelSize + pixelOffset);
-                    int rectY2 = (int) (getY() + (y - OFFSET + 1) * pixelSize + pixelOffset);
-                    context.fill(rectX1, rectY1, rectX2, rectY2, grid[x - OFFSET][y - OFFSET]);
+        context.drawTexture(identifier, x, y, 0, 0, size, size, size, size);
+
+        int pixelSize = size / IMAGE_SIZE;
+        int offset = pixelSize * OFFSET;
+        for (int pixelX = 0; pixelX < IMAGE_SIZE; pixelX++) {
+            for (int pixelY = 0; pixelY < IMAGE_SIZE; pixelY++) {
+                if (pixelX >= LOW_EDGE && pixelX < HIGH_EDGE && pixelY >= LOW_EDGE && pixelY < HIGH_EDGE) {
+                    int rectX1 = x + (pixelX - OFFSET) * pixelSize + offset;
+                    int rectX2 = x + (pixelX - OFFSET + 1) * pixelSize + offset;
+                    int rectY1 = y + (pixelY - OFFSET) * pixelSize + offset;
+                    int rectY2 = y + (pixelY - OFFSET + 1) * pixelSize + offset;
+                    context.fill(rectX1, rectY1, rectX2, rectY2, grid[pixelX - OFFSET][pixelY - OFFSET]);
                 }
             }
         }
+
+        stack.pop();
     }
 
     @Override
@@ -104,11 +126,14 @@ public class ImageCreationWidget extends ClickableWidget {
     }
 
     private void check(double mouseX, double mouseY) {
-        int x = (int) ((mouseX - getX()) / getWidth() * IMAGE_SIZE);
-        int y = (int) ((mouseY - getY()) / getHeight() * IMAGE_SIZE);
-        if (x >= LOW_EDGE && x < HIGH_EDGE && y >= LOW_EDGE && y < HIGH_EDGE) {
-            grid[x - OFFSET][y - OFFSET] = state.getSelectedColor().valueARGB;
-            image.setColor(x, y, state.getSelectedColor().valueABGR);
+        mouseX /= scaleFactor;
+        mouseY /= scaleFactor;
+
+        int pixelX = (int) ((mouseX - x) / size * IMAGE_SIZE);
+        int pixelY = (int) ((mouseY - y) / size * IMAGE_SIZE);
+        if (pixelX >= LOW_EDGE && pixelX < HIGH_EDGE && pixelY >= LOW_EDGE && pixelY < HIGH_EDGE) {
+            grid[pixelX - OFFSET][pixelY - OFFSET] = state.getSelectedColor().valueARGB;
+            image.setColor(pixelX, pixelY, state.getSelectedColor().valueABGR);
         }
     }
 

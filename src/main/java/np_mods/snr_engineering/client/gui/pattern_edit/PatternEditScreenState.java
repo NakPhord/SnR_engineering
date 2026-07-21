@@ -11,7 +11,7 @@ import java.util.Set;
 
 public class PatternEditScreenState {
     private final HashMap<Identifier, List<Identifier>> runesInTabs = new HashMap<>();
-    private final ArrayList<Identifier> tabs = new ArrayList<>();
+    private final List<Identifier> tabs = new ArrayList<>();
 
     private Identifier selectedRune, selectedTab;
 
@@ -20,25 +20,14 @@ public class PatternEditScreenState {
             RuneData rune = Runes.getRuneData(runeId);
             Identifier tab = rune.getTab();
 
-            if (runesInTabs.containsKey(tab))
-                runesInTabs.get(tab).add(rune.getIdentifier());
-            else
-                runesInTabs.put(tab, new ArrayList<>(List.of(rune.getIdentifier())));
+            List<Identifier> runesInTab = runesInTabs.getOrDefault(tab, new ArrayList<>());
+            runesInTab.add(rune.getIdentifier());
+            runesInTabs.put(tab, runesInTab);
         }
+        tabs.addAll(runesInTabs.keySet());
 
-        for (Identifier tab : Runes.getTabsOrder()) {
-            if (runesInTabs.containsKey(tab)) {
-                tabs.add(tab);
-
-                List<Identifier> unorderedRunes = runesInTabs.get(tab);
-                List<Identifier> runes = new ArrayList<>();
-                for (Identifier rune : Runes.getRunesOrderInTab(tab)) {
-                    if (unorderedRunes.contains(rune))
-                        runes.add(rune);
-                }
-                runesInTabs.put(tab, runes);
-            }
-        }
+        tabs.sort(Runes.getTabsOrder());
+        runesInTabs.forEach((tab, runes) -> runes.sort(Runes.getRunesOrderInTab(tab)));
 
         if (tabs.isEmpty()) throw new RuntimeException("Player has no runes, which should be impossible!");
 

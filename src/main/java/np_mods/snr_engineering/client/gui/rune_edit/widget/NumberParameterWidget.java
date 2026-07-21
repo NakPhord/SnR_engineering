@@ -2,30 +2,42 @@ package np_mods.snr_engineering.client.gui.rune_edit.widget;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.gui.GuiUtils;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
+import org.joml.Matrix4f;
+import org.joml.Vector4f;
 
 public class NumberParameterWidget extends ParameterWidget{
 
-    private static final Identifier box = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/number/number_parameter_box.png");
-    private static final Identifier measure_line = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/number/number_parameter_measure_line.png");
-    private static final Identifier pointer = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/number/number_parameter_pointer.png");
+    private static final Identifier BOX = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/number/box.png");
+    private static final Identifier MEASURE_LINE = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/number/measure_line.png");
+    private static final Identifier POINTER = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/number/pointer.png");
 
     private final NumberParameter parameter;
     private String valueString;
 
     private final double minValue, maxValue;
 
+    private static final int
+            WIDTH = 99, HEIGHT = 26,
+            BOX_X = 18, BOX_Y = 2, BOX_WIDTH = 20, BOX_HEIGHT = 12,
+            LINE_X = 41, LINE_Y = 2, LINE_WIDTH = 45, LINE_HEIGHT = 12,
+            POINTER_X = 41, POINTER_Y = 3, POINTER_WIDTH = 5, POINTER_HEIGHT = 10,
+            NAME_X = 14, NAME_Y = 16, NAME_WIDTH = 74, NAME_HEIGHT = 7,
+            VALUE_X = 20, VALUE_Y = 4, VALUE_WIDTH = 16, VALUE_HEIGHT = 8;
+
+
     private final int
-            boxWidth, boxHeight, boxX, boxY,
-            lineWidth, lineHeight, lineX, lineY,
-            pointerWidth, pointerHeight, pointerX, pointerY,
-            nameWidth, nameHeight, nameX, nameY,
-            valueWidth, valueHeight, valueX, valueY;
+            boxX, boxY,boxWidth, boxHeight,
+            lineX, lineY,lineWidth, lineHeight,
+            pointerX, pointerY,pointerWidth, pointerHeight,
+            nameX, nameY, nameWidth, nameHeight,
+            valueX, valueY, valueWidth, valueHeight;
 
     private final boolean integerStep;
 
@@ -33,34 +45,34 @@ public class NumberParameterWidget extends ParameterWidget{
             pointerMoving = false,
             valueInput = false;
 
-    public NumberParameterWidget(SpellParameter parameter, int x, int y, double pixelCoeff) {
-        super(x, y, pixelCoeff, 77, 24);
+    public NumberParameterWidget(SpellParameter parameter, int x, int y, int pixelCoeff, float scaleFactor) {
+        super(x, y, WIDTH, HEIGHT, pixelCoeff, scaleFactor);
         this.parameter = (NumberParameter) parameter;
 
-        boxWidth = (int) (pixelCoeff * 16);
-        boxHeight = (int) (pixelCoeff * 10);
-        boxX = (int) (getX() + 8 * pixelCoeff);
-        boxY = (int) (getY() + 1 * pixelCoeff);
+        boxX = x + BOX_X * pixelCoeff;
+        boxY = y + BOX_Y * pixelCoeff;
+        boxWidth = BOX_WIDTH * pixelCoeff;
+        boxHeight = BOX_HEIGHT * pixelCoeff;
 
-        lineWidth = (int) (pixelCoeff * 41);
-        lineHeight = (int) (pixelCoeff * 8);
-        lineX = (int) (getX() + 28 * pixelCoeff);
-        lineY = (int) (getY() + 2 * pixelCoeff);
+        lineX = x + LINE_X * pixelCoeff;
+        lineY = y + LINE_Y * pixelCoeff;
+        lineWidth = LINE_WIDTH * pixelCoeff;
+        lineHeight = LINE_HEIGHT * pixelCoeff;
 
-        pointerWidth = (int) (pixelCoeff * 5);
-        pointerHeight = (int) (pixelCoeff * 10);
-        pointerX = (int) (getX() + 26 * pixelCoeff);
-        pointerY = (int) (getY() + 1 * pixelCoeff);
+        pointerX = x + POINTER_X * pixelCoeff;
+        pointerY = y + POINTER_Y * pixelCoeff;
+        pointerWidth = POINTER_WIDTH * pixelCoeff;
+        pointerHeight = POINTER_HEIGHT * pixelCoeff;
 
-        nameWidth = (int) (pixelCoeff * 61);
-        nameHeight = (int) (pixelCoeff * 7);
-        nameX = (int) Math.round(getX() + 8 * pixelCoeff);
-        nameY = (int) Math.round(getY() + 13 * pixelCoeff);
+        nameX = x + NAME_X * pixelCoeff;
+        nameY = y + NAME_Y * pixelCoeff;
+        nameWidth = NAME_WIDTH * pixelCoeff;
+        nameHeight = NAME_HEIGHT * pixelCoeff;
 
-        valueWidth = (int) (pixelCoeff * 11);
-        valueHeight = (int) (pixelCoeff * 6);
-        valueX = (int) Math.round(getX() + 10 * pixelCoeff);
-        valueY = (int) Math.round(getY() + 3 * pixelCoeff);
+        valueX = x + VALUE_X * pixelCoeff;
+        valueY = y + VALUE_Y * pixelCoeff;
+        valueWidth = VALUE_WIDTH * pixelCoeff;
+        valueHeight = VALUE_HEIGHT * pixelCoeff;
 
         minValue = this.parameter.getMinValue();
         maxValue = this.parameter.getMaxValue();
@@ -82,28 +94,41 @@ public class NumberParameterWidget extends ParameterWidget{
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        super.render(context, mouseX, mouseY, delta);
-        context.drawTexture(box, boxX, boxY, 0, 0, boxWidth, boxHeight, boxWidth, boxHeight);
+        Matrix4f mul_matrix = new Matrix4f(
+                new Vector4f(scaleFactor, 0, 0, 0),
+                new Vector4f(0, scaleFactor, 0, 0),
+                new Vector4f(0, 0, 1F, 0),
+                new Vector4f(0, 0, 0, 1F)
+        );
+        MatrixStack stack = context.getMatrices();
+        stack.push();
+        stack.peek().getPositionMatrix().mul(mul_matrix);
 
-        context.drawTexture(measure_line, lineX, lineY, 0, 0, lineWidth, lineHeight, lineWidth, lineHeight);
+        context.drawTexture(BOX, boxX, boxY, 0, 0, boxWidth, boxHeight, boxWidth, boxHeight);
+
+        context.drawTexture(MEASURE_LINE, lineX, lineY, 0, 0, lineWidth, lineHeight, lineWidth, lineHeight);
 
         double value = parameter.getValue();
 
-        double pointerOffset = (value - minValue) / (maxValue - minValue) * (lineWidth - pixelCoeff);
-        context.drawTexture(pointer, (int) (pointerX + pointerOffset), pointerY, 0, 0, pointerWidth, pointerHeight, pointerWidth, pointerHeight);
+        double pointerOffset = (value - minValue) / (maxValue - minValue) * (lineWidth - 5 * pixelCoeff);
+        context.drawTexture(POINTER, (int) (pointerX + pointerOffset), pointerY, 0, 0, pointerWidth, pointerHeight, pointerWidth, pointerHeight);
 
-        GuiUtils.drawTextInBox(context, textRenderer, parameter.getName(), nameX, nameY, nameWidth, nameHeight, 0x591800, new GuiUtils.TextSettings());
+        GuiUtils.drawTextInBox(context, textRenderer, parameter.getName(), nameX, nameY, nameWidth, nameHeight, 0xCF8933, new GuiUtils.TextSettings());
 
-        GuiUtils.drawTextInBox(context, textRenderer, Text.literal(valueString), valueX, valueY, valueWidth, valueHeight, 0x591800, new GuiUtils.TextSettings());
+        GuiUtils.drawTextInBox(context, textRenderer, Text.literal(valueString), valueX, valueY, valueWidth, valueHeight, 0xCF8933, new GuiUtils.TextSettings());
+
+        stack.pop();
+        super.render(context, mouseX, mouseY, delta);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         valueInput = false;
         if (this.active && this.visible && this.isValidClickButton(button) && this.clicked(mouseX, mouseY)) {
+            mouseX /= scaleFactor;
+            mouseY /= scaleFactor;
             this.playDownSound(MinecraftClient.getInstance().getSoundManager());
-            double pointerShift = 4 * pixelCoeff;
-            if (mouseX >= lineX - pointerShift && mouseX <= lineX + lineWidth + pointerShift && mouseY >= lineY && mouseY <= lineY + lineHeight) {
+            if (mouseX >= lineX && mouseX <= lineX + lineWidth && mouseY >= lineY && mouseY <= lineY + lineHeight) {
                 pointerMoving = true;
             }
             if (mouseX >= boxX && mouseX <= boxX + boxWidth && mouseY >= boxY && mouseY <= boxY + boxHeight) {
@@ -123,6 +148,10 @@ public class NumberParameterWidget extends ParameterWidget{
 
     @Override
     protected void onDrag(double mouseX, double mouseY, double deltaX, double deltaY) {
+        mouseX /= scaleFactor;
+        mouseY /= scaleFactor;
+        deltaX /= scaleFactor;
+        deltaY /= scaleFactor;
         if (pointerMoving) {
             double x = mouseX + deltaX;
             if (x < lineX) {

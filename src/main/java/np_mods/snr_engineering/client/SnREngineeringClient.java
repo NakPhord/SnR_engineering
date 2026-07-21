@@ -18,7 +18,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class SnREngineeringClient implements ClientModInitializer {
 
-    private static StickyKeyBinding switchManaBarMode;
+    private static StickyKeyBinding showManaAmount;
 
     @Override
     public void onInitializeClient() {
@@ -39,14 +39,14 @@ public class SnREngineeringClient implements ClientModInitializer {
     }
 
     private static void registerKeyBindings() {
-        switchManaBarMode = (StickyKeyBinding) KeyBindingHelper.registerKeyBinding(new StickyKeyBinding(
-                "key." + SnREngineering.MOD_ID + ".switch_mana_bar_mode",
-                GLFW.GLFW_KEY_P,
+        showManaAmount = (StickyKeyBinding) KeyBindingHelper.registerKeyBinding(new StickyKeyBinding(
+                "key." + SnREngineering.MOD_ID + ".show_mana_amount",
+                GLFW.GLFW_KEY_O,
                 "category." + SnREngineering.MOD_ID,
                 () -> true
         ));
         ClientTickEvents.END_CLIENT_TICK.register(client ->
-            ModHud.setShowManaAmount(switchManaBarMode.isPressed())
+            ModHud.setShowManaAmount(showManaAmount.isPressed())
         );
     }
 }

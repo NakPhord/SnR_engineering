@@ -28,6 +28,11 @@ import java.util.Set;
 public class PatternEditScreen extends Screen {
 
     private static final short ROW_SIZE = 9;
+    private static final int
+            WIDTH = 384, HEIGHT = 216,
+            GRID_X = 11, GRID_Y = 15,
+            RUNE_LIST_X = 206, RUNE_LIST_Y = 5,
+            TAB_SECTION_X = 335;
 
     private final PatternEditScreenState state;
 
@@ -54,24 +59,26 @@ public class PatternEditScreen extends Screen {
 
     @Override
     protected void init() {
-        int trueWidth = Math.min(width, height * 18 / 9);
-        int trueHeight = Math.min(height, width * 9 / 14);
-        double trueXStart = (width - trueWidth) / 2.0;
-        double trueYStart = (height - trueHeight) / 2.0;
-        int trueXEnd = (width + trueWidth) / 2;
-        int trueYEnd = (height + trueHeight) / 2;
+        assert client != null;
+        int screenWidth = client.getWindow().getWidth();
+        int screenHeight = client.getWindow().getHeight();
 
-        double offset = (double) trueHeight / 24;
-        double mainHeight = trueHeight - 2 * offset;
+        float scaleFactor = (float) (1 / client.getWindow().getScaleFactor());
 
-        double gridSize = Math.min(mainHeight, (double) (trueWidth * 4) / 7);
-        double gridY = offset + ((mainHeight - gridSize) / 2);
+        int pixelCoeff = Math.max(screenWidth / WIDTH, 1);
+
+        int trueWidth = pixelCoeff * WIDTH;
+        int trueHeight = pixelCoeff * HEIGHT;
+        int trueXStart = (screenWidth - trueWidth) / 2;
+        int trueYStart = (screenHeight - trueHeight) / 2;
 
         RuneGridWidget grid = new RuneGridWidget(
                 this,
-                (int) Math.round(trueXStart + offset),
-                (int) Math.round(trueYStart + gridY),
-                (int) Math.round(gridSize),
+                state,
+                trueXStart + pixelCoeff * GRID_X,
+                trueYStart + pixelCoeff * GRID_Y,
+                pixelCoeff,
+                scaleFactor,
                 ROW_SIZE
         );
         addDrawable(grid);
@@ -83,43 +90,27 @@ public class PatternEditScreen extends Screen {
             }
         }
 
-
-        double tabSectionsX = trueXEnd - offset - (mainHeight / 160 * 28);
-
-        TabListWidget tabList = new TabListWidget(
-                state,
-                (int) Math.round(tabSectionsX),
-                (int) Math.round(trueYStart + offset),
-                (int) Math.round(mainHeight / 160 * 28),
-                (int) Math.round(mainHeight));
-        addDrawable(tabList);
-        for (TabWidget widget : tabList.getTabs())
-            addDrawableChild(widget);
-
-
-        double runeListWidth = tabSectionsX - gridSize - 3 * offset - trueXStart;
-        double runeListX = tabSectionsX - offset - runeListWidth;
-
         RuneListWidget runeList = new RuneListWidget(
                 this,
                 state,
-                (int) Math.round(runeListX),
-                (int) Math.round(trueYStart + offset),
-                (int) Math.round(runeListWidth),
-                (int) Math.round(mainHeight),
+                trueXStart + pixelCoeff * RUNE_LIST_X,
+                trueYStart + pixelCoeff * RUNE_LIST_Y,
+                pixelCoeff,
+                scaleFactor,
                 textRenderer
         );
         addDrawableChild(runeList);
 
-
-        double gridIconRadius = gridSize * 8 / 10.0 / ROW_SIZE;
-
-        SelectedRuneWidget selectedRuneImage = new SelectedRuneWidget(
+        TabListWidget tabList = new TabListWidget(
                 state,
-                (int) Math.round(gridIconRadius),
-                (int) Math.round(runeListX - gridIconRadius)
+                trueXStart + pixelCoeff * TAB_SECTION_X,
+                screenHeight,
+                pixelCoeff,
+                scaleFactor
         );
-        addDrawableChild(selectedRuneImage);
+        addDrawable(tabList);
+        for (TabWidget widget : tabList.getTabs())
+            addDrawableChild(widget);
     }
 
     public RuneData changeGridTile(Vector2i coordinates, boolean clear) {
@@ -129,6 +120,7 @@ public class PatternEditScreen extends Screen {
 
         if (data.getRune() instanceof StartRune) {
             pattern.setStart(coordinates);
+            state.unselectRune();
             return pattern.getRuneData(coordinates);
         }
 
@@ -136,11 +128,12 @@ public class PatternEditScreen extends Screen {
         return data;
     }
 
-    public void openEditScreen (RuneData editedRune) {
+    public void openEditScreen(RuneData editedRune) {
+        if (editedRune.getRune().getComponent().getParameters().isEmpty())
+            return;
         RuneEditScreen runeEditScreen = new RuneEditScreen(this, editedRune);
-        if (client != null) {
-            client.setScreen(runeEditScreen);
-        }
+        assert client != null;
+        client.setScreen(runeEditScreen);
     }
 
     @Override
@@ -151,10 +144,9 @@ public class PatternEditScreen extends Screen {
 
     @Override
     public void close() {
-        if (client != null) {
-            assert client.player != null;
-            PatternUtils.saveSpellPatternAsNBT(client.player.getMainHandStack(), pattern);
-            client.setScreen(null);
-        }
+        assert client != null;
+        assert client.player != null;
+        PatternUtils.saveSpellPatternAsNBT(client.player.getMainHandStack(), pattern);
+        client.setScreen(null);
     }
 }

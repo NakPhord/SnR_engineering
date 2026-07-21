@@ -4,9 +4,12 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.Drawable;
 import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.client.gui.widget.Widget;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreenState;
+import org.joml.Matrix4f;
+import org.joml.Vector4f;
 
 import java.util.function.Consumer;
 
@@ -14,33 +17,30 @@ public class TabListWidget implements Drawable, Widget {
 
     private static final Identifier top = new Identifier(SnREngineering.MOD_ID, "textures/gui/tabsections/top.png");
     private static final Identifier bottom = new Identifier(SnREngineering.MOD_ID, "textures/gui/tabsections/bottom.png");
-    private static final int WIDTH = 28, EDGE_HEIGHT = 3, TAB_HEIGHT = 22;
+    private static final int WIDTH = 38, EDGE_HEIGHT = 15, TAB_HEIGHT = 18, OVERLAP = 2;
 
     private final TabWidget[] tabs;
 
-    int x, y, trueWidth, trueAbsoluteHeight, trueEdgeHeight, trueTabHeight, bottomY;
+    private final float scaleFactor;
+    private final int x, y, width, height, edgeHeight, bottomY;
 
-    public TabListWidget(PatternEditScreenState state, int x, int y, int width, int height) {
+    public TabListWidget(PatternEditScreenState state, int x, int screenHeight, int pixelCoeff, float scaleFactor) {
+        this.scaleFactor = scaleFactor;
         int tabsAmount = state.getTabsAmount();
+        this.width = WIDTH * pixelCoeff;
+        this.height = (tabsAmount * TAB_HEIGHT + 2 * (EDGE_HEIGHT - OVERLAP)) * pixelCoeff;
+        this.x = x;
+        this.y = (screenHeight - height) / 2;
 
-        int absoluteHeight = 2 * EDGE_HEIGHT + tabsAmount * TAB_HEIGHT;
+        edgeHeight = EDGE_HEIGHT * pixelCoeff;
+        int edgeHeightWithoutOverlap = (EDGE_HEIGHT - OVERLAP) * pixelCoeff;
+        int tabHeight = TAB_HEIGHT * pixelCoeff;
 
-        double pixelCoeff = Math.min((double) width / WIDTH, (double) height / absoluteHeight);
-
-        trueWidth = (int) Math.round(pixelCoeff * WIDTH);
-        trueAbsoluteHeight = (int) Math.round(pixelCoeff * absoluteHeight);
-
-        this.x = x + (width - trueWidth) / 2;
-        this.y = y + (height - trueAbsoluteHeight) / 2;
-
-        trueEdgeHeight = (int) Math.round(pixelCoeff * EDGE_HEIGHT);
-        trueTabHeight = (int) Math.round(pixelCoeff * TAB_HEIGHT);
-
-        bottomY = this.y + trueEdgeHeight + tabsAmount * trueTabHeight;
+        bottomY = y + height - edgeHeight;
 
         tabs = new TabWidget[tabsAmount];
         for (int i = 0; i < tabsAmount; i++) {
-            tabs[i] = new TabWidget(state, i, this.x, this.y + trueEdgeHeight + i * trueTabHeight, pixelCoeff);
+            tabs[i] = new TabWidget(state, i, this.x, this.y + edgeHeightWithoutOverlap + i * tabHeight, pixelCoeff, scaleFactor);
         }
     }
 
@@ -50,8 +50,20 @@ public class TabListWidget implements Drawable, Widget {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        context.drawTexture(top, x, y, 0, 0, trueWidth, trueEdgeHeight, trueWidth, trueEdgeHeight);
-        context.drawTexture(bottom, x, bottomY, 0, 0, trueWidth, trueEdgeHeight, trueWidth, trueEdgeHeight);
+        Matrix4f mul_matrix = new Matrix4f(
+                new Vector4f(scaleFactor, 0, 0, 0),
+                new Vector4f(0, scaleFactor, 0, 0),
+                new Vector4f(0, 0, 1F, 0),
+                new Vector4f(0, 0, 0, 1F)
+        );
+        MatrixStack stack = context.getMatrices();
+        stack.push();
+        stack.peek().getPositionMatrix().mul(mul_matrix);
+
+        context.drawTexture(top, x, y, 0, 0, width, edgeHeight, width, edgeHeight);
+        context.drawTexture(bottom, x, bottomY, 0, 0, width, edgeHeight, width, edgeHeight);
+
+        stack.pop();
     }
 
     @Override
@@ -68,11 +80,11 @@ public class TabListWidget implements Drawable, Widget {
     }
     @Override
     public int getWidth() {
-        return trueWidth;
+        return width;
     }
     @Override
     public int getHeight() {
-        return trueAbsoluteHeight;
+        return height;
     }
     @Override
     public void forEachChild(Consumer<ClickableWidget> consumer) {}

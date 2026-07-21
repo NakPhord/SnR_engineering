@@ -1,4 +1,4 @@
-package np_mods.snr_engineering.util.nbt;
+package np_mods.snr_engineering.util;
 
 import net.minecraft.nbt.NbtCompound;
 

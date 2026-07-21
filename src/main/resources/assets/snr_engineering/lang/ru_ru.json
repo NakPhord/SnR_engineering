@@ -16,7 +16,7 @@
   "block.snr_engineering.rune_table": "Рунный стол",
 
   "category.snr_engineering": "ЗиР Инженерия",
-  "key.snr_engineering.switch_mana_bar_mode": "Сменить режим отображения маны",
+  "key.snr_engineering.show_mana_amount": "Показать количество маны",
 
   "item.snr_engineering.spell_book": "Книга заклинаний",
   "item.snr_engineering.venus_denua": "Венус Денуа",

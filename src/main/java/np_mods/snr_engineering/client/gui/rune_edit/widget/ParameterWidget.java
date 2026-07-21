@@ -14,23 +14,27 @@ import java.util.Map;
 public class ParameterWidget extends ClickableWidget {
     private static final Map<Class<? extends SpellParameter>, Class<? extends ParameterWidget>> widgetMap = new HashMap<>();
 
-    protected int pixelWidth, pixelHeight;
-    protected double pixelCoeff;
+    protected int x, y, width, height;
+    protected int pixelCoeff;
+    protected float scaleFactor;
     protected TextRenderer textRenderer;
 
-    public ParameterWidget(int x, int y, double pixelCoeff, int pixelWidth, int pixelHeight) {
-        super(x, y, (int) (pixelWidth * pixelCoeff), (int) (pixelHeight * pixelCoeff), Text.empty());
+    public ParameterWidget(int x, int y, int width, int height, int pixelCoeff, float scaleFactor) {
+        super((int) (x * scaleFactor), (int) (y * scaleFactor), (int) (width * pixelCoeff * scaleFactor), (int) (height * pixelCoeff * scaleFactor), Text.empty());
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
         this.pixelCoeff = pixelCoeff;
-        this.pixelWidth = pixelWidth;
-        this.pixelHeight = pixelHeight;
+        this.scaleFactor = scaleFactor;
     }
 
     public void setTextRenderer(TextRenderer textRenderer) {
         this.textRenderer = textRenderer;
     }
 
-    public int getPixelHeight() {
-        return pixelHeight;
+    public int getHeight() {
+        return height;
     }
 
     @Override
@@ -47,14 +51,14 @@ public class ParameterWidget extends ClickableWidget {
         widgetMap.put(parameter, widget);
     }
 
-    public static ParameterWidget widgetFromParameter(SpellParameter parameter, int x, int y, double pixelCoeff) {
+    public static ParameterWidget widgetFromParameter(SpellParameter parameter, int x, int y, int pixelCoeff, float scaleFactor) {
         Class<? extends ParameterWidget> parameterWidgetClass = widgetMap.get(parameter.getClass());
         if (parameterWidgetClass == null)
             return null;
         try {
             return  parameterWidgetClass
-                    .getConstructor(SpellParameter.class, int.class, int.class, double.class)
-                    .newInstance(parameter, x, y, pixelCoeff);
+                    .getConstructor(SpellParameter.class, int.class, int.class, int.class, float.class)
+                    .newInstance(parameter, x, y, pixelCoeff, scaleFactor);
         } catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
             System.out.println("Exception! " + e + "\nCannot get WidgetParameter from " + parameter.getClass().getSimpleName());
             return null;

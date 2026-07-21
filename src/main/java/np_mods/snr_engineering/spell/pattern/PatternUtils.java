@@ -9,7 +9,7 @@ import np_mods.snr_engineering.spell.pattern.rune.Rune;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
 import np_mods.snr_engineering.util.Utils;
-import np_mods.snr_engineering.util.nbt.NbtHelper;
+import np_mods.snr_engineering.util.NbtHelper;
 import org.joml.Vector2i;
 
 public class PatternUtils {

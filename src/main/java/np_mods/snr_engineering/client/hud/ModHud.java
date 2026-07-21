@@ -29,9 +29,9 @@ public class ModHud {
         if (client == null)
             return;
 
-        int offset = (int) (MinecraftClient.getInstance().getWindow().getScaledHeight() * 0.04);
+        int offset = 4;
 
-        int barHeight = (offset / 10 + 1) * BAR_PIXEL_HEIGHT;
+        int barHeight = 2 * BAR_PIXEL_HEIGHT;
         double pixelCoeff = (double) barHeight / BAR_PIXEL_HEIGHT;
         int barWidth =  (int) (pixelCoeff * BAR_PIXEL_WIDTH);
 

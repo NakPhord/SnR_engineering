@@ -7,7 +7,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.util.Utils;
-import np_mods.snr_engineering.util.nbt.NbtHelper;
+import np_mods.snr_engineering.util.NbtHelper;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
 
 import java.util.HashSet;

@@ -6,14 +6,18 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
 import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.client.render.*;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.client.gui.GuiUtils;
 import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreen;
 import np_mods.snr_engineering.SnREngineering;
+import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreenState;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import org.joml.Matrix4f;
 import org.joml.Vector2i;
+import org.joml.Vector4f;
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.opengl.GL11;
 
@@ -21,19 +25,25 @@ public class GridTileWidget extends ClickableWidget {
 
     private static final Identifier START_FRAME = new Identifier(SnREngineering.MOD_ID, "textures/gui/start_frame.png");
 
+    private final PatternEditScreenState state;
     private final PatternEditScreen parentScreen;
     private RuneData storedData;
 
-    private final int x, y;
+    private final int x, y, size;
     private final Vector2i coordinates;
+    private final float scaleFactor;
 
-    public GridTileWidget(PatternEditScreen screen, int x, int y, int width, int height, Vector2i coordinates) {
-        super(x, y, width, height, Text.empty());
+    public GridTileWidget(PatternEditScreen screen, PatternEditScreenState state, int x, int y, int size, float scaleFactor, Vector2i coordinates) {
+        super((int) (x * scaleFactor), (int) (y * scaleFactor), (int) (size * scaleFactor), (int) (size * scaleFactor), Text.empty());
         parentScreen = screen;
+        this.state = state;
         this.x = x;
         this.y = y;
+        this.size = size;
         this.coordinates = coordinates;
         setData(Runes.EMPTY_DATA);
+
+        this.scaleFactor = scaleFactor;
     }
 
     public void setData(RuneData newData) {
@@ -42,7 +52,18 @@ public class GridTileWidget extends ClickableWidget {
 
     @Override
     protected void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
-        GuiUtils.drawRune(storedData, context, x, y, width);
+        Matrix4f mul_matrix = new Matrix4f(
+                new Vector4f(scaleFactor, 0, 0, 0),
+                new Vector4f(0, scaleFactor, 0, 0),
+                new Vector4f(0, 0, 1F, 0),
+                new Vector4f(0, 0, 0, 1F)
+        );
+        MatrixStack stack = context.getMatrices();
+        stack.push();
+        stack.peek().getPositionMatrix().mul(mul_matrix);
+
+        Identifier selected = state.getSelectedRune();
+        GuiUtils.drawRune((isHovered() && selected != null) ? Runes.getRuneData(selected) : storedData, context, x, y, size);
 
         if (coordinates.equals(parentScreen.getPatternStart())) {
             RenderSystem.depthFunc(GL11.GL_EQUAL);
@@ -59,17 +80,18 @@ public class GridTileWidget extends ClickableWidget {
             float uOffset = time * 0.2f;
             float vOffset = time * 0.1618f;
 
-            buffer.vertex(x, y + height, 0).texture(uOffset, vOffset + 0.1f).next();
-            buffer.vertex(x + width, y + height, 0).texture(uOffset + 0.1f, vOffset + 0.1f).next();
-            buffer.vertex(x + width, y, 0).texture(uOffset + 0.1f, vOffset).next();
-            buffer.vertex(x, y, 0).texture(uOffset, vOffset).next();
+            buffer.vertex(x * scaleFactor, (y + size) * scaleFactor, 0).texture(uOffset, vOffset + 0.1f).next();
+            buffer.vertex((x + size) * scaleFactor, (y + size) * scaleFactor, 0).texture(uOffset + 0.1f, vOffset + 0.1f).next();
+            buffer.vertex((x + size) * scaleFactor, y * scaleFactor, 0).texture(uOffset + 0.1f, vOffset).next();
+            buffer.vertex(x * scaleFactor, y * scaleFactor, 0).texture(uOffset, vOffset).next();
 
             tessellator.draw();
 
             RenderSystem.defaultBlendFunc();
             RenderSystem.depthFunc(GL11.GL_LEQUAL);
-            context.drawTexture(START_FRAME, x, y, 0, 0, width, width, width, width);
+            context.drawTexture(START_FRAME, x, y, 0, 0, size, size, size, size);
         }
+        stack.pop();
     }
 
     @Override

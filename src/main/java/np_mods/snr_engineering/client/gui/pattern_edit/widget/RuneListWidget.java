@@ -6,6 +6,7 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
 import net.minecraft.client.gui.widget.ClickableWidget;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
@@ -15,115 +16,139 @@ import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreenState;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
 import np_mods.snr_engineering.spell.pattern.rune.misc.MacroRune;
+import org.joml.Matrix4f;
+import org.joml.Vector4f;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
 
 public class RuneListWidget extends ClickableWidget {
 
-    private static final Identifier top = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/top.png");
-    private static final Identifier middle = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/middle.png");
-    private static final Identifier bottom = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/bottom.png");
-    private static final Identifier element = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/element.png");
-    private static final Identifier selection = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/selection.png");
+    private static final Identifier SELECTION = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/selection.png");
+    private static final Identifier MAIN = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/rune_list.png");
+    private static final Identifier SLIDER_TOP = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/slider_top.png");
+    private static final Identifier SLIDER_MIDDLE = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/slider_middle.png");
+    private static final Identifier SLIDER_BOTTOM = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/slider_bottom.png");
     private static final int
-            LIST_WIDTH = 122, EDGE_HEIGHT = 8,
-            MIDDLE_HEIGHT = 1,
-            ELEMENT_WIDTH = 110, ELEMENT_HEIGHT = 26,
-            SELECTION_WIDTH = 112, SELECTION_HEIGHT = 28,
-            INTERSECTION = 2, GAP = 2;
+            LIST_WIDTH = 132, LIST_HEIGHT = 196,
+            RUNE_X = 34, RUNE_Y = 24, RUNE_SIZE = 16, RUNE_GAP = 13,
+            SELECTION_X = 27, SELECTION_Y = 19, SELECTION_WIDTH = 84, SELECTION_HEIGHT = 26, SELECTION_GAP = 3,
+            TEXT_X = 58, TEXT_Y = 28, TEXT_WIDTH = 49, TEXT_HEIGHT = 8, TEXT_GAP = 21,
+            EDGE_HEIGHT = 17, ELEMENT_HEIGHT = 29,
+            LINES_AMOUNT = 6,
+            SLIDER_X = 19, SLIDER_Y = 26, MAX_SLIDER_HEIGHT = 156, MIN_SLIDER_HEIGHT = 6, SLIDER_SEGMENT_HEIGHT = 3, SLIDER_WIDTH = 8;
 
     private final TextRenderer textRenderer;
     private final PatternEditScreenState state;
     private final Screen screen;
 
-    private int scroll = 0, linesAmount;
+    private final int pixelCoeff;
+    private final float scaleFactor;
+    private final int x, y, width, height;
 
-    private double pixelCoeff;
+    private int scroll = 0;
 
-    public RuneListWidget(Screen screen, PatternEditScreenState state, int x, int y, int width, int height, TextRenderer textRenderer) {
-        super(x, y, width, height, Text.empty());
+    public RuneListWidget(Screen screen, PatternEditScreenState state, int x, int y, int pixelCoeff, float scaleFactor, TextRenderer textRenderer) {
+        super((int) (x * scaleFactor), (int) (y * scaleFactor), (int) (LIST_WIDTH * pixelCoeff * scaleFactor), (int) (LIST_HEIGHT * pixelCoeff * scaleFactor), Text.empty());
+        this.x = x;
+        this.y = y;
+        this.width = LIST_WIDTH * pixelCoeff;
+        this.height = LIST_HEIGHT * pixelCoeff;
+        this.pixelCoeff = pixelCoeff;
         this.state = state;
         this.screen = screen;
         this.textRenderer = textRenderer;
+        this.scaleFactor = scaleFactor;
     }
 
     @Override
     protected void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
-        int minHeight = (int) ((double) height / width * LIST_WIDTH);
-        int edgesHeight = (EDGE_HEIGHT - INTERSECTION) * 2;
-        linesAmount = (minHeight - edgesHeight) / (ELEMENT_HEIGHT + GAP) + 1;
+        Matrix4f mul_matrix = new Matrix4f(
+                new Vector4f(scaleFactor, 0, 0, 0),
+                new Vector4f(0, scaleFactor, 0, 0),
+                new Vector4f(0, 0, 1F, 0),
+                new Vector4f(0, 0, 0, 1F)
+        );
+        MatrixStack stack = context.getMatrices();
+        stack.push();
+        stack.peek().getPositionMatrix().mul(mul_matrix);
 
-        pixelCoeff = (double) height / (edgesHeight + linesAmount * (ELEMENT_HEIGHT + GAP) - GAP);
-        int x = getX();
-        int y = getY();
-
-        int trueListWidth = (int) (LIST_WIDTH * pixelCoeff);
-        x += (int) Math.round((width - trueListWidth) / 2.0);
-        int trueEdgeHeight = (int) (EDGE_HEIGHT * pixelCoeff);
-        context.drawTexture(top, x, y, 0, 0, trueListWidth, trueEdgeHeight, trueListWidth, trueEdgeHeight);
-        context.drawTexture(middle, x, y + trueEdgeHeight, 0, 0, trueListWidth, height - 2 * trueEdgeHeight, trueListWidth, height - 2 * trueEdgeHeight);
-        context.drawTexture(bottom, x, y + height - trueEdgeHeight, 0, 0, trueListWidth, trueEdgeHeight, trueListWidth, trueEdgeHeight);
+        context.drawTexture(MAIN, x, y, 0, 0, width, height, width, height);
 
         clampScroll();
-        int xOffset = (LIST_WIDTH - ELEMENT_WIDTH) / 2;
-        for (int i = 0; i < linesAmount; i++) {
-            List<Identifier> runesIdentifiers = state.getRunesInSelectedTab();
-            if ((i + scroll) >= runesIdentifiers.size() || i + scroll < 0)
+        for (int line = 0; line < LINES_AMOUNT; line++) {
+            List<Identifier> runes = state.getRunesInSelectedTab();
+            if ((line + scroll) >= runes.size() || line + scroll < 0)
                 break;
-            Identifier runeIdentifier = runesIdentifiers.get(i + scroll);
+            Identifier rune = runes.get(line + scroll);
 
-            int yOffset = EDGE_HEIGHT - INTERSECTION + (GAP + ELEMENT_HEIGHT) * i;
-            context.drawTexture(
-                    element,
-                    (int) Math.round(x + xOffset * pixelCoeff),
-                    (int) Math.round(y + yOffset * pixelCoeff),
-                    0,
-                    0,
-                    (int) Math.round(ELEMENT_WIDTH * pixelCoeff),
-                    (int) Math.round(ELEMENT_HEIGHT * pixelCoeff),
-                    (int) Math.round(ELEMENT_WIDTH * pixelCoeff),
-                    (int) Math.round(ELEMENT_HEIGHT * pixelCoeff)
-            );
-
-            if (runeIdentifier.equals(state.getSelectedRune())) {
+            if (rune.equals(state.getSelectedRune())) {
                 context.drawTexture(
-                        selection,
-                        (int) Math.round(x + (xOffset - 1) * pixelCoeff),
-                        (int) Math.round(y + (yOffset - 1) * pixelCoeff),
+                        SELECTION,
+                        x + SELECTION_X * pixelCoeff,
+                        y + (SELECTION_Y + line * (SELECTION_HEIGHT + SELECTION_GAP)) * pixelCoeff,
                         0,
                         0,
-                        (int) Math.round(SELECTION_WIDTH * pixelCoeff),
-                        (int) Math.round(SELECTION_HEIGHT * pixelCoeff),
-                        (int) Math.round(SELECTION_WIDTH * pixelCoeff),
-                        (int) Math.round(SELECTION_HEIGHT * pixelCoeff)
+                        SELECTION_WIDTH * pixelCoeff,
+                        SELECTION_HEIGHT * pixelCoeff,
+                        SELECTION_WIDTH * pixelCoeff,
+                        SELECTION_HEIGHT * pixelCoeff
                 );
             }
-            GuiUtils.drawRune(runeIdentifier, context,
-                    (int) Math.round(x + (xOffset + 5) * pixelCoeff),
-                    (int) Math.round(y + (yOffset + 5) * pixelCoeff),
-                    (int) Math.round(pixelCoeff * 16)
+            GuiUtils.drawRune(
+                    rune,
+                    context,
+                    x + RUNE_X * pixelCoeff,
+                    y + (RUNE_Y + line * (RUNE_SIZE + RUNE_GAP)) * pixelCoeff,
+                    RUNE_SIZE * pixelCoeff
             );
 
-            RuneData runeData = Runes.getRuneData(runeIdentifier);
+            RuneData runeData = Runes.getRuneData(rune);
             GuiUtils.drawTextInBox(
                     context,
                     textRenderer,
                     runeData.getName(),
-                    (int) Math.round(x + (xOffset + 29) * pixelCoeff),
-                    (int) Math.round(y + (yOffset + 9) * pixelCoeff),
-                    (int) Math.round(pixelCoeff * 75),
-                    (int) Math.round(pixelCoeff * 8),
-                    0x591800,
+                    x + TEXT_X * pixelCoeff,
+                    y + (TEXT_Y + line * (TEXT_HEIGHT + TEXT_GAP)) * pixelCoeff,
+                    TEXT_WIDTH * pixelCoeff,
+                    TEXT_HEIGHT * pixelCoeff,
+                    0xCF8933,
                     new GuiUtils.TextSettings()
             );
         }
+
+        int sliderHeight = Math.min(
+                MAX_SLIDER_HEIGHT,
+                Math.max(
+                        MAX_SLIDER_HEIGHT * LINES_AMOUNT / state.getRunesInSelectedTab().size() / SLIDER_SEGMENT_HEIGHT * SLIDER_SEGMENT_HEIGHT,
+                        MIN_SLIDER_HEIGHT
+                )
+        );
+        int sliderShift = (int) Math.round(((double) scroll / Math.max(state.getRunesInSelectedTab().size() - LINES_AMOUNT, 0)) * (MAX_SLIDER_HEIGHT - sliderHeight));
+        for (int i = sliderShift; i < sliderShift + sliderHeight; i += SLIDER_SEGMENT_HEIGHT) {
+            Identifier identifier = SLIDER_MIDDLE;
+            if (i == sliderShift) identifier = SLIDER_TOP;
+            if (i == sliderShift + sliderHeight - SLIDER_SEGMENT_HEIGHT) identifier = SLIDER_BOTTOM;
+
+            context.drawTexture(
+                    identifier,
+                    x + SLIDER_X * pixelCoeff,
+                    y + (SLIDER_Y + i) * pixelCoeff,
+                    0,
+                    0,
+                    SLIDER_WIDTH * pixelCoeff,
+                    SLIDER_SEGMENT_HEIGHT * pixelCoeff,
+                    SLIDER_WIDTH * pixelCoeff,
+                    SLIDER_SEGMENT_HEIGHT * pixelCoeff
+            );
+        }
+        stack.pop();
     }
 
     private void clampScroll() {
-        List<Identifier> runesIdentifiers = state.getRunesInSelectedTab();
-        if (scroll > runesIdentifiers.size() - linesAmount)
-            scroll = runesIdentifiers.size() - linesAmount;
+        int maxScroll = Math.max(state.getRunesInSelectedTab().size() - LINES_AMOUNT, 0);
+        if (scroll > maxScroll)
+            scroll = maxScroll;
         if (scroll < 0)
             scroll = 0;
     }
@@ -145,8 +170,8 @@ public class RuneListWidget extends ClickableWidget {
 
     public void onClick(double mouseX, double mouseY, int button) {
         super.onClick(mouseX, mouseY);
-        int clickedOnIndex = (int) ((mouseY - getY() - (EDGE_HEIGHT - 1.5 * INTERSECTION) * pixelCoeff) / ((ELEMENT_HEIGHT + GAP) * pixelCoeff));
-        if (clickedOnIndex < 0 || clickedOnIndex >= linesAmount)
+        int clickedOnIndex = (int) ((mouseY / scaleFactor - y - EDGE_HEIGHT * pixelCoeff) / (ELEMENT_HEIGHT * pixelCoeff));
+        if (clickedOnIndex < 0 || clickedOnIndex >= LINES_AMOUNT)
             return;
 
         List<Identifier> runesIdentifiers = state.getRunesInSelectedTab();

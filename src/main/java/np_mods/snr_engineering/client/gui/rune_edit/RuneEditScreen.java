@@ -2,6 +2,7 @@ package np_mods.snr_engineering.client.gui.rune_edit;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
@@ -10,6 +11,8 @@ import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreen;
 import np_mods.snr_engineering.client.gui.rune_edit.widget.ParameterWidget;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
+import org.joml.Matrix4f;
+import org.joml.Vector4f;
 
 
 public class RuneEditScreen extends Screen {
@@ -18,12 +21,17 @@ public class RuneEditScreen extends Screen {
     private static final Identifier middle = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/middle.png");
     private static final Identifier bottom = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/bottom.png");
 
+    private static final int
+            WIDTH = 99, TOP_HEIGHT = 27, BOTTOM_HEIGHT = 24, BOTTOM_OVERLAP = 10,
+            RUNE_X = 6, RUNE_Y = 4, RUNE_SIZE = 16,
+            TEXT_X = 29, TEXT_Y = 14, TEXT_WIDTH = 47, TEXT_HEIGHT = 8;
+
     private final PatternEditScreen parent;
     private final RuneData runeData;
 
-    private double pixelCoeff = 0;
-
-    private int windowHeight, windowWidth, windowX, windowY;
+    private float scaleFactor;
+    private int pixelCoeff;
+    private int width, height, x, y;
 
     public RuneEditScreen(PatternEditScreen parent, RuneData runeData) {
         super(Text.empty());
@@ -35,64 +43,80 @@ public class RuneEditScreen extends Screen {
     protected void init() {
         super.init();
 
-        int pixelHeight = 35;
-        int pixelWidth = 77;
+        assert client != null;
+        int screenWidth = client.getWindow().getWidth();
+        int screenHeight = client.getWindow().getHeight();
+
+        scaleFactor = (float) (1 / client.getWindow().getScaleFactor());
+
+        int heightSum = TOP_HEIGHT + BOTTOM_HEIGHT - BOTTOM_OVERLAP;
 
         for (SpellParameter parameter : runeData.getRune().getComponent().getParameters()) {
-            ParameterWidget widget = ParameterWidget.widgetFromParameter(parameter, 0, 0, 0);
+            ParameterWidget widget = ParameterWidget.widgetFromParameter(parameter, 0, 0, 0, 0);
             if (widget == null) continue;
-            pixelHeight += widget.getPixelHeight();
+            heightSum += widget.getHeight();
         }
 
-        windowWidth = width / 4;
-        pixelCoeff = (double) windowWidth / pixelWidth;
-        windowHeight = (int) (pixelCoeff * pixelHeight);
+        pixelCoeff = Math.max(Math.min(screenWidth / WIDTH / 3, screenHeight / heightSum), 1);
 
-        windowX = (width - windowWidth) / 2;
-        windowY = (height - windowHeight) / 2;
+        width = WIDTH * pixelCoeff;
+        height = heightSum * pixelCoeff;
+        x = (screenWidth - width) / 2;
+        y = (screenHeight - height) / 2;
 
-        int currentPixelHeight = 27;
-
+        int currentHeight = TOP_HEIGHT;
         for (SpellParameter parameter : runeData.getRune().getComponent().getParameters()) {
-            ParameterWidget widget = ParameterWidget.widgetFromParameter(parameter, windowX, windowY + (int) (currentPixelHeight * pixelCoeff), pixelCoeff);
+            ParameterWidget widget = ParameterWidget.widgetFromParameter(parameter, x, y + currentHeight * pixelCoeff, pixelCoeff, scaleFactor);
             if (widget == null) continue;
 
             widget.setTextRenderer(textRenderer);
             addDrawableChild(widget);
-            currentPixelHeight += widget.getPixelHeight();
+            currentHeight += widget.getHeight();
         }
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context);
+        Matrix4f mul_matrix = new Matrix4f(
+                new Vector4f(scaleFactor, 0, 0, 0),
+                new Vector4f(0, scaleFactor, 0, 0),
+                new Vector4f(0, 0, 1F, 0),
+                new Vector4f(0, 0, 0, 1F)
+        );
+        MatrixStack stack = context.getMatrices();
+        stack.push();
+        stack.peek().getPositionMatrix().mul(mul_matrix);
 
-        int topHeight = (int) (pixelCoeff * 27);
-        int bottomHeight = (int) (pixelCoeff * 8);
-        int middleHeight = windowHeight - topHeight - bottomHeight;
+        int topHeight = TOP_HEIGHT * pixelCoeff;
+        int bottomHeight = BOTTOM_HEIGHT * pixelCoeff;
+        int middleHeight = height - topHeight - bottomHeight;
 
-        context.drawTexture(top, windowX, windowY, 0, 0, windowWidth, topHeight, windowWidth, topHeight);
-        context.drawTexture(middle, windowX, windowY + topHeight, 0, 0, windowWidth, middleHeight, windowWidth, middleHeight);
-        context.drawTexture(bottom, windowX, windowY + middleHeight + topHeight, 0, 0, windowWidth, bottomHeight, windowWidth, bottomHeight);
+        context.drawTexture(top, x, y, 0, 0, width, topHeight, width, topHeight);
+        context.drawTexture(middle, x, y + topHeight, 0, 0, width, middleHeight, width, middleHeight);
+        context.drawTexture(bottom, x, y + middleHeight + topHeight, 0, 0, width, bottomHeight, width, bottomHeight);
 
-        GuiUtils.drawRune(runeData, context,
-                (int) (windowX + 5 * pixelCoeff),
-                (int) (windowY + 5 * pixelCoeff),
-                (int) (pixelCoeff * 16)
+        GuiUtils.drawRune(
+                runeData,
+                context,
+                x + RUNE_X * pixelCoeff,
+                y + RUNE_Y * pixelCoeff,
+                RUNE_SIZE * pixelCoeff
         );
 
         GuiUtils.drawTextInBox(
                 context,
                 textRenderer,
                 runeData.getName(),
-                (int) (windowX + 28 * pixelCoeff),
-                (int) (windowY + 9 * pixelCoeff),
-                (int) (42 * pixelCoeff),
-                (int) (11 * pixelCoeff),
-                0x591800,
+                x + TEXT_X * pixelCoeff,
+                y + TEXT_Y * pixelCoeff,
+                TEXT_WIDTH * pixelCoeff,
+                TEXT_HEIGHT * pixelCoeff,
+                0xCF8933,
                 new GuiUtils.TextSettings()
         );
 
+        stack.pop();
         super.render(context, mouseX, mouseY, delta);
     }
 

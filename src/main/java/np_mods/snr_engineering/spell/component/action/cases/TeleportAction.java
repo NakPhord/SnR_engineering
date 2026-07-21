@@ -40,7 +40,7 @@ public class TeleportAction extends SpellAction {
     @Override
     public double getManaCost(CastData castData) {
         if (castData.getTarget() != null) {
-            return castData.getOwner().getTarget().getRealPos().subtract(castData.getTarget().getRealPos()).length();
+            return castData.getOwner().getTarget().getRealPos().subtract(castData.getTarget().getCastPos()).length();
         }
         return 0;
     }

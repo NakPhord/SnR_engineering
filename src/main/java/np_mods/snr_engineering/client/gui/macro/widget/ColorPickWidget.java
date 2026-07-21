@@ -3,33 +3,53 @@ package np_mods.snr_engineering.client.gui.macro.widget;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
 import net.minecraft.client.gui.widget.ClickableWidget;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.client.gui.macro.MacroState;
+import org.joml.Matrix4f;
+import org.joml.Vector4f;
 
 public class ColorPickWidget extends ClickableWidget {
-    private final static int FRAME_COLOR = 0xFF350000;
+    private final static int FRAME_COLOR = 0xFF302C4B;
+
+    private final static int ACTIVE_SIZE = 15, PASSIVE_SIZE = 13;
 
     private final MacroState state;
     private final MacroState.Color color;
-    private final int activeSize, passiveSize;
 
-    public ColorPickWidget(MacroState state, int x, int y, int passiveSize, int activeSize, MacroState.Color color) {
-        super(x, y, activeSize, activeSize, Text.empty());
+    private final int x, y;
+    private final int pixelCoeff;
+    private final float scaleFactor;
 
+    public ColorPickWidget(MacroState state, int x, int y, int pixelCoeff, float scaleFactor, MacroState.Color color) {
+        super((int) (x * scaleFactor), (int) (y * scaleFactor), (int) (ACTIVE_SIZE * pixelCoeff * scaleFactor), (int) (ACTIVE_SIZE * pixelCoeff * scaleFactor), Text.empty());
+
+        this.x = x;
+        this.y = y;
+        this.pixelCoeff = pixelCoeff;
+        this.scaleFactor = scaleFactor;
         this.state = state;
         this.color = color;
-        this.activeSize = activeSize;
-        this.passiveSize = passiveSize;
     }
 
     @Override
     protected void renderButton(DrawContext context, int mouseX, int mouseY, float delta) {
-        double offset = isActive() ? 0 : (activeSize - passiveSize) / 2.0;
-        int size = isActive() ? activeSize : passiveSize;
-        int frameThickness = (size + 9) / 10;
+        Matrix4f mul_matrix = new Matrix4f(
+                new Vector4f(scaleFactor, 0, 0, 0),
+                new Vector4f(0, scaleFactor, 0, 0),
+                new Vector4f(0, 0, 1F, 0),
+                new Vector4f(0, 0, 0, 1F)
+        );
+        MatrixStack stack = context.getMatrices();
+        stack.push();
+        stack.peek().getPositionMatrix().mul(mul_matrix);
 
-        int x1 = (int) (getX() + offset);
-        int y1 = (int) (getY() + offset);
+        int offset = (isActive() ? 0 : (ACTIVE_SIZE - PASSIVE_SIZE) / 2) * pixelCoeff;
+        int size = (isActive() ? ACTIVE_SIZE : PASSIVE_SIZE) * pixelCoeff;
+        int frameThickness = pixelCoeff;
+
+        int x1 = x + offset;
+        int y1 = y + offset;
         int x2 = x1 + frameThickness;
         int y2 = y1 + frameThickness;
 
@@ -44,6 +64,8 @@ public class ColorPickWidget extends ClickableWidget {
         context.fill(x1, y1, x4, y2, FRAME_COLOR);
         context.fill(x3, y1, x4, y4, FRAME_COLOR);
         context.fill(x1, y3, x4, y4, FRAME_COLOR);
+
+        stack.pop();
     }
 
     private boolean isActive() {

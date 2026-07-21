@@ -11,7 +11,7 @@ import np_mods.snr_engineering.network.ModPackets;
 import np_mods.snr_engineering.spell.pattern.PatternUtils;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.Runes;
-import np_mods.snr_engineering.util.nbt.NbtHelper;
+import np_mods.snr_engineering.util.NbtHelper;
 
 import java.util.Map;
 import java.util.Set;

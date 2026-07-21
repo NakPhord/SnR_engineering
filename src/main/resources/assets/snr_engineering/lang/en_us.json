@@ -16,7 +16,7 @@
   "block.snr_engineering.rune_table": "Rune Table",
 
   "category.snr_engineering": "SnR Engineering",
-  "key.snr_engineering.switch_mana_bar_mode": "Switch Mana Bar",
+  "key.snr_engineering.show_mana_amount": "Show Mana Amount",
 
   "item.snr_engineering.spell_book": "Spell Book",
   "item.snr_engineering.venus_denua": "Venus Denua",

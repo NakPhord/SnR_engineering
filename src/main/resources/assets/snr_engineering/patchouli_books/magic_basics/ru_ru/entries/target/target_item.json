@@ -1,0 +1,19 @@
+{
+  "name": "Предмет",
+  "icon": "snr_engineering:rune_target_item",
+  "category": "snr_engineering:target",
+  "sortnum": 8003,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Предмет",
+      "recipe": "snr_engineering:rune_target_item",
+      "text": "Заклинание может взаимодействовать только с предметами."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Не> - Меняет смысл руны, теперь заклинание может взаимодействовать только с НЕ предметами."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Процент ОМ",
+  "icon": "snr_engineering:rune_condition_mana_percent",
+  "category": "snr_engineering:condition",
+  "sortnum": 10001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Процент ОМ",
+      "recipe": "snr_engineering:rune_condition_mana_percent",
+      "text": "Заклинание с этим условием работает, если у цели больше/меньше определенного процента ОМ."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Больше чем> - При включении условие срабатывает, если мана выше указанного. По умолчанию, если меньше$(li)<Процент> - пороговый процент маны"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Огонь",
+  "icon": "snr_engineering:rune_action_fire",
+  "category": "snr_engineering:action",
+  "sortnum": 3007,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Огонь",
+      "recipe": "snr_engineering:rune_action_fire",
+      "text": "Это действие разжигает блок огня. $(br2)Расход маны - 0.2 ОМ за блок. $(br2)Считается успешно выполненым, если блок был создан."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Является заклинанием $(spell_element)стихии$() огня."
+    }
+  ]
+}

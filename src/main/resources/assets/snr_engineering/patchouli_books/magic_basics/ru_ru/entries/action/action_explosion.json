@@ -1,0 +1,19 @@
+{
+  "name": "Взрыв",
+  "icon": "snr_engineering:rune_action_explosion",
+  "category": "snr_engineering:action",
+  "sortnum": 3005,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Взрыв",
+      "recipe": "snr_engineering:rune_action_explosion",
+      "text": "Это действие создаёт взрыв. $(br2)Расход маны -$(br)3 * <Мощность>^1.5 ОМ за блок.$(cumulative_effect)<Имеет накопительный эффект>$()$(br2)Всегда успешен."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Мощность> - Мощность взрыва$(br2)При применении $(spell_element)стихии$() наносит стихийный магический урон. $(br)При применении $(spell_element)стихии$() огня взрыв создает огонь. $(br)При применении $(spell_element)стихии$() воды взрыв не ломает блоки."
+    }
+  ]
+}

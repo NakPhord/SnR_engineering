@@ -1,0 +1,14 @@
+{
+  "name": "Дальнее",
+  "icon": "snr_engineering:rune_priority_farthest",
+  "category": "snr_engineering:priority",
+  "sortnum": 9001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Дальнее",
+      "recipe": "snr_engineering:rune_priority_farthest",
+      "text": "В приоритете самые далекие от источника заклинания цели."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Waiting for translation",
+  "icon": "snr_engineering:rune_action_dirt",
+  "category": "snr_engineering:action",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Waiting for translation"
+    }
+  ]
+}

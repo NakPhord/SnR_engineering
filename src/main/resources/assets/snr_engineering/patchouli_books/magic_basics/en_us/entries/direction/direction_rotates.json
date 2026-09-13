@@ -1,0 +1,12 @@
+{
+  "name": "Waiting for translation",
+  "icon": "snr_engineering:rune_direction_rotates",
+  "category": "snr_engineering:direction",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Waiting for translation"
+    }
+  ]
+}

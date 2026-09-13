@@ -1,0 +1,6 @@
+{
+  "name": "Руны действий",
+  "description": "Руны этого типа описывают простые действия.",
+  "icon": "snr_engineering:rune_action_break",
+  "sortnum": 3
+}

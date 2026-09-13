@@ -1,0 +1,12 @@
+{
+  "name": "Waiting for translation",
+  "icon": "snr_engineering:macro_rune",
+  "category": "snr_engineering:spell",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Waiting for translation"
+    }
+  ]
+}

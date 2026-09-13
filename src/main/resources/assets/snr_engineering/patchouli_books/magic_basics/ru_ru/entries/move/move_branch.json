@@ -1,0 +1,14 @@
+{
+  "name": "Ветвящиеся",
+  "icon": "snr_engineering:rune_move_branch",
+  "category": "snr_engineering:move",
+  "sortnum": 2001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Ветвящиеся",
+      "recipe": "snr_engineering:rune_move_branch",
+      "text": "Руны, которые разветвляют поток чтения рун, позволяя создавать заклинания с несколькими действиями."
+    }
+  ]
+}

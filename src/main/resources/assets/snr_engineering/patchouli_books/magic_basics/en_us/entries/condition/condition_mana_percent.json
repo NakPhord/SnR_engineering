@@ -1,0 +1,12 @@
+{
+  "name": "Waiting for translation",
+  "icon": "snr_engineering:rune_condition_mana_percent",
+  "category": "snr_engineering:condition",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Waiting for translation"
+    }
+  ]
+}

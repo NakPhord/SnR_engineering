@@ -1,0 +1,19 @@
+{
+  "name": "Процент ОЗ",
+  "icon": "snr_engineering:rune_condition_hp_percent",
+  "category": "snr_engineering:condition",
+  "sortnum": 10000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Процент ОЗ",
+      "recipe": "snr_engineering:rune_condition_hp_percent",
+      "text": "Заклинание с этим условием работает, если у цели больше/меньше определенного процента ОЗ."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Больше чем> - При включении условие срабатывает, если здоровье выше указанного. По умолчанию, если меньше$(li)<Процент> - пороговый процент здоровья"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Базовые",
+  "icon": "snr_engineering:rune_move_basic",
+  "category": "snr_engineering:move",
+  "sortnum": 2000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Базовые",
+      "recipe": "snr_engineering:rune_move_basic",
+      "text": "8 базовых рун, которые направляют поток чтения рун в определённую сторону."
+    }
+  ]
+}

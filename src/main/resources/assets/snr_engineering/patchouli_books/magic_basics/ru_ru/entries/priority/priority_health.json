@@ -1,0 +1,14 @@
+{
+  "name": "Здоровье",
+  "icon": "snr_engineering:rune_priority_health",
+  "category": "snr_engineering:priority",
+  "sortnum": 9002,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Здоровье",
+      "recipe": "snr_engineering:rune_priority_health",
+      "text": "Две руны, которые ставят в приоритет либо цели с наибольшим здоровьем, либо с наименьшим."
+    }
+  ]
+}

@@ -89,7 +89,7 @@ public class Utils {
         return targetList;
     }
 
-    public static SpellTarget raycastTarget(SpellTarget source, SpellTargetType type, Vec3d start, Vec3d direction) {
+    public static SpellTarget raycastTarget(SpellTarget source, SpellTargetType type, Vec3d start, Vec3d direction, boolean side) {
         Vec3d end = start;
         end = end.add(direction);
 
@@ -123,7 +123,10 @@ public class Utils {
                 entity
         ));
         if (resultB != null && type.is(SpellTargetType.BLOCK_CONSEQUENCES))
-            targetB = new BlockTarget(resultB.getBlockPos(), source.getWorld());
+            targetB =
+                    side ?
+                    new BlockTarget(resultB.getBlockPos().add(resultB.getSide().getVector()), source.getWorld()) :
+                    new BlockTarget(resultB.getBlockPos(), source.getWorld());
 
         if (targetB == null)
             return targetE;

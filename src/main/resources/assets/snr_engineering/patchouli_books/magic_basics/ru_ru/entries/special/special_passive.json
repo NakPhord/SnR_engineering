@@ -1,0 +1,19 @@
+{
+  "name": "Пассивное",
+  "icon": "snr_engineering:rune_special_passive",
+  "category": "snr_engineering:special",
+  "sortnum": 6003,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Пассивное",
+      "recipe": "snr_engineering:rune_special_passive",
+      "text": "Делает заклинание пассивным. Пассивное заклинание не исполняется до тех пор, пока не будут выполнены его $(spell_condition)условия$(), пока этого не случилось оно бесконечно привязано к цели."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Каждый заклинатель имеет ограничение в количестве, вызванных им, пассивных заклинаний."
+    }
+  ]
+}

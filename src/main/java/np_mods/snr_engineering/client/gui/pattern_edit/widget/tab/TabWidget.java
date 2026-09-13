@@ -13,27 +13,26 @@ import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
 public class TabWidget extends ClickableWidget {
-    private static final Identifier section = new Identifier(SnREngineering.MOD_ID, "textures/gui/tabsections/section.png");
-    private static final int WIDTH = 38, HEIGHT = 18, X_OFFSET = 11, Y_OFFSET = 1, RUNE_SIZE = 16;
+    private static final Identifier RHOMBUS = new Identifier(SnREngineering.MOD_ID, "textures/gui/tabsections/rhombus.png");
+    private static final int SIZE = 36, RUNE_OFFSET = 10, RUNE_SIZE = 16;
 
     private final PatternEditScreenState state;
     private final int tabIndex;
     private final Identifier runeToIcon;
-    private final int x, y, width, height, runeX, runeY, runeSize;
+    private final int x, y, size, runeX, runeY, runeSize;
     private final float scaleFactor;
 
     public TabWidget(PatternEditScreenState state, int tabIndex, int x, int y, int pixelCoeff, float scaleFactor) {
-        super((int) (x * scaleFactor), (int) (y * scaleFactor), (int) (WIDTH * pixelCoeff * scaleFactor), (int) (HEIGHT * pixelCoeff * scaleFactor), Text.empty());
+        super((int) ((x + RUNE_OFFSET * pixelCoeff) * scaleFactor), (int) ((y + RUNE_OFFSET * pixelCoeff) * scaleFactor), (int) (RUNE_SIZE * pixelCoeff * scaleFactor), (int) (RUNE_SIZE * pixelCoeff * scaleFactor), Text.empty());
         this.state = state;
         this.tabIndex = tabIndex;
         this.scaleFactor = scaleFactor;
         runeToIcon = state.getFirstRuneInTab(tabIndex);
         this.x = x;
         this.y = y;
-        width = WIDTH * pixelCoeff;
-        height = HEIGHT * pixelCoeff;
-        runeX = x + X_OFFSET * pixelCoeff;
-        runeY = y + Y_OFFSET * pixelCoeff;
+        size = SIZE * pixelCoeff;
+        runeX = x + RUNE_OFFSET * pixelCoeff;
+        runeY = y + RUNE_OFFSET * pixelCoeff;
         runeSize = RUNE_SIZE * pixelCoeff;
     }
 
@@ -49,7 +48,7 @@ public class TabWidget extends ClickableWidget {
         stack.push();
         stack.peek().getPositionMatrix().mul(mul_matrix);
 
-        context.drawTexture(section, x, y, 0, 0, width, height, width, height);
+        context.drawTexture(RHOMBUS, x, y, 0, 0, size, size, size, size);
         GuiUtils.drawRune(runeToIcon, context, runeX, runeY, runeSize);
 
         stack.pop();

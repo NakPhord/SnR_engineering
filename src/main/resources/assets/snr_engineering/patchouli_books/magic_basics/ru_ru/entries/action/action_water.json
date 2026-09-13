@@ -1,0 +1,19 @@
+{
+  "name": "Вода",
+  "icon": "snr_engineering:rune_action_water",
+  "category": "snr_engineering:action",
+  "sortnum": 3008,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Вода",
+      "recipe": "snr_engineering:rune_action_water",
+      "text": "Это действие создаёт блок воды. $(br2)Расход маны - 0.2 ОМ за блок. $(br2)Считается успешно выполненым, если блок был создан."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Является заклинанием $(spell_element)стихии$() воды."
+    }
+  ]
+}

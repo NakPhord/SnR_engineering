@@ -1,0 +1,6 @@
+{
+  "name": "Руны области",
+  "description": "Руны этого типа описывают области, которые могут иметь заклинания.",
+  "icon": "snr_engineering:rune_area_self",
+  "sortnum": 4
+}

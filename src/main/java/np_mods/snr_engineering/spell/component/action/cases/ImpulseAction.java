@@ -17,7 +17,7 @@ import java.util.Set;
 
 public class ImpulseAction extends SpellAction {
 
-    NumberParameter power = new NumberParameter(Text.translatable("rune.parameter.power"), 2, 1, 10, 1);
+    private final NumberParameter power = new NumberParameter(Text.translatable("rune.parameter.power"), 2, 1, 10, 1);
 
     @Override
     protected void applyEffect(SpellOwner owner, Element element, Vec3d direction, Set<SpellTarget> targets) {

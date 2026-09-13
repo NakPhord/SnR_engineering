@@ -1,0 +1,12 @@
+{
+  "name": "Уязвимости",
+  "icon": "minecraft:paper",
+  "category": "snr_engineering:element",
+  "sortnum": 7000,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "У стихий есть уязвимости друг другу. Здесь приведен полный список: $(br)(<A> уязвимо к <Б>) $(li)<$(element_earth)Земля$()> уяз. к <$(element_fire)Огонь$()>$(li)<$(element_air)Воздух$()> уяз. к <$(element_earth)Земля$()>$(li)<$(element_water)Вода$()> уяз. к <$(element_air)Воздух$()>$(li)<$(element_fire)Огонь$()> уяз. к <$(element_water)Вода$()>"
+    }
+  ]
+}

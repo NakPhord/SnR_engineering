@@ -1,0 +1,14 @@
+{
+  "name": "Стоп",
+  "icon": "snr_engineering:rune_technical_stop",
+  "category": "snr_engineering:technical",
+  "sortnum": 1001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Стоп",
+      "recipe": "snr_engineering:rune_technical_stop",
+      "text": "Останавливает чтение рун в данной ветке. Никак не влияет на чтение других ответвлений."
+    }
+  ]
+}

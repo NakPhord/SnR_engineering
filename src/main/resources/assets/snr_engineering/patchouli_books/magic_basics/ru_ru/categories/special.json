@@ -1,0 +1,6 @@
+{
+  "name": "Особые руны",
+  "description": "Руны этого типа не похожи на другие и не поддаются классификации.",
+  "icon": "snr_engineering:rune_special_delay",
+  "sortnum": 6
+}

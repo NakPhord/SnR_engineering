@@ -8,6 +8,7 @@ import java.util.List;
 public class RandomSpell extends Spell{
 
     List<Double> childSpellsProbabilities = new ArrayList<>();
+    List<Spell> randomChildSpells = new ArrayList<>();
 
     @Override
     public boolean isComplete() {
@@ -16,7 +17,6 @@ public class RandomSpell extends Spell{
 
     @Override
     public void midCast(CastData data, SpellTarget source) {
-        List<Spell> childSpellsCopy = new ArrayList<>(childSpells);
         childSpells = new ArrayList<>();
 
         double rand = Math.random();
@@ -24,13 +24,11 @@ public class RandomSpell extends Spell{
         for (int i = 0; i < childSpellsProbabilities.size(); i++) {
             currentProbabilitySum += childSpellsProbabilities.get(i);
             if (rand < currentProbabilitySum) {
-                childSpells.add(childSpellsCopy.get(i));
+                childSpells.add(randomChildSpells.get(i));
                 break;
             }
         }
 
         super.midCast(data, source);
-
-        childSpells = childSpellsCopy;
     }
 }

@@ -1,0 +1,19 @@
+{
+  "name": "Куб",
+  "icon": "snr_engineering:rune_area_cubical",
+  "category": "snr_engineering:area",
+  "sortnum": 4005,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Куб",
+      "recipe": "snr_engineering:rune_area_cubical",
+      "text": "Эта область выбирает все цели в кубе с центром в источнике заклинания. $(br2)Расход маны - 0.1 * <Дальность>^3 ОМ"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Дальность> - Размер стороны куба$(li)<Влияние на источник> - Указывает, влияет ли заклинание на свой источник"
+    }
+  ]
+}

@@ -51,7 +51,6 @@ public class BreakBlockAction extends SpellAction {
 
     @Override
     public double getManaCost(CastData castData) {
-        if (getSuccessTargets(castData.getOwner(), Set.of(castData.getTarget())).isEmpty()) return 0;
         return 1;
     }
 }

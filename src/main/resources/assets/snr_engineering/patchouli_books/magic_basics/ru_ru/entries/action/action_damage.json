@@ -1,0 +1,19 @@
+{
+  "name": "Урон",
+  "icon": "snr_engineering:rune_action_damage",
+  "category": "snr_engineering:action",
+  "sortnum": 3000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Урон",
+      "recipe": "snr_engineering:rune_action_damage",
+      "text": "Это действие наносит урон существам. $(br2)Расход маны - <Урон>^1.2 ОМ $(cumulative_effect)<Имеет накопительный эффект>$().$(br2)Считается успешно выполненым, если цели можно нанести урон."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Урон> - Количество наносимого урона$(br2)При применении $(spell_element)стихии$() наносит стихийный магический урон."
+    }
+  ]
+}

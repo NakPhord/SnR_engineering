@@ -19,7 +19,7 @@ import java.util.Set;
 
 public class DamageAction extends SpellAction {
 
-    private final NumberParameter damage = new NumberParameter(Text.translatable("rune.parameter.damage"), 10, 0, 30, 1);
+    private final NumberParameter damage = new NumberParameter(Text.translatable("rune.parameter.damage"), 10, 1, 30, 1);
 
     @Override
     public void applyEffect(SpellOwner owner, Element element, Vec3d direction, Set<SpellTarget> targets) {

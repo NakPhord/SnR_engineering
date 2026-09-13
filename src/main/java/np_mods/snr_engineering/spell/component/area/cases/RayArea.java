@@ -47,6 +47,6 @@ public class RayArea extends SpellArea {
     @Override
     protected double getSelfManaCost(CastData data) {
         double effectiveWidth = Math.max(width.getValue(), 1);
-        return 0.1 * (Math.pow(effectiveWidth, 2) * range.getValue() + Math.pow(effectiveWidth, 3));
+        return 0.1 * Math.pow(effectiveWidth, 2) * range.getValue() + Math.pow(effectiveWidth, 3);
     }
 }

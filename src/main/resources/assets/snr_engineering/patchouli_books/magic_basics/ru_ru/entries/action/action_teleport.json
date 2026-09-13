@@ -1,0 +1,14 @@
+{
+  "name": "Телепорт",
+  "icon": "snr_engineering:rune_action_teleport",
+  "category": "snr_engineering:action",
+  "sortnum": 3006,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Телепорт",
+      "recipe": "snr_engineering:rune_action_teleport",
+      "text": "Телепортирует заклинателя в точку, где находится цель. $(br2)Расход маны - <Расстояние до цели> ОМ. $(br2)Считается успешно выполненым, если заклинатель является живым существом."
+    }
+  ]
+}

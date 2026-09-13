@@ -1,0 +1,19 @@
+{
+  "name": "Движимое",
+  "icon": "snr_engineering:rune_target_entity",
+  "category": "snr_engineering:target",
+  "sortnum": 8004,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Существо",
+      "recipe": "snr_engineering:rune_target_entity",
+      "text": "Заклинание может взаимодействовать только с движимыми объектами."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Не> - Меняет смысл руны, теперь заклинание может взаимодействовать только с НЕдвижимыми объектами."
+    }
+  ]
+}

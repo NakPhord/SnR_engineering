@@ -3,6 +3,7 @@ package np_mods.snr_engineering.spell.component.area.cases;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
+import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.util.Utils;
@@ -12,6 +13,7 @@ import java.util.Set;
 public class RayCastArea extends SpellArea{
 
     private final NumberParameter range = new NumberParameter(Text.translatable("rune.parameter.range"), 10, 1, 50, 1);
+    private final BooleanParameter blockSide = new BooleanParameter(Text.translatable("rune.parameter.block_side"), false);
 
     @Override
     public int getDuration() {
@@ -24,7 +26,8 @@ public class RayCastArea extends SpellArea{
                 origin,
                 targetType,
                 start,
-                Utils.copyVec3d(direction).multiply(range.getValue())
+                Utils.copyVec3d(direction).multiply(range.getValue()),
+                blockSide.getValue()
         );
         if (target != null)
             return Set.of(target);

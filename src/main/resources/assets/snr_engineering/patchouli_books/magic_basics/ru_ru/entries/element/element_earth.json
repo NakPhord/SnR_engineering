@@ -1,0 +1,13 @@
+{
+  "name": "Земля",
+  "icon": "snr_engineering:rune_element_earth",
+  "category": "snr_engineering:element",
+  "sortnum": 7003,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Земля",
+      "recipe": "snr_engineering:rune_element_earth"
+    }
+  ]
+}

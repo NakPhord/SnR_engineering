@@ -11,10 +11,7 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.item.MacroRuneItem;
-import np_mods.snr_engineering.item.RuneItem;
-import np_mods.snr_engineering.item.SpellBook;
-import np_mods.snr_engineering.item.VenusDenua;
+import np_mods.snr_engineering.item.*;
 
 public class ModItems {
     public static final TestMaterial testMaterial = new TestMaterial();
@@ -29,13 +26,15 @@ public class ModItems {
     public static final Item SPELL_BOOK = register(new SpellBook(), "spell_book");
     public static final Item MACRO_RUNE = register(new MacroRuneItem(), "macro_rune");
 
+    public static final Item ACTION_RUNE_ANNIHILATE = register(new RuneItem( "action/annihilate"), "rune_action_annihilate");
     public static final Item ACTION_RUNE_BREAK = register(new RuneItem( "action/break"), "rune_action_break");
     public static final Item ACTION_RUNE_DAMAGE = register(new RuneItem( "action/damage"), "rune_action_damage");
+    public static final Item ACTION_RUNE_EXPLOSION = register(new RuneItem( "action/explosion"), "rune_action_explosion");
     public static final Item ACTION_RUNE_HEAL = register(new RuneItem( "action/heal"), "rune_action_heal");
     public static final Item ACTION_RUNE_IMPULSE = register(new RuneItem( "action/impulse"), "rune_action_impulse");
-    public static final Item ACTION_RUNE_PlACE_DIRT = register(new RuneItem( "action/place_dirt"), "rune_action_place_dirt");
-    public static final Item ACTION_RUNE_PlACE_FIRE = register(new RuneItem( "action/fire"), "rune_action_place_fire");
-    public static final Item ACTION_RUNE_PlACE_WATER = register(new RuneItem( "action/water"), "rune_action_place_water");
+    public static final Item ACTION_RUNE_PlACE_DIRT = register(new RuneItem( "action/dirt"), "rune_action_dirt");
+    public static final Item ACTION_RUNE_PlACE_FIRE = register(new RuneItem( "action/fire"), "rune_action_fire");
+    public static final Item ACTION_RUNE_PlACE_WATER = register(new RuneItem( "action/water"), "rune_action_water");
     public static final Item ACTION_RUNE_SHIELD = register(new RuneItem( "action/shield"), "rune_action_shield");
     public static final Item ACTION_RUNE_TELEPORT = register(new RuneItem( "action/teleport"), "rune_action_teleport");
     public static final Item AREA_RUNE_CUBICAL = register(new RuneItem( "area/cubical"), "rune_area_cubical");
@@ -62,16 +61,18 @@ public class ModItems {
     public static final Item PRIORITY_RUNE_FARTHEST = register(new RuneItem( "priority/farthest"), "rune_priority_farthest");
     public static final Item PRIORITY_RUNES_HEALTH = register(new RuneItem( "priority/more_hp", "priority/less_hp"), "rune_priority_health");
     public static final Item PRIORITY_RUNE_NEAREST = register(new RuneItem( "priority/nearest"), "rune_priority_nearest");
+    public static final Item SPECIAL_RUNE_DELAY = register(new RuneItem( "special/delay"), "rune_special_delay");
+    public static final Item SPECIAL_RUNE_MAX_TARGETS = register(new RuneItem( "special/max_targets"), "rune_special_max_targets");
+    public static final Item SPECIAL_RUNE_PASSIVE = register(new RuneItem( "special/passive"), "rune_special_passive");
+    public static final Item SPECIAL_RUNE_STATIC = register(new RuneItem( "special/static"), "rune_special_static");
     public static final Item TARGET_RUNE_BLOCK = register(new RuneItem( "target/block"), "rune_target_block");
     public static final Item TARGET_RUNE_ENTITY = register(new RuneItem( "target/entity"), "rune_target_entity");
     public static final Item TARGET_RUNE_ITEM = register(new RuneItem( "target/item"), "rune_target_item");
     public static final Item TARGET_RUNE_LIVING_ENTITY = register(new RuneItem( "target/living_entity"), "rune_target_living_entity");
     public static final Item TARGET_RUNE_PLAYER = register(new RuneItem( "target/player"), "rune_target_player");
-    public static final Item TECHNICAL_RUNE_DELAY = register(new RuneItem( "technical/delay"), "rune_technical_delay");
-    public static final Item TECHNICAL_RUNE_MAX_TARGETS = register(new RuneItem( "technical/max_targets"), "rune_technical_max_targets");
-    public static final Item TECHNICAL_RUNE_PASSIVE = register(new RuneItem( "technical/passive"), "rune_technical_passive");
-    public static final Item TECHNICAL_RUNE_STATIC = register(new RuneItem( "technical/static"), "rune_technical_static");
     public static final Item TECHNICAL_RUNE_STOP = register(new RuneItem( "technical/stop"), "rune_technical_stop");
+
+    public static final Item FIRE_NECKLACE = register(new FireNecklace(), "fire_necklace");
 
     public static void initialize() {
         Registry.register(Registries.ITEM_GROUP, SNR_GROUP_KEY, SNR_GROUP);
@@ -81,10 +82,6 @@ public class ModItems {
             itemGroup.add(MACRO_RUNE);
 
             itemGroup.add(TECHNICAL_RUNE_STOP);
-            itemGroup.add(TECHNICAL_RUNE_DELAY);
-            itemGroup.add(TECHNICAL_RUNE_MAX_TARGETS);
-            itemGroup.add(TECHNICAL_RUNE_STATIC);
-            itemGroup.add(TECHNICAL_RUNE_PASSIVE);
 
             itemGroup.add(MOVE_RUNES_BASIC);
             itemGroup.add(MOVE_RUNES_BRANCH);
@@ -99,6 +96,8 @@ public class ModItems {
             itemGroup.add(ACTION_RUNE_PlACE_WATER);
             itemGroup.add(ACTION_RUNE_IMPULSE);
             itemGroup.add(ACTION_RUNE_TELEPORT);
+            itemGroup.add(ACTION_RUNE_ANNIHILATE);
+            itemGroup.add(ACTION_RUNE_EXPLOSION);
 
             itemGroup.add(AREA_RUNE_SELF);
             itemGroup.add(AREA_RUNE_RAYCAST);
@@ -118,6 +117,11 @@ public class ModItems {
             itemGroup.add(DIRECTION_RUNE_NEAREST);
             itemGroup.add(DIRECTION_RUNE_RANDOM);
             itemGroup.add(DIRECTION_RUNE_REDUCTION);
+
+            itemGroup.add(SPECIAL_RUNE_DELAY);
+            itemGroup.add(SPECIAL_RUNE_MAX_TARGETS);
+            itemGroup.add(SPECIAL_RUNE_STATIC);
+            itemGroup.add(SPECIAL_RUNE_PASSIVE);
 
             itemGroup.add(CONDITION_RUNE_HP_PERCENT);
             itemGroup.add(CONDITION_RUNE_MANA_PERCENT);

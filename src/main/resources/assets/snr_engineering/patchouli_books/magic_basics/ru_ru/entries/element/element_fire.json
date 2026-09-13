@@ -1,0 +1,13 @@
+{
+  "name": "Огонь",
+  "icon": "snr_engineering:rune_element_fire",
+  "category": "snr_engineering:element",
+  "sortnum": 7001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Огонь",
+      "recipe": "snr_engineering:rune_element_fire"
+    }
+  ]
+}

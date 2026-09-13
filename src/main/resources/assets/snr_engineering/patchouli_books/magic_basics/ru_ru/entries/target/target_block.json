@@ -1,0 +1,19 @@
+{
+  "name": "Блок",
+  "icon": "snr_engineering:rune_target_block",
+  "category": "snr_engineering:target",
+  "sortnum": 8000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Блок",
+      "recipe": "snr_engineering:rune_target_block",
+      "text": "Заклинание может взаимодействовать только с блоками."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Не> - Меняет смысл руны, теперь заклинание может взаимодействовать только с НЕ блоками."
+    }
+  ]
+}

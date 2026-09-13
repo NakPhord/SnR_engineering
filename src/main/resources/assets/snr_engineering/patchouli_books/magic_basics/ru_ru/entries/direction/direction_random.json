@@ -1,0 +1,14 @@
+{
+  "name": "Случайное",
+  "icon": "snr_engineering:rune_direction_random",
+  "category": "snr_engineering:direction",
+  "sortnum": 5004,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Случайное",
+      "recipe": "snr_engineering:rune_direction_random",
+      "text": "Заклинание направляется в случайную сторону."
+    }
+  ]
+}

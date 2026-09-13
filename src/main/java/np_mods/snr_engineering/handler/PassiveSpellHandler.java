@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.locks.ReentrantLock;
 
-public class PassiveSpellHandler implements ServerTickEvents.StartTick{
+public class PassiveSpellHandler implements ServerTickEvents.StartTick {
     private static final Map<SpellOwner, List<PassiveSpellTask>> ownersTasks = new ConcurrentHashMap<>();
     private static final ReentrantLock lock = new ReentrantLock();
 

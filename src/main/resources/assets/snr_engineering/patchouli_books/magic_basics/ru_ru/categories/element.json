@@ -1,0 +1,6 @@
+{
+  "name": "Руны стихий",
+  "description": "Руны этого типа меняют стихию заклинания, если это возможно.",
+  "icon": "snr_engineering:rune_element_fire",
+  "sortnum": 7
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Импульс",
+  "icon": "snr_engineering:rune_action_impulse",
+  "category": "snr_engineering:action",
+  "sortnum": 3009,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Импульс",
+      "recipe": "snr_engineering:rune_action_impulse",
+      "text": "Это действие толкает движимые объекты. $(br2)Расход маны - 0.5 * <Сила>^2 ОМ.$(br2)Считается успешно выполненым, если цель можно двигать."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Сила> - Сила с которой толкается цель $(br2)Является заклинанием $(spell_element)стихии$() воздуха."
+    }
+  ]
+}

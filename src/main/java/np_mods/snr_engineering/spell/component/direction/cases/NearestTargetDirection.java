@@ -34,6 +34,6 @@ public class NearestTargetDirection extends DirectionModifier {
 
     @Override
     public double getManaCost(CastData data) {
-        return 10;
+        return range.getValue();
     }
 }

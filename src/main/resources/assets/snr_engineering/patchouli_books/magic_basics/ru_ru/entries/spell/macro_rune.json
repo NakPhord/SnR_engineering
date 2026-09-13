@@ -1,0 +1,28 @@
+{
+  "name": "Руна Макрос",
+  "icon": "snr_engineering:macro_rune",
+  "category": "snr_engineering:spell",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "snr_engineering:macro_rune",
+      "text": "$(spell_macro)Руна макрос$() позволяет записать несколько рун в одну. Это может быть полезно, для часто встречающихся последовательностей рун. При создании вы можете указать название и нарисовать внешний вид руны. Впоследствии это можно изменить."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Внутри $(spell_macro)руны макроса$() находится ещё одна сетка с рунами, назовем её $(macro_inner)внутренней$(). Основную сетку, будем называть $(macro_outer)внешней$().$(br2)Если при чтении $(macro_outer)внешней$() сетки встретилась $(spell_macro)руна макрос$(), то чтение переходит во $(macro_inner)внутреннюю$().$(br2)Если при её чтении встретилась граница или $(spell_technical)руна \"Выход\"$() продолжается чтение $(macro_outer)внешней$(), начиная с клетки после $(spell_macro)руны макроса$()."
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Пример",
+      "text": "Макрос создает временный блок земли",
+      "images": ["snr_engineering:textures/book/temp_block_macro.png"]
+    },
+    {
+      "type": "patchouli:image",
+      "text": "Применение макроса, чтобы временный блок создавался в точке взгляда.",
+      "images": ["snr_engineering:textures/book/macro_example.png"]
+    }
+  ]
+}

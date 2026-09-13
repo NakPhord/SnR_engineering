@@ -1,0 +1,14 @@
+{
+  "name": "Источник",
+  "icon": "snr_engineering:rune_area_self",
+  "category": "snr_engineering:area",
+  "sortnum": 4000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Источник",
+      "recipe": "snr_engineering:rune_area_self",
+      "text": "Эта область выбирает источник в качестве цели. $(br2)Расход маны - 0 ОМ"
+    }
+  ]
+}

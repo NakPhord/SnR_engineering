@@ -1,0 +1,14 @@
+{
+  "name": "Ближайшее",
+  "icon": "snr_engineering:rune_priority_nearest",
+  "category": "snr_engineering:priority",
+  "sortnum": 9000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Ближайшее",
+      "recipe": "snr_engineering:rune_priority_nearest",
+      "text": "В приоритете самые близкие к источнику заклинания цели."
+    }
+  ]
+}

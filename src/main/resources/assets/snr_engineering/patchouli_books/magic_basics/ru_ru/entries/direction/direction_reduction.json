@@ -1,0 +1,19 @@
+{
+  "name": "К оси",
+  "icon": "snr_engineering:rune_direction_reduction",
+  "category": "snr_engineering:direction",
+  "sortnum": 5001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "К оси",
+      "recipe": "snr_engineering:rune_direction_reduction",
+      "text": "Заклинание направляется вдоль ближайшей оси $(br)(+X, +Y, +Z, -X, -Y, -Z). $(br2)Расход маны - 1 ОМ"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Игнорировать Y> - Указывает, что стоит приводить направление только к осям X и Z"
+    }
+  ]
+}

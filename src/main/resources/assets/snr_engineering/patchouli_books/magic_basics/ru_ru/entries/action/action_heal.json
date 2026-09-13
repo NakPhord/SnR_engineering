@@ -1,0 +1,19 @@
+{
+  "name": "Лечение",
+  "icon": "snr_engineering:rune_action_heal",
+  "category": "snr_engineering:action",
+  "sortnum": 3001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Лечение",
+      "recipe": "snr_engineering:rune_action_heal",
+      "text": "Это действие лечит существ. $(br2)Расход маны - $(br)<Кол-во лечения> * 0.7 ОМ.$(br2)Считается успешно выполненым, если цель не была полностью здорова."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Кол-во лечения> - Количество исцеляемого здоровья"
+    }
+  ]
+}

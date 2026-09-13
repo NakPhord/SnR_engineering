@@ -1,0 +1,19 @@
+{
+  "name": "Земля",
+  "icon": "snr_engineering:rune_action_dirt",
+  "category": "snr_engineering:action",
+  "sortnum": 3004,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Земля",
+      "recipe": "snr_engineering:rune_action_dirt",
+      "text": "Это действие создаёт блок земли. $(br2)Расход маны - 0.2 ОМ за блок. $(br2)Считается успешно выполненым, если блок был создан."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Является заклинанием $(spell_element)стихии$() земли."
+    }
+  ]
+}

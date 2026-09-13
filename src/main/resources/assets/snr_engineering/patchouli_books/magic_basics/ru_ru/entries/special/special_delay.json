@@ -1,0 +1,19 @@
+{
+  "name": "Задержка",
+  "icon": "snr_engineering:rune_special_delay",
+  "category": "snr_engineering:special",
+  "sortnum": 6000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Задержка",
+      "recipe": "snr_engineering:rune_special_delay",
+      "text": "Добавляет задержку перед вызовом заклинания."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Задержка> - Задержка перед вызовом в тиках"
+    }
+  ]
+}

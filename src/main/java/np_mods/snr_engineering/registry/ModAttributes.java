@@ -1,5 +1,6 @@
 package np_mods.snr_engineering.registry;
 
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.ClampedEntityAttribute;
@@ -8,6 +9,8 @@ import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.util.Identifier;
+import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.mixin.AttributeMixin;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;
@@ -18,19 +21,19 @@ import java.util.Map;
 
 public class ModAttributes {
 
-    public static final EntityAttribute GENERIC_MAX_MANA = register("generic.max_mana", new ClampedEntityAttribute("attribute.name.generic.max_mana", 100, 1, 1000000)).setTracked(true);
-    public static final EntityAttribute GENERIC_MANA_REGENERATION = register("generic.mana_regeneration", new ClampedEntityAttribute("attribute.name.generic.mana_regeneration", 10, 1, 1000000)).setTracked(true);
-    public static final EntityAttribute GENERIC_MAX_PASSIVE_SPELLS = register("generic.max_passive_spells", new ClampedEntityAttribute("attribute.name.generic.max_passive_spells", 3, 1, 100)).setTracked(true);
+    public static final EntityAttribute GENERIC_MAX_MANA = register(new Identifier(SnREngineering.MOD_ID,"generic.max_mana"), new ClampedEntityAttribute("attribute.name.generic.max_mana", 100, 1, 1000000)).setTracked(true);
+    public static final EntityAttribute GENERIC_MANA_REGENERATION = register(new Identifier(SnREngineering.MOD_ID,"generic.mana_regeneration"), new ClampedEntityAttribute("attribute.name.generic.mana_regeneration", 10, 1, 1000000)).setTracked(true);
+    public static final EntityAttribute GENERIC_MAX_PASSIVE_SPELLS = register(new Identifier(SnREngineering.MOD_ID,"generic.max_passive_spells"), new ClampedEntityAttribute("attribute.name.generic.max_passive_spells", 3, 1, 100)).setTracked(true);
     private static final Map<Element, EntityAttribute> elementalMaxManaData = new HashMap<>();
 
-    private static EntityAttribute register(String id, EntityAttribute attribute) {
+    private static EntityAttribute register(Identifier id, EntityAttribute attribute) {
         return Registry.register(Registries.ATTRIBUTE, id, attribute);
     }
 
     public static void initialize() {
         for (Element element : Elements.getElements()) {
             String id = element.getId();
-            elementalMaxManaData.put(element, register("generic.max_mana." + id, new ClampedEntityAttribute("attribute.name.generic.max_mana." + id, 0, 0, 1000000)).setTracked(true));
+            elementalMaxManaData.put(element, register(new Identifier(SnREngineering.MOD_ID,"generic.max_mana." + id), new ClampedEntityAttribute("attribute.name.generic.max_mana." + id, 0, 0, 1000000)).setTracked(true));
         }
         AttributeMixin.setCustomAttributes(applyCustomAttributes(AttributeMixin.getCustomAttributes()));
     }
@@ -73,5 +76,13 @@ public class ModAttributes {
 
     public static EntityAttribute getElementalAttribute(Element element) {
         return elementalMaxManaData.get(element);
+    }
+
+    public static double getOrDefault(Entity entity, EntityAttribute attribute, double defaultValue) {
+        if (entity instanceof LivingEntity livingEntity) {
+            EntityAttributeInstance instance = livingEntity.getAttributeInstance(attribute);
+            return instance == null ? defaultValue : instance.getValue();
+        }
+        return defaultValue;
     }
 }

@@ -1,0 +1,19 @@
+{
+  "name": "Счётчик",
+  "icon": "snr_engineering:rune_condition_counter",
+  "category": "snr_engineering:condition",
+  "sortnum": 10002,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Счётчик",
+      "recipe": "snr_engineering:rune_condition_counter",
+      "text": "Заклинание с этим условием может сработать не более N раз.$(br)Если несколько заклинаний имеют одну и ту же руну \"Счётчик\", то они суммарно могут сработать не более N раз"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Количество> - Сколько раз может сработать заклинание"
+    }
+  ]
+}

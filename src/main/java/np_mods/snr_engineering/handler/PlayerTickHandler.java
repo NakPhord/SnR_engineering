@@ -18,7 +18,7 @@ public class PlayerTickHandler implements ServerTickEvents.StartTick {
 
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
             if (CardinalComponents.MANA_REGENERATION_DELAY.get(player).getValue() <= 0) {
-                new ManaData(player).restoreMana(player.getAttributeValue(ModAttributes.GENERIC_MANA_REGENERATION));
+                new ManaData(player).restoreMana(ModAttributes.getOrDefault(player, ModAttributes.GENERIC_MANA_REGENERATION, 0));
             } else {
                 CardinalComponents.MANA_REGENERATION_DELAY.get(player).decrement();
             }

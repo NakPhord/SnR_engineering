@@ -1,9 +1,6 @@
 package np_mods.snr_engineering.data;
 
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.attribute.EntityAttribute;
-import net.minecraft.entity.attribute.EntityAttributeInstance;
 import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.registry.ModAttributes;
 import np_mods.snr_engineering.spell.component.element.Element;
@@ -25,11 +22,11 @@ public class ManaData {
         this.owner = owner;
         double regularMana = CardinalComponents.getMana(owner, Elements.NO_ELEMENT);
         double regularMaxMana = 0;
-        allMaxMana = getAttribute(owner, ModAttributes.GENERIC_MAX_MANA);
+        allMaxMana = ModAttributes.getOrDefault(owner, ModAttributes.GENERIC_MAX_MANA, 1);
 
         for (Element element : Elements.getElements()) {
             double elementMana = CardinalComponents.getMana(owner, element);
-            double elementMaxMana = getAttribute(owner, ModAttributes.getElementalAttribute(element));
+            double elementMaxMana = ModAttributes.getOrDefault(owner, ModAttributes.getElementalAttribute(element), 0);
             if (elementMana > elementMaxMana) elementMana = elementMaxMana;
             elementalMana.put(element, new ManaType(elementMana, elementMaxMana));
         }
@@ -45,13 +42,6 @@ public class ManaData {
 
         if (regularMana > regularMaxMana) regularMana = regularMaxMana;
         this.regularMana = new ManaType(regularMana, regularMaxMana);
-    }
-    private static double getAttribute(Entity entity, EntityAttribute attribute) {
-        if (entity instanceof LivingEntity livingEntity) {
-            EntityAttributeInstance instance = livingEntity.getAttributeInstance(attribute);
-            return instance == null ? 1 : instance.getValue();
-        }
-        return 0;
     }
 
     public void restoreMana(double amount) {

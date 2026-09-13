@@ -1,0 +1,19 @@
+{
+  "name": "Человек",
+  "icon": "snr_engineering:rune_target_player",
+  "category": "snr_engineering:target",
+  "sortnum": 8001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Человек",
+      "recipe": "snr_engineering:rune_target_player",
+      "text": "Заклинание может взаимодействовать только с людьми."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Не> - Меняет смысл руны, теперь заклинание может взаимодействовать только с НЕ людьми."
+    }
+  ]
+}

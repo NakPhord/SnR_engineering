@@ -30,7 +30,7 @@ public class RuneListWidget extends ClickableWidget {
     private static final Identifier SLIDER_MIDDLE = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/slider_middle.png");
     private static final Identifier SLIDER_BOTTOM = new Identifier(SnREngineering.MOD_ID, "textures/gui/runelist/slider_bottom.png");
     private static final int
-            LIST_WIDTH = 132, LIST_HEIGHT = 196,
+            LIST_WIDTH = 121, LIST_HEIGHT = 196,
             RUNE_X = 34, RUNE_Y = 24, RUNE_SIZE = 16, RUNE_GAP = 13,
             SELECTION_X = 27, SELECTION_Y = 19, SELECTION_WIDTH = 84, SELECTION_HEIGHT = 26, SELECTION_GAP = 3,
             TEXT_X = 58, TEXT_Y = 28, TEXT_WIDTH = 49, TEXT_HEIGHT = 8, TEXT_GAP = 21,

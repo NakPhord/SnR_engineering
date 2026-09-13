@@ -1,0 +1,14 @@
+{
+  "name": "Оси",
+  "icon": "snr_engineering:rune_direction_axis",
+  "category": "snr_engineering:direction",
+  "sortnum": 5000,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Оси",
+      "recipe": "snr_engineering:rune_direction_axis",
+      "text": "Заклинание направляется в сторону оси X, Y или Z.$(br)Напомним, что X это направление на восток, Z на юг, а Y вертикально вверх."
+    }
+  ]
+}

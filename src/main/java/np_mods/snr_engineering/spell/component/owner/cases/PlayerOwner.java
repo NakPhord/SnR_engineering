@@ -1,6 +1,7 @@
 package np_mods.snr_engineering.spell.component.owner.cases;
 
 import np_mods.snr_engineering.data.ManaData;
+import np_mods.snr_engineering.registry.ModAttributes;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
@@ -26,7 +27,7 @@ public class PlayerOwner implements SpellOwner {
 
     @Override
     public int getMaxPassiveSpells() {
-        return 3;
+        return (int) ModAttributes.getOrDefault(player.getEntity(), ModAttributes.GENERIC_MAX_PASSIVE_SPELLS, 0);
     }
 
     @Override

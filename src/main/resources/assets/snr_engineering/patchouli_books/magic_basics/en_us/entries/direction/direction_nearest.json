@@ -1,0 +1,19 @@
+{
+  "name": "Ближайшее",
+  "icon": "snr_engineering:rune_direction_nearest",
+  "category": "snr_engineering:direction",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Ближайшее",
+      "recipe": "snr_engineering:rune_direction_nearest",
+      "text": "Заклинание направляется в сторону ближайшей цели с учётом рун $(spell_target)цели$(). $(br2)Расход маны - <Дальность> ОМ"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Дальность> - Максимальный радиус в котором ищутся цели"
+    }
+  ]
+}

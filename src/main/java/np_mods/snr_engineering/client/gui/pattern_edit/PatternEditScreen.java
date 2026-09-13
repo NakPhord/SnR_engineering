@@ -29,10 +29,10 @@ public class PatternEditScreen extends Screen {
 
     private static final short ROW_SIZE = 9;
     private static final int
-            WIDTH = 384, HEIGHT = 216,
-            GRID_X = 11, GRID_Y = 15,
-            RUNE_LIST_X = 206, RUNE_LIST_Y = 5,
-            TAB_SECTION_X = 335;
+            WIDTH = 416, HEIGHT = 234,
+            GRID_X = 4, GRID_Y = 24,
+            RUNE_LIST_X = 197, RUNE_LIST_Y = 14,
+            TAB_SECTION_X = 321;
 
     private final PatternEditScreenState state;
 

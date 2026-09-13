@@ -1,0 +1,19 @@
+{
+  "name": "Предел целей",
+  "icon": "snr_engineering:rune_special_max_targets",
+  "category": "snr_engineering:special",
+  "sortnum": 6001,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Предел целей",
+      "recipe": "snr_engineering:rune_special_max_targets",
+      "text": "Ограничивает количество целей, на которое может влиять заклинание."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Количество> - Количество целей, на которое может влиять заклинание$(li)<За тик> - Некотрые области работают несколько тиков, этот параметр позволяет ограничить количество целей за один тик, а не за всё время в целом."
+    }
+  ]
+}

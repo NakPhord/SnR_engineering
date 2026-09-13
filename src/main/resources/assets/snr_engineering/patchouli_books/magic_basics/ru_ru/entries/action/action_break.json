@@ -1,0 +1,14 @@
+{
+  "name": "Сломать",
+  "icon": "snr_engineering:rune_action_break",
+  "category": "snr_engineering:action",
+  "sortnum": 3002,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Сломать",
+      "recipe": "snr_engineering:rune_action_break",
+      "text": "Это действие ломает блок, после чего вы сможете его собрать. $(br2)Расход маны - 1 ОМ за блок. $(br2)Считается успешно выполненым, если блок был сломан."
+    }
+  ]
+}

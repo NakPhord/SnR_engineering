@@ -1,6 +1,7 @@
 package np_mods.snr_engineering.spell;
 
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
 
 public class CompiledRandomSpell extends CompiledSpell<RandomSpell>{
 
@@ -19,7 +20,8 @@ public class CompiledRandomSpell extends CompiledSpell<RandomSpell>{
     }
 
     public void addChildSpell(Spell childSpell, Double probability) {
-        super.addChildSpell(childSpell);
+        if (isStatic()) childSpell.manaConsumptionType = ManaConsumptionType.POST_STATIC;
+        spell.randomChildSpells.add(childSpell);
         spell.childSpellsProbabilities.add(probability);
     }
 

@@ -1,0 +1,13 @@
+{
+  "name": "Воздух",
+  "icon": "snr_engineering:rune_element_air",
+  "category": "snr_engineering:element",
+  "sortnum": 7002,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Воздух",
+      "recipe": "snr_engineering:rune_element_air"
+    }
+  ]
+}

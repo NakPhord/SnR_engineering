@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "snr_engineering:item/rune/technical/delay"
-  }
-}

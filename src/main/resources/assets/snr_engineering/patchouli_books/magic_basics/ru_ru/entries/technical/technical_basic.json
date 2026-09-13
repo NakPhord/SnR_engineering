@@ -1,0 +1,12 @@
+{
+  "name": "Базовые",
+  "icon": "snr_engineering:textures/gui/rune/technical/start.png",
+  "category": "snr_engineering:technical",
+  "sortnum": 1000,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "\"Старт\" - указывает, где начинать $(l:snr_engineering:spell/reading)чтение рун$().$(br2)\"Пусто\" - ничего не делает.$(br2)\"Выход\" - позволяет выйти из $(spell_macro)руны макроса$()."
+    }
+  ]
+}

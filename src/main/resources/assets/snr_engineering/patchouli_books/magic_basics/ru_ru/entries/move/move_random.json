@@ -1,0 +1,19 @@
+{
+  "name": "Случайные",
+  "icon": "snr_engineering:rune_move_random",
+  "category": "snr_engineering:move",
+  "sortnum": 2002,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Случайные",
+      "recipe": "snr_engineering:rune_move_random",
+      "text": "Руны, которые направляют поток чтения рун в одну из нескольких сторон."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Шанс> - Шанс направить поток в сторону темной стрелки$(br)(измеряется в процентах)"
+    }
+  ]
+}

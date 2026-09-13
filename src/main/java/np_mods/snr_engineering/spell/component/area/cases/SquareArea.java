@@ -15,8 +15,8 @@ import java.util.Set;
 
 public class SquareArea extends SpellArea {
 
-    private final NumberParameter range = new NumberParameter(Text.translatable("rune.parameter.range"), 11, 1, 100, 1);
-    private final BooleanParameter affectOnOrigin = new BooleanParameter(Text.translatable("rune.parameter.affect_on_origin"), false);
+    private final NumberParameter range = new NumberParameter(Text.translatable("rune.parameter.range"), 3, 1, 21, 1);
+    private final BooleanParameter affectOnOrigin = new BooleanParameter(Text.translatable("rune.parameter.affect_on_origin"), true);
 
     @Override
     public int getDuration() {

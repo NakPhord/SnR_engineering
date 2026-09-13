@@ -1,0 +1,31 @@
+{
+  "name": "item.snr_engineering.magic_basics",
+  "subtitle": "item.snr_engineering.magic_basics.subtitle",
+  "landing_text": "item.snr_engineering.magic_basics.landing",
+  "book_texture": "patchouli:textures/gui/book_red.png",
+  "model": "snr_engineering:magic_basics",
+  "creative_tab": "snr_engineering:snr_engineering",
+  "use_resource_pack": true,
+  "show_progress": false,
+  "macros": {
+    "$(spell_modifier)": "$(2)",
+    "$(spell_area)": "$(l:snr_engineering:area)$(3)",
+    "$(spell_action)": "$(l:snr_engineering:action)$(4)",
+    "$(spell_technical)": "$(l:snr_engineering:technical)$(8)",
+    "$(spell_move)": "$(l:snr_engineering:move)$(#f99b23)",
+    "$(spell_direction)": "$(l:snr_engineering:direction)$(#c45712)",
+    "$(spell_special)": "$(l:snr_engineering:special)$(#0e5a68)",
+    "$(spell_element)": "$(l:snr_engineering:element)$(#ce7699)",
+    "$(spell_target)": "$(l:snr_engineering:target)$(2)",
+    "$(spell_priority)": "$(l:snr_engineering:priority)$(1)",
+    "$(spell_condition)": "$(l:snr_engineering:condition)$(5)",
+    "$(spell_macro)": "$(l:snr_engineering:spell/macro_rune)$(#7b2506)",
+    "$(macro_inner)": "$(2)",
+    "$(macro_outer)": "$(4)",
+    "$(element_air)": "$(#0e5a68)",
+    "$(element_earth)": "$(#7b2506)",
+    "$(element_fire)": "$(#c45712)",
+    "$(element_water)": "$(1)",
+    "$(cumulative_effect)": "$(l:snr_engineering:spell/mana#cumulative_effect)"
+  }
+}

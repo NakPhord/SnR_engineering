@@ -1,0 +1,19 @@
+{
+  "name": "Существо",
+  "icon": "snr_engineering:rune_target_living_entity",
+  "category": "snr_engineering:target",
+  "sortnum": 8002,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Существо",
+      "recipe": "snr_engineering:rune_target_living_entity",
+      "text": "Заклинание может взаимодействовать только с существами."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Не> - Меняет смысл руны, теперь заклинание может взаимодействовать только с НЕ существами."
+    }
+  ]
+}

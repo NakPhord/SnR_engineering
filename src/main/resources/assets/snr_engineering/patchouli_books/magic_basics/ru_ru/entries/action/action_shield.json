@@ -1,0 +1,19 @@
+{
+  "name": "Щит",
+  "icon": "snr_engineering:rune_action_shield",
+  "category": "snr_engineering:action",
+  "sortnum": 3010,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Щит",
+      "recipe": "snr_engineering:rune_action_shield",
+      "text": "Это действие создаёт щит для заклинателя. $(br2)Расход маны - <Щит> ОМ. $(br2)Считается успешно выполненым, если заклинатель является человеком"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Щит> - Количество создаваемого щита$(br2)При применении $(spell_element)стихии$() создаёт стихийный щит."
+    }
+  ]
+}

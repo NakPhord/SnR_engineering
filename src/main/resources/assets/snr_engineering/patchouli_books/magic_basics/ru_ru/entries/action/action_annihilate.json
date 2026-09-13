@@ -1,0 +1,14 @@
+{
+  "name": "Аннигилировать",
+  "icon": "snr_engineering:rune_action_annihilate",
+  "category": "snr_engineering:action",
+  "sortnum": 3003,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Аннигилировать",
+      "recipe": "snr_engineering:rune_action_annihilate",
+      "text": "Это действие полностью уничтожает блок, так что от него не остаётся даже пыли. $(br2)Расход маны - 0.2 ОМ за блок. $(br2)Считается успешно выполненым, если блок был аннигилирован."
+    }
+  ]
+}

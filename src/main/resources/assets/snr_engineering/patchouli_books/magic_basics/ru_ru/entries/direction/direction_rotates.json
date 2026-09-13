@@ -1,0 +1,19 @@
+{
+  "name": "Повороты",
+  "icon": "snr_engineering:rune_direction_rotates",
+  "category": "snr_engineering:direction",
+  "sortnum": 5002,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "title": "Повороты",
+      "recipe": "snr_engineering:rune_direction_rotates",
+      "text": "Направление заклинания поворачивается в соответствующую сторону."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Особенности",
+      "text": "Параметры:$(li)<Дальность> - Максимальный радиус в котором ищутся цели"
+    }
+  ]
+}

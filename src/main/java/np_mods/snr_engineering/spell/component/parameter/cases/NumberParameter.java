@@ -31,6 +31,11 @@ public class NumberParameter extends SpellParameter<Double> implements Cloneable
     @Override
     public void setValue(Double value) {
         this.value = Math.min(Math.max(value, minValue), maxValue);
+        double offset = this.value % step;
+        if (offset < step / 2)
+            this.value -= offset;
+        else
+            this.value += (step - offset);
     }
 
     @Override

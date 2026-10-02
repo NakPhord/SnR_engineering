@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Health",
   "icon": "snr_engineering:rune_priority_health",
   "category": "snr_engineering:priority",
-  "sortnum": 3,
+  "sortnum": 9002,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Health",
+      "recipe": "snr_engineering:rune_priority_health",
+      "text": "Two runes that prioritize targets with either the highest or the lowest health."
     }
   ]
 }

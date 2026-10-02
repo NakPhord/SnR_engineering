@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "To Axis",
   "icon": "snr_engineering:rune_direction_reduction",
   "category": "snr_engineering:direction",
-  "sortnum": 2,
+  "sortnum": 5001,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "To Axis",
+      "recipe": "snr_engineering:rune_direction_reduction",
+      "text": "The spell is directed along the nearest axis (+X, +Y, +Z, -X, -Y, -Z). Mana cost - 1 MP."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li) <Ignore Y> - Specifies that the direction should be aligned only with the X and Z axes."
     }
   ]
 }

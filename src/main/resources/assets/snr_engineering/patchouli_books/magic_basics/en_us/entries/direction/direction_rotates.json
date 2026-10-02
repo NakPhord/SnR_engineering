@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Rotates",
   "icon": "snr_engineering:rune_direction_rotates",
   "category": "snr_engineering:direction",
-  "sortnum": 3,
+  "sortnum": 5002,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Rotates",
+      "recipe": "snr_engineering:rune_direction_rotates",
+      "text": "The spell's direction rotates by <Degree>."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Degree> - The degree of the angle by which the direction rotates."
     }
   ]
 }

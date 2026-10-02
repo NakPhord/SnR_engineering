@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_action_teleport"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Counter",
   "icon": "snr_engineering:rune_condition_counter",
   "category": "snr_engineering:condition",
-  "sortnum": 3,
+  "sortnum": 10002,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Counter",
+      "recipe": "snr_engineering:rune_condition_counter",
+      "text": "A spell with this condition will trigger no more than <Amount> times.$(br)If multiple spells share the same \"Counter\" rune, their combined total number of triggers cannot exceed <Amount>."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Amount> - How many times the spell can be cast"
     }
   ]
 }

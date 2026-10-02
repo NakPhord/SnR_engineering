@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Random",
   "icon": "snr_engineering:rune_direction_random",
   "category": "snr_engineering:direction",
-  "sortnum": 1,
+  "sortnum": 5004,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Random",
+      "recipe": "snr_engineering:rune_direction_random",
+      "text": "The spell is directed in a random direction."
     }
   ]
 }

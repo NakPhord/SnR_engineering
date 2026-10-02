@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Item",
   "icon": "snr_engineering:rune_target_item",
   "category": "snr_engineering:target",
-  "sortnum": 4,
+  "sortnum": 8003,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Item",
+      "recipe": "snr_engineering:rune_target_item",
+      "text": "The spell can interact only with items."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Not> - Changes the rune's meaning, the spell can now interact only with non-items."
     }
   ]
 }

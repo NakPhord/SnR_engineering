@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Move runes",
+  "description": "Runes of this type redirect or branch the spell-reading flow; this allows, for instance, complex spells to be inscribed using runes.",
   "icon": "snr_engineering:rune_move_basic",
   "sortnum": 2
 }

@@ -14,7 +14,7 @@ import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.*;
 
-public class Spell implements ManaConsumable {
+public class Spell implements ManaConsumable{
     private static final int MAX_CAST_COUNT = 10000;
     private int castCount = 0;
 

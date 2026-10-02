@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Farthest",
   "icon": "snr_engineering:rune_priority_farthest",
   "category": "snr_engineering:priority",
-  "sortnum": 2,
+  "sortnum": 9001,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Farthest",
+      "recipe": "snr_engineering:rune_priority_farthest",
+      "text": "Targets furthest from the spell's source are prioritized."
     }
   ]
 }

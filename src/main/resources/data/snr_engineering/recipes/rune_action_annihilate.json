@@ -15,5 +15,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_action_annihilate"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

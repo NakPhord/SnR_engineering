@@ -15,5 +15,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_special_delay"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Stop",
   "icon": "snr_engineering:rune_technical_stop",
   "category": "snr_engineering:technical",
-  "sortnum": 2,
+  "sortnum": 1001,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Stop",
+      "recipe": "snr_engineering:rune_technical_stop",
+      "text": "Stops the spell-reading flow in this branch. It has no effect on the reading of other branches."
     }
   ]
 }

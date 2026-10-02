@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Annihilate",
   "icon": "snr_engineering:rune_action_annihilate",
   "category": "snr_engineering:action",
-  "sortnum": 4,
+  "sortnum": 3003,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Annihilate",
+      "recipe": "snr_engineering:rune_action_annihilate",
+      "text": "This action completely destroys the block, leaving not even dust behind. $(br2)Mana cost - 0.2 MP per block. $(br2)Considered successful if the block was annihilated."
     }
   ]
 }

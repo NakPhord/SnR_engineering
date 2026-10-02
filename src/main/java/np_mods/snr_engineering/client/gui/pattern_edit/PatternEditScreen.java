@@ -65,7 +65,7 @@ public class PatternEditScreen extends Screen {
 
         float scaleFactor = (float) (1 / client.getWindow().getScaleFactor());
 
-        int pixelCoeff = Math.max(screenWidth / WIDTH, 1);
+        int pixelCoeff = (int) Math.floor(Math.max(screenWidth / WIDTH, 1) * (client.getWindow().getScaleFactor() / (client.getWindow().getWidth() / 480)));
 
         int trueWidth = pixelCoeff * WIDTH;
         int trueHeight = pixelCoeff * HEIGHT;

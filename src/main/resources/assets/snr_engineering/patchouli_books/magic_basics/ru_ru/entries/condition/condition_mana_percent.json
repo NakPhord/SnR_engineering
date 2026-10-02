@@ -8,7 +8,7 @@
       "type": "patchouli:crafting",
       "title": "Процент ОМ",
       "recipe": "snr_engineering:rune_condition_mana_percent",
-      "text": "Заклинание с этим условием работает, если у цели больше/меньше определенного процента ОМ."
+      "text": "Заклинание с этим условием сработает, если у цели больше/меньше <Процент> ОМ."
     },
     {
       "type": "patchouli:text",

@@ -24,5 +24,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_target_block"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

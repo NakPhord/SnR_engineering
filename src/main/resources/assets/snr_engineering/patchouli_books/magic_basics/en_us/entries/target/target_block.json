@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Block",
   "icon": "snr_engineering:rune_target_block",
   "category": "snr_engineering:target",
-  "sortnum": 1,
+  "sortnum": 8000,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Block",
+      "recipe": "snr_engineering:rune_target_block",
+      "text": "The spell can interact only with blocks."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Not> - Changes the rune's meaning, the spell can now interact only with non-blocks."
     }
   ]
 }

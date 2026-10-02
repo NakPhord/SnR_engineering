@@ -15,5 +15,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_area_self"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

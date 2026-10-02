@@ -1,0 +1,71 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_leather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "minecraft:leather"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_leather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "snr_engineering:rune_action_annihilate",
+      "snr_engineering:rune_action_break",
+      "snr_engineering:rune_action_damage",
+      "snr_engineering:rune_action_explosion",
+      "snr_engineering:rune_action_heal",
+      "snr_engineering:rune_action_impulse",
+      "snr_engineering:rune_action_dirt",
+      "snr_engineering:rune_action_fire",
+      "snr_engineering:rune_action_water",
+      "snr_engineering:rune_action_shield",
+      "snr_engineering:rune_action_teleport",
+      "snr_engineering:rune_area_cubical",
+      "snr_engineering:rune_area_projectile",
+      "snr_engineering:rune_area_ray",
+      "snr_engineering:rune_area_raycast",
+      "snr_engineering:rune_area_self",
+      "snr_engineering:rune_area_square",
+      "snr_engineering:rune_condition_counter",
+      "snr_engineering:rune_condition_hp_percent",
+      "snr_engineering:rune_condition_mana_percent",
+      "snr_engineering:rune_direction_axis",
+      "snr_engineering:rune_direction_nearest",
+      "snr_engineering:rune_direction_random",
+      "snr_engineering:rune_direction_reduction",
+      "snr_engineering:rune_direction_rotates",
+      "snr_engineering:rune_element_air",
+      "snr_engineering:rune_element_earth",
+      "snr_engineering:rune_element_fire",
+      "snr_engineering:rune_element_water",
+      "snr_engineering:rune_move_basic",
+      "snr_engineering:rune_move_branch",
+      "snr_engineering:rune_move_random",
+      "snr_engineering:rune_priority_farthest",
+      "snr_engineering:rune_priority_health",
+      "snr_engineering:rune_priority_nearest",
+      "snr_engineering:rune_special_delay",
+      "snr_engineering:rune_special_max_targets",
+      "snr_engineering:rune_special_passive",
+      "snr_engineering:rune_special_static",
+      "snr_engineering:rune_target_block",
+      "snr_engineering:rune_target_entity",
+      "snr_engineering:rune_target_item",
+      "snr_engineering:rune_target_living_entity",
+      "snr_engineering:rune_target_player",
+      "snr_engineering:rune_technical_stop"
+    ]
+  }
+}

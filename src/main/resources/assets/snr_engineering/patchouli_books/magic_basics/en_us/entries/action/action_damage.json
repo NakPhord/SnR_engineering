@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Damage",
   "icon": "snr_engineering:rune_action_damage",
   "category": "snr_engineering:action",
-  "sortnum": 1,
+  "sortnum": 3000,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Damage",
+      "recipe": "snr_engineering:rune_action_damage",
+      "text": "This action deals damage to creatures. $(br2)Mana cost - <Damage>^1.2 MP $(cumulative_effect)<Has a cumulative effect>$().$(br2)Considered successful if the target can be dealt damage."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Damage> - Amount of damage dealt$(br2)Deals elemental magic damage when using the $(spell_element)element$()."
     }
   ]
 }

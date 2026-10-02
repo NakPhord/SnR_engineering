@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Passive",
   "icon": "snr_engineering:rune_special_passive",
   "category": "snr_engineering:special",
-  "sortnum": 4,
+  "sortnum": 6003,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Passive",
+      "recipe": "snr_engineering:rune_special_passive",
+      "text": "Makes the spell passive. A passive spell does not execute until its $(spell_condition)conditions$() are met. Until then, it remains bound to the target indefinitely."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Each spellcaster has a limit on the number of passive spells they can have active."
     }
   ]
 }

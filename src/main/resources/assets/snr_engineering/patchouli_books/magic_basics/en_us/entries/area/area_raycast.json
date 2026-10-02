@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Sight",
   "icon": "snr_engineering:rune_area_raycast",
   "category": "snr_engineering:area",
-  "sortnum": 2,
+  "sortnum": 4001,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Sight",
+      "recipe": "snr_engineering:rune_area_raycast",
+      "text": "This area selects a target visible to the source when looking in the direction of the spell. $(br2)Mana cost - 0.05 * <Range> MP"
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Range> - Maximum line-of-sight range$(li)<Block Face> - Specifies whether the spell should target the block in front of the target block face rather than the target block itself.$(br2)Always limited to a single target. By default, it affects only blocks unless specified otherwise using $(spell_target)target$() runes."
     }
   ]
 }

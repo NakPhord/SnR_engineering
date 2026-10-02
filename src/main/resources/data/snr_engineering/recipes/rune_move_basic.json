@@ -15,5 +15,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_move_basic"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

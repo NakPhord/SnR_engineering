@@ -8,7 +8,7 @@
       "type": "patchouli:crafting",
       "title": "Процент ОЗ",
       "recipe": "snr_engineering:rune_condition_hp_percent",
-      "text": "Заклинание с этим условием работает, если у цели больше/меньше определенного процента ОЗ."
+      "text": "Заклинание с этим условием сработает, если у цели больше/меньше <Процент> ОЗ."
     },
     {
       "type": "patchouli:text",

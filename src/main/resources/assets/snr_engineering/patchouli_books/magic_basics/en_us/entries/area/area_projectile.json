@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Projectile",
   "icon": "snr_engineering:rune_area_projectile",
   "category": "snr_engineering:area",
-  "sortnum": 4,
+  "sortnum": 4003,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Projectile",
+      "recipe": "snr_engineering:rune_area_projectile",
+      "text": "This area selects targets within a cube moving in a specific direction. $(br2)Mana cost - 0.01 * <Speed> * <Duration> * <Width>^2 + <Width>^3 MP"
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Speed> - Projectile speed (in blocks per tick) $(li)<Width> - Projectile width $(li)<Duration> - Time the projectile travels $(li)<Affects source> - Specifies whether the spell affects its source"
     }
   ]
 }

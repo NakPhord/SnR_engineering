@@ -1,12 +1,27 @@
 {
-  "name": "Waiting for translation",
+  "name": "Rune table",
   "icon": "snr_engineering:rune_table",
   "category": "snr_engineering:spell",
   "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "text": "A rune table is used to scribe spells onto items capable of casting them. $(br2)A spell book is an example of such an item. $(br2)Interacting with the table using a suitable item begins the spell-scribing process."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "snr_engineering:rune_table",
+      "recipe2": "snr_engineering:spell_book"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Controls",
+      "text": "A special three-button magical device - the Mouse, is used to operate the rune table. The abbreviated button names are LMB, MMB, and RMB. $(br2)On the right is a list of rune tabs that open when you click the LMB."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Controls",
+      "text": "To the right is the list of runes, LMB to select the desired rune. You can also modify a $(spell_macro)macro rune$() by clicking the MMB on it. On the left is the rune grid. LMB to place the selected rune, RMB to remove a rune; MMB to open the rune's parameters, if available."
     }
   ]
 }

@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_move_branch"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

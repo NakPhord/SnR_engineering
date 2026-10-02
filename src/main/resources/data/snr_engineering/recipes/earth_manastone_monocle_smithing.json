@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "snr_engineering:earth_manastone"
+  },
+  "base": {
+    "item": "snr_engineering:empty_manastone_monocle"
+  },
+  "result": {
+    "item": "snr_engineering:earth_manastone_monocle"
+  },
+  "template": {
+    "item": "snr_engineering:inlay_template"
+  }
+}

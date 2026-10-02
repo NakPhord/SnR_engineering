@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Nearest",
   "icon": "snr_engineering:rune_priority_nearest",
   "category": "snr_engineering:priority",
-  "sortnum": 1,
+  "sortnum": 9000,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Nearest",
+      "recipe": "snr_engineering:rune_priority_nearest",
+      "text": "Targets closest to the spell's source are prioritized."
     }
   ]
 }

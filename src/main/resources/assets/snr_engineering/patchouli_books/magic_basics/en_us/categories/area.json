@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Area runes",
+  "description": "Runes of this type describe the areas that spells can affect.",
   "icon": "snr_engineering:rune_area_self",
   "sortnum": 4
 }

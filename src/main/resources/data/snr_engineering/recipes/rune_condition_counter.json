@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_condition_counter"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

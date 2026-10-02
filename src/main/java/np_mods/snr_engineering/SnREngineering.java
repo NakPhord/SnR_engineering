@@ -29,6 +29,8 @@ public class SnREngineering implements ModInitializer {
         ModItems.initialize();
         ModBlocks.initialize();
         ModCommands.initialize();
+        ModLootTables.initialize();
+        ModTrades.initialize();
         CardinalComponents.initialize();
         new ModPaintings();
         registerC2SPackets();

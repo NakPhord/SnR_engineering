@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Ray",
   "icon": "snr_engineering:rune_area_ray",
   "category": "snr_engineering:area",
-  "sortnum": 3,
+  "sortnum": 4002,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Ray",
+      "recipe": "snr_engineering:rune_area_ray",
+      "text": "This area selects targets hit by a beam originating from the spell's source. $(br2)Mana cost - 0.1 * <Range> * <Width>^2 + <Width>^3 MP$(br)A beam width of less than 1 is treated as 1 here."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Range> - Beam range$(li)<Width> - Beam width$(li)<Affects source> - Specifies whether the spell affects its source"
     }
   ]
 }

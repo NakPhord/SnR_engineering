@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Axis",
   "icon": "snr_engineering:rune_direction_axis",
   "category": "snr_engineering:direction",
-  "sortnum": 1,
+  "sortnum": 5000,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Axis",
+      "recipe": "snr_engineering:rune_direction_axis",
+      "text": "The spell is directed along the X, Y, or Z axis.$(br)Recall that X is the direction to the east, Z to the south, and Y vertically upwards."
     }
   ]
 }

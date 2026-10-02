@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Shield",
   "icon": "snr_engineering:rune_action_shield",
   "category": "snr_engineering:action",
-  "sortnum": 11,
+  "sortnum": 3010,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Shield",
+      "recipe": "snr_engineering:rune_action_shield",
+      "text": "This action creates a shield for the caster. $(br2)Mana cost - <Shield amount> MP. $(br2)Considered successful if the caster is human."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Shield amount> - Amount of shield generated $(br2). Creates an elemental shield when using the $(spell_element)element$()."
     }
   ]
 }

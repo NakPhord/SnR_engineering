@@ -15,5 +15,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_technical_stop"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

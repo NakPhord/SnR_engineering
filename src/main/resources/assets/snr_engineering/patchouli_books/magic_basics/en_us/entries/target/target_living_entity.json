@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Creature",
   "icon": "snr_engineering:rune_target_living_entity",
   "category": "snr_engineering:target",
-  "sortnum": 3,
+  "sortnum": 8002,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Creature",
+      "recipe": "snr_engineering:rune_target_living_entity",
+      "text": "The spell can interact only with creatures."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Not> - Changes the rune's meaning, the spell can now interact only with non-creatures."
     }
   ]
 }

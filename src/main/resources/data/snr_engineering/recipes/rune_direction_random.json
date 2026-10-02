@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_direction_random"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

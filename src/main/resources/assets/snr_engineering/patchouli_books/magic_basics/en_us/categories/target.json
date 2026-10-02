@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Target runes",
+  "description": "Runes of this type restrict the type of targets the spell can interact with. If multiple runes are used, they are applied sequentially.$(br2)Example:$(br)\"Creature\" + \"Not Human\" - the spell interacts only with creatures that are not human.",
   "icon": "snr_engineering:rune_target_block",
   "sortnum": 8
 }

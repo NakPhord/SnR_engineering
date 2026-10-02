@@ -1,5 +1,6 @@
 package np_mods.snr_engineering.registry;
 
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
@@ -12,6 +13,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.item.*;
+import np_mods.snr_engineering.spell.component.element.Elements;
 
 public class ModItems {
     public static final TestMaterial testMaterial = new TestMaterial();
@@ -72,7 +74,27 @@ public class ModItems {
     public static final Item TARGET_RUNE_PLAYER = register(new RuneItem( "target/player"), "rune_target_player");
     public static final Item TECHNICAL_RUNE_STOP = register(new RuneItem( "technical/stop"), "rune_technical_stop");
 
-    public static final Item FIRE_NECKLACE = register(new FireNecklace(), "fire_necklace");
+    public static final Item INLAY_TEMPLATE = register(new InlayTemplateItem(), "inlay_template");
+
+    public static final Item EMPTY_MANASTONE_MONOCLE = register(new ManaconductiveItem(), "empty_manastone_monocle");
+    public static final Item EMPTY_MANASTONE_NECKLACE = register(new ManaconductiveItem(), "empty_manastone_necklace");
+    public static final Item EMPTY_MANASTONE_RING = register(new ManaconductiveItem(), "empty_manastone_ring");
+    public static final Item AIR_MANASTONE = register(new Item(new FabricItemSettings().maxCount(64)), "air_manastone");
+    public static final Item AIR_MANASTONE_MONOCLE = register(new ElementTrinketItem(Elements.AIR, 25, 0), "air_manastone_monocle");
+    public static final Item AIR_MANASTONE_NECKLACE = register(new ElementTrinketItem(Elements.AIR, 25, 0), "air_manastone_necklace");
+    public static final Item AIR_MANASTONE_RING  = register(new ElementTrinketItem(Elements.AIR, 25, 0), "air_manastone_ring");
+    public static final Item EARTH_MANASTONE = register(new Item(new FabricItemSettings().maxCount(64)), "earth_manastone");
+    public static final Item EARTH_MANASTONE_MONOCLE = register(new ElementTrinketItem(Elements.EARTH, 25, 0), "earth_manastone_monocle");
+    public static final Item EARTH_MANASTONE_NECKLACE = register(new ElementTrinketItem(Elements.EARTH, 25, 0), "earth_manastone_necklace");
+    public static final Item EARTH_MANASTONE_RING = register(new ElementTrinketItem(Elements.EARTH, 25, 0), "earth_manastone_ring");
+    public static final Item FIRE_MANASTONE = register(new Item(new FabricItemSettings().maxCount(64)), "fire_manastone");
+    public static final Item FIRE_MANASTONE_MONOCLE = register(new ElementTrinketItem(Elements.FIRE, 25, 0), "fire_manastone_monocle");
+    public static final Item FIRE_MANASTONE_NECKLACE = register(new ElementTrinketItem(Elements.FIRE, 25, 0), "fire_manastone_necklace");
+    public static final Item FIRE_MANASTONE_RING = register(new ElementTrinketItem(Elements.FIRE, 25, 0), "fire_manastone_ring");
+    public static final Item WATER_MANASTONE = register(new Item(new FabricItemSettings().maxCount(64)), "water_manastone");
+    public static final Item WATER_MANASTONE_MONOCLE = register(new ElementTrinketItem(Elements.WATER, 25, 0), "water_manastone_monocle");
+    public static final Item WATER_MANASTONE_NECKLACE = register(new ElementTrinketItem(Elements.WATER, 25, 0), "water_manastone_necklace");
+    public static final Item WATER_MANASTONE_RING = register(new ElementTrinketItem(Elements.WATER, 25, 0), "water_manastone_ring");
 
     public static void initialize() {
         Registry.register(Registries.ITEM_GROUP, SNR_GROUP_KEY, SNR_GROUP);
@@ -80,6 +102,29 @@ public class ModItems {
             itemGroup.add(VENUS_DENUA);
             itemGroup.add(SPELL_BOOK);
             itemGroup.add(MACRO_RUNE);
+
+            itemGroup.add(INLAY_TEMPLATE);
+
+            itemGroup.add(EMPTY_MANASTONE_MONOCLE);
+            itemGroup.add(EMPTY_MANASTONE_NECKLACE);
+            itemGroup.add(EMPTY_MANASTONE_RING);
+
+            itemGroup.add(AIR_MANASTONE);
+            itemGroup.add(EARTH_MANASTONE);
+            itemGroup.add(FIRE_MANASTONE);
+            itemGroup.add(WATER_MANASTONE);
+            itemGroup.add(AIR_MANASTONE_MONOCLE);
+            itemGroup.add(EARTH_MANASTONE_MONOCLE);
+            itemGroup.add(FIRE_MANASTONE_MONOCLE);
+            itemGroup.add(WATER_MANASTONE_MONOCLE);
+            itemGroup.add(AIR_MANASTONE_NECKLACE);
+            itemGroup.add(EARTH_MANASTONE_NECKLACE);
+            itemGroup.add(FIRE_MANASTONE_NECKLACE);
+            itemGroup.add(WATER_MANASTONE_NECKLACE);
+            itemGroup.add(AIR_MANASTONE_RING);
+            itemGroup.add(EARTH_MANASTONE_RING);
+            itemGroup.add(FIRE_MANASTONE_RING);
+            itemGroup.add(WATER_MANASTONE_RING);
 
             itemGroup.add(TECHNICAL_RUNE_STOP);
 

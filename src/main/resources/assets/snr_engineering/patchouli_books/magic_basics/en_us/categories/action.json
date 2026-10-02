@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Action runes",
+  "description": "Runes of this type describe simple actions.",
   "icon": "snr_engineering:rune_action_break",
   "sortnum": 3
 }

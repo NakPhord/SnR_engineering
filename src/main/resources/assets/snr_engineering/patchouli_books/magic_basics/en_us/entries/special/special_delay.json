@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Delay",
   "icon": "snr_engineering:rune_special_delay",
   "category": "snr_engineering:special",
-  "sortnum": 1,
+  "sortnum": 6000,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Delay",
+      "recipe": "snr_engineering:rune_special_delay",
+      "text": "Adds a delay before casting the spell."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Delay> - Delay before the cast, in ticks"
     }
   ]
 }

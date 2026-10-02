@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:crafting",
-      "title": "Существо",
+      "title": "Движимое",
       "recipe": "snr_engineering:rune_target_entity",
       "text": "Заклинание может взаимодействовать только с движимыми объектами."
     },

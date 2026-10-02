@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_special_static"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

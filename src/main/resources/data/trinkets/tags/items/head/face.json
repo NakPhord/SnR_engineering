@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "snr_engineering:empty_manastone_monocle",
+    "snr_engineering:air_manastone_monocle",
+    "snr_engineering:earth_manastone_monocle",
+    "snr_engineering:fire_manastone_monocle",
+    "snr_engineering:water_manastone_monocle"
+  ]
+}

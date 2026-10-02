@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Dirt",
   "icon": "snr_engineering:rune_action_dirt",
   "category": "snr_engineering:action",
-  "sortnum": 5,
+  "sortnum": 3004,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Dirt",
+      "recipe": "snr_engineering:rune_action_dirt",
+      "text": "This action creates a block of dirt. $(br2)Mana cost - 0.2 MP per block. $(br2)Considered successful if the block was created."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Особенности",
+      "text": "It is an earth $(spell_element)element$() spell."
     }
   ]
 }

@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "snr_engineering:fire_necklace"
+    "snr_engineering:empty_manastone_necklace",
+    "snr_engineering:air_manastone_necklace",
+    "snr_engineering:earth_manastone_necklace",
+    "snr_engineering:fire_manastone_necklace",
+    "snr_engineering:water_manastone_necklace"
   ]
 }

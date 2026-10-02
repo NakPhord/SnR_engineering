@@ -15,5 +15,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_direction_axis"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

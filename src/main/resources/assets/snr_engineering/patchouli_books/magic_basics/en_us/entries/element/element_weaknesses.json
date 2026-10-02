@@ -1,12 +1,12 @@
 {
-  "name": "Waiting for translation",
+  "name": "Vulnerabilities",
   "icon": "minecraft:paper",
   "category": "snr_engineering:element",
-  "sortnum": 0,
+  "sortnum": 7000,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "text": "Elements have vulnerabilities to one another. Here is the complete list: $(br)(<A> is vulnerable to <B>) $(li)<$(element_earth)Earth$()> vuln. to <$(element_fire)Fire$()>$(li)<$(element_air)Air$()> vuln. to <$(element_earth)Earth$()>$(li)<$(element_water)Water$()> vuln. to <$(element_air)Air$()>$(li)<$(element_fire)Fire$()> vuln. to <$(element_water)Water$()>"
     }
   ]
 }

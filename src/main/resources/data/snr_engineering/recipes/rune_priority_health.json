@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_priority_health"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

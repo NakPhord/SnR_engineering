@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "snr_engineering:earth_manastone"
+  },
+  "base": {
+    "item": "snr_engineering:empty_manastone_ring"
+  },
+  "result": {
+    "item": "snr_engineering:earth_manastone_ring"
+  },
+  "template": {
+    "item": "snr_engineering:inlay_template"
+  }
+}

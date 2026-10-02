@@ -21,5 +21,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_priority_nearest"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

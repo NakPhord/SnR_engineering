@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Teleport",
   "icon": "snr_engineering:rune_action_teleport",
   "category": "snr_engineering:action",
-  "sortnum": 7,
+  "sortnum": 3006,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Teleport",
+      "recipe": "snr_engineering:rune_action_teleport",
+      "text": "Teleports the caster to the target's location. $(br2)Mana cost - <Distance to target> MP. $(br2)Considered successful if the caster is a living creature."
     }
   ]
 }

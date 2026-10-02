@@ -6,7 +6,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RuneRepresentable implements Cloneable {
+public class RuneRepresentable implements Cloneable{
 
     private <T> void addNotNull(List<T> list, T element) {
         if (element != null) list.add(element);

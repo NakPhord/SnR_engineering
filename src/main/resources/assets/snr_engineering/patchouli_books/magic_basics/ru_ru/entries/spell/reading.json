@@ -61,7 +61,7 @@
     },
     {
       "type": "patchouli:image",
-      "text": "Заклинание создает блок земли в точке, и через время ломает блок в этой точке",
+      "text": "Заклинание создает блок земли в точке, и через время ломает его",
       "images": ["snr_engineering:textures/book/right_place_break_spell.png"]
     },
     {

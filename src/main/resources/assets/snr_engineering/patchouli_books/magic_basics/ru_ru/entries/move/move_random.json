@@ -8,7 +8,7 @@
       "type": "patchouli:crafting",
       "title": "Случайные",
       "recipe": "snr_engineering:rune_move_random",
-      "text": "Руны, которые направляют поток чтения рун в одну из нескольких сторон."
+      "text": "Руны, которые направляют поток чтения заклиания в одну из нескольких сторон."
     },
     {
       "type": "patchouli:text",

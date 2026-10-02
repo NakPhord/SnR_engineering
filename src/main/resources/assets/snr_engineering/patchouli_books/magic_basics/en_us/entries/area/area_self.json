@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Self",
   "icon": "snr_engineering:rune_area_self",
   "category": "snr_engineering:area",
-  "sortnum": 1,
+  "sortnum": 4000,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Self",
+      "recipe": "snr_engineering:rune_area_self",
+      "text": "This area selects the source as the target. $(br2)Mana cost - 0 MP"
     }
   ]
 }

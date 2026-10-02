@@ -3,6 +3,9 @@
     "player"
   ],
   "slots": [
-    "chest/necklace"
+    "chest/necklace",
+    "hand/ring",
+    "hand/ring",
+    "head/face"
   ]
 }

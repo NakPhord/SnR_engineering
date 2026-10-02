@@ -7,7 +7,7 @@ import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.cases.PlayerTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
-public class PlayerOwner implements SpellOwner {
+public class PlayerOwner implements SpellOwner{
 
     private final PlayerTarget player;
 

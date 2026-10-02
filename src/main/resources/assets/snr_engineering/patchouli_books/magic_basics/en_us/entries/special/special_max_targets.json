@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Targets limit",
   "icon": "snr_engineering:rune_special_max_targets",
   "category": "snr_engineering:special",
-  "sortnum": 2,
+  "sortnum": 6001,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Targets limit",
+      "recipe": "snr_engineering:rune_special_max_targets",
+      "text": "Limits the number of targets the spell can affect."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Amount> - The number of targets the spell can affect$(li)<Per tick> - Some areas operate over multiple ticks, this parameter limits the number of targets affected per tick, rather than over the entire duration."
     }
   ]
 }

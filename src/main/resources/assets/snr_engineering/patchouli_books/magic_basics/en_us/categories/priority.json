@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Priority runes",
+  "description": "Runes of this type allow you to select targets non-randomly when a spell has a limit on the number of targets. If multiple runes are used, they are applied sequentially.$(br2)Example:$(br)\"Less HP\" + \"Nearest\" - First, targets with the lowest HP are selected, from among them, the nearest ones are chosen.",
   "icon": "snr_engineering:rune_priority_nearest",
   "sortnum": 9
 }

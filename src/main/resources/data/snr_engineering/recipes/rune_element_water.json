@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_element_water"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

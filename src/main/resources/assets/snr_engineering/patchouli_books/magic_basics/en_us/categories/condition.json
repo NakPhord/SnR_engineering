@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Condition runes",
+  "description": "Runes of this type add a condition. A spell with conditions can only be cast if all the conditions are met.",
   "icon": "snr_engineering:rune_condition_hp_percent",
   "sortnum": 10
 }

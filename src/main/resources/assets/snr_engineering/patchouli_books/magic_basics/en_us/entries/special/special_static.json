@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Static",
   "icon": "snr_engineering:rune_special_static",
   "category": "snr_engineering:special",
-  "sortnum": 3,
+  "sortnum": 6002,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Static",
+      "recipe": "snr_engineering:rune_special_static",
+      "text": "The spell's mana cost becomes static. This means that, regardless of anything else, the spell consumes <Static mana cost>."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Static mana cost is calculated as follows: <Modifier cost> +$(br)<Area cost> +$(br)<Total action cost> *$(br)(<Max number of targets> / 2).$(br2)Consequently, a cyclical spell or one with an unlimited number of targets would have an infinite static cost, making it pointless to define it as static."
     }
   ]
 }

@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Branch",
   "icon": "snr_engineering:rune_move_branch",
   "category": "snr_engineering:move",
-  "sortnum": 2,
+  "sortnum": 2001,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Branch",
+      "recipe": "snr_engineering:rune_move_branch",
+      "text": "Runes that branch the spell-reading flow, allowing for the creation of spells with multiple actions."
     }
   ]
 }

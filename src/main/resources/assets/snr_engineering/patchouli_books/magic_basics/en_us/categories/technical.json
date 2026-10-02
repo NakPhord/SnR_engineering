@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Technical runes",
+  "description": "Runes of this type affect the spell-reading flow in various ways, but unlike $(spell_move)move runes$(), they do not redirect or branch it.",
   "icon": "snr_engineering:rune_technical_stop",
   "sortnum": 1
 }

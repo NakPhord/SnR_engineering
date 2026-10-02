@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Explosion",
   "icon": "snr_engineering:rune_action_explosion",
   "category": "snr_engineering:action",
-  "sortnum": 6,
+  "sortnum": 3005,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Explosion",
+      "recipe": "snr_engineering:rune_action_explosion",
+      "text": "This action creates an explosion. $(br2)Mana cost - $(br)3 * <Power>^1.5 MP per block.$(cumulative_effect)<Has a cumulative effect>$()$(br2)Always succeeds."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Power> - Explosion power$(br2)Deals elemental magic damage when using the $(spell_element)element$().$(br)If the fire $(spell_element)element$() is used, the explosion creates fire.$(br)If the water $(spell_element)element$() is used, the explosion does not break blocks."
     }
   ]
 }

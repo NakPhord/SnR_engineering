@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Impulse",
   "icon": "snr_engineering:rune_action_impulse",
   "category": "snr_engineering:action",
-  "sortnum": 10,
+  "sortnum": 3009,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Impulse",
+      "recipe": "snr_engineering:rune_action_impulse",
+      "text": "This action pushes movable objects. $(br2)Mana cost - 0.5 * <Power>^2 MP.$(br2)Considered successful if the target can be moved."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Power> - The power with which the target is pushed $(br2)It is an air $(spell_element)element$() spell."
     }
   ]
 }

@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Fire",
   "icon": "snr_engineering:rune_action_fire",
   "category": "snr_engineering:action",
-  "sortnum": 8,
+  "sortnum": 3007,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Fire",
+      "recipe": "snr_engineering:rune_action_fire",
+      "text": "This action ignites a fire block. $(br2)Mana cost - 0.2 MP per block. $(br2)Considered successful if the block was created."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "It is an fire $(spell_element)element$() spell."
     }
   ]
 }

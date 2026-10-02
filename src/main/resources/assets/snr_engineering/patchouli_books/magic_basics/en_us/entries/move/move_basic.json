@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Basic",
   "icon": "snr_engineering:rune_move_basic",
   "category": "snr_engineering:move",
-  "sortnum": 1,
+  "sortnum": 2000,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Basic",
+      "recipe": "snr_engineering:rune_move_basic",
+      "text": "8 basic runes that direct the spell-reading flow in a specific direction."
     }
   ]
 }

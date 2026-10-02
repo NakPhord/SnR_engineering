@@ -1,12 +1,13 @@
 {
-  "name": "Waiting for translation",
+  "name": "Water",
   "icon": "snr_engineering:rune_element_water",
   "category": "snr_engineering:element",
-  "sortnum": 4,
+  "sortnum": 7004,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Water",
+      "recipe": "snr_engineering:rune_element_water"
     }
   ]
 }

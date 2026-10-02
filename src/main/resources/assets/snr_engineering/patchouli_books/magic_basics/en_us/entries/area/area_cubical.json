@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Cube",
   "icon": "snr_engineering:rune_area_cubical",
   "category": "snr_engineering:area",
-  "sortnum": 6,
+  "sortnum": 4005,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Cube",
+      "recipe": "snr_engineering:rune_area_cubical",
+      "text": "This area selects all targets within a cube centered on the spell's source. $(br2)Mana cost - 0.1 * <Range>^3 MP"
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Range> - Size of the cube's side $(li)<Affects source> - Specifies whether the spell affects its source"
     }
   ]
 }

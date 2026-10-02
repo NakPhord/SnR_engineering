@@ -21,5 +21,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_area_projectile"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

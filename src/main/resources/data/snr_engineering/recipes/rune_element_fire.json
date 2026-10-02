@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_element_fire"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

@@ -1,12 +1,28 @@
 {
-  "name": "Waiting for translation",
+  "name": "Mana",
   "icon": "snr_engineering:textures/hud/element/no_element.png",
   "category": "snr_engineering:spell",
   "sortnum": 4,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "text": "Mana, as the reader may already know, is required to cast spells. Its quantity can be expressed numerically; the unit of measurement (a mana point) is defined as one-hundredth of the average person's total mana reserve. In other words, the average person possesses 100 mana points."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Elemental mana",
+      "text": "There is a category of $(spell_element)elemental spells$(), the corresponding elemental mana is best suited for casting them. Using the matching mana cuts mana consumption in half, whereas using mana of a different element doubles the cost. Neutral mana (gray in color) carries neither these advantages nor these disadvantages."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mana regeneration",
+      "text": "Mana regeneration for humans begins after a certain amount of time has passed since the last expenditure, so it is not possible to cast spells without interruption."
+    },
+    {
+      "type": "patchouli:text",
+      "anchor": "cumulative_effect",
+      "title": "Cumulative Effect",
+      "text": "Some runes consume increasing amounts of mana based on how many of them have been summoned within a spell chain. For example, if the first summoning of such a rune costs N mana, the second costs 2N, the third 3N, and so on. This cumulative effect applies within a single spell chain."
     }
   ]
 }

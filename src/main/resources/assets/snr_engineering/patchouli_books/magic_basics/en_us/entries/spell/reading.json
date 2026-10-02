@@ -1,12 +1,78 @@
 {
-  "name": "Waiting for translation",
+  "name": "Rune reading",
   "icon": "minecraft:written_book",
   "category": "snr_engineering:spell",
   "sortnum": 1,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Support runes",
+      "text": "In addition to runes that describe parts of the spell, there are others that dictate the reading order. $(br2)$(spell_move)Move runes$() alter the sequence in which the runes are read. The illustration shows the reading order, where the number of dots indicates the rune's position in the sequence.$(br)Note that the central rune is read twice."
+    },
+    {
+      "type": "patchouli:image",
+      "text": "$(spell_technical)Starting rune$() with which the reading begins has a distinctive sheen.",
+      "images": ["snr_engineering:textures/book/read_order.png"]
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Simple spell",
+      "text": "Here is an example of a simple spell: $(br2)The first rune is the $(spell_target)target modifier$() \"Block\", the spell can only target blocks. $(br2)The second rune is the $(spell_area)area$() \"Sight\", the target is whatever the caster is looking at. $(br2)The final rune is the $(spell_action)action$() \"Break\", it breaks the block if it is the selected target."
+    },
+    {
+      "type": "patchouli:image",
+      "text": "This spell breaks the block the caster is looking at",
+      "images": ["snr_engineering:textures/book/break_block_spell.png"]
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Double spell",
+      "text": "Unlike the previous spell, this spell has multiple actions. $(br2)Thanks to the $(spell_target)target modifier$(), the spell interacts only with creatures. $(br2)The $(spell_move)move rune$() \"Vertical\" splits the reading flow, and both $(spell_action)action runes$() become part of the spell."
+    },
+    {
+      "type": "patchouli:image",
+      "text": "The spell deals damage and simultaneously knocks back the creature.",
+      "images": ["snr_engineering:textures/book/damage_and_impulse_spell.png"]
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Complex spell",
+      "text": "This spell incorporates another spell as its action. $(br2)The first $(spell_area)area$() rune corresponds to the first spell. It selects the target the caster is looking at and executes the second spell upon it. $(br2)The second spell begins with another $(spell_area)area$() rune and breaks all blocks within a cube centered on the target selected by the previous spell."
+    },
+    {
+      "type": "patchouli:image",
+      "text": "The spell breaks a cube of blocks centered on the target the caster is looking at.",
+      "images": ["snr_engineering:textures/book/break_cube_spell.png"]
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Success spell",
+      "text": "Let's say we want to create a block and then break it after a short time. To do this, we create a spell like this: $(br2)Do you see the problem? We break the block regardless of whether it was successfully created. If the space you are looking at is already occupied by a block, the earth won't appear, but that block will still be broken later. $(br2)Turn page to reveal solution."
+    },
+    {
+      "type": "patchouli:image",
+      "text": "The spell creates a block at the target location, then, breaks the block there.",
+      "images": ["snr_engineering:textures/book/wrong_place_break_spell.png"]
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Success spell",
+      "text": "To address such tasks, the concept of a \"success spell\" exists. It is recorded after the action and executed for those, and only those, goals for which that action was successfully performed."
+    },
+    {
+      "type": "patchouli:image",
+      "text": "The spell creates a block of dirt at the target location and, after a delay, breaks it.",
+      "images": ["snr_engineering:textures/book/right_place_break_spell.png"]
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cycle",
+      "text": "Using $(spell_move)move$() runes, you can create a spell loop. $(br2)This spell creates a block of dirt, breaks it, and repeats the process. $(br2)The loop may end if the caster runs out of mana or if the natural limit on the number of spell invocations is reached (though that limit is quite high, so don't worry)."
+    },
+    {
+      "type": "patchouli:image",
+      "text": "The spell creates and breaks a block at a specific interval.",
+      "images": ["snr_engineering:textures/book/cycle_spell.png"]
     }
   ]
 }

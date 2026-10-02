@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Heal",
   "icon": "snr_engineering:rune_action_heal",
   "category": "snr_engineering:action",
-  "sortnum": 2,
+  "sortnum": 3001,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Heal",
+      "recipe": "snr_engineering:rune_action_heal",
+      "text": "This action heals creatures. $(br2)Mana cost - $(br)<Heal amount> * 0.7 MP.$(br2)Considered successful if the target was not already at full health."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Heal amount> - Amount of health restored"
     }
   ]
 }

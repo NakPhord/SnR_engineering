@@ -1,12 +1,13 @@
 {
-  "name": "Waiting for translation",
+  "name": "Earth",
   "icon": "snr_engineering:rune_element_earth",
   "category": "snr_engineering:element",
-  "sortnum": 3,
+  "sortnum": 7003,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Earth",
+      "recipe": "snr_engineering:rune_element_earth"
     }
   ]
 }

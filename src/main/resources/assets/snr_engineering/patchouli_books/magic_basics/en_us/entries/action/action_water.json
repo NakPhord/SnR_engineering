@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Water",
   "icon": "snr_engineering:rune_action_water",
   "category": "snr_engineering:action",
-  "sortnum": 9,
+  "sortnum": 3008,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Water",
+      "recipe": "snr_engineering:rune_action_water",
+      "text": "This action creates a block of water. $(br2)Mana cost - 0.2 MP per block. $(br2)Considered successful if the block was created."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Особенности",
+      "text": "It is an water $(spell_element)element$() spell."
     }
   ]
 }

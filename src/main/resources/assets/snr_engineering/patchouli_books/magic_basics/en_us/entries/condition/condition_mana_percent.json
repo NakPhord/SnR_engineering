@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "MP Percent",
   "icon": "snr_engineering:rune_condition_mana_percent",
   "category": "snr_engineering:condition",
-  "sortnum": 2,
+  "sortnum": 10001,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "MP Percent",
+      "recipe": "snr_engineering:rune_condition_mana_percent",
+      "text": "A spell with this condition will trigger if the target has more or less than a certain <Percent> of MP."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Greater than> – Condition applies if health status is above this value. Default is less than. $(li)<Percent> – Mana percentage threshold"
     }
   ]
 }

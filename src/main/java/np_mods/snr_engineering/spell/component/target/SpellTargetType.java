@@ -3,6 +3,7 @@ package np_mods.snr_engineering.spell.component.target;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
@@ -54,10 +55,10 @@ public class SpellTargetType extends RuneRepresentable implements Cloneable{
     }
 
     public SpellTarget getTargetFromEntity(Entity entity) {
-        if (entity.isPlayer())
-            return this.is(PLAYER) ? new PlayerTarget(entity) : null;
-        if (entity instanceof LivingEntity)
-            return this.is(LIVING_ENTITY) ? new LivingEntityTarget(entity) : null;
+        if (entity instanceof PlayerEntity player)
+            return this.is(PLAYER) ? new PlayerTarget(player) : null;
+        if (entity instanceof LivingEntity livingEntity)
+            return this.is(LIVING_ENTITY) ? new LivingEntityTarget(livingEntity) : null;
         if (entity instanceof ItemEntity)
             return this.is(ITEM) ? new ItemTarget(entity) : null;
         if (this.is(ENTITY))

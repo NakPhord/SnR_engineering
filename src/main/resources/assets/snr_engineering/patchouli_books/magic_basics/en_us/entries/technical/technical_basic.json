@@ -1,12 +1,12 @@
 {
-  "name": "Waiting for translation",
+  "name": "Basic",
   "icon": "snr_engineering:textures/gui/rune/technical/start.png",
   "category": "snr_engineering:technical",
-  "sortnum": 1,
+  "sortnum": 1000,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "text": "\"Start\" – indicates where to begin $(l:snr_engineering:spell/reading)reading the runes$().$(br2)\"Empty\" – does nothing.$(br2)\"Exit\" – allows you to exit the $(spell_macro)macro rune$()."
     }
   ]
 }

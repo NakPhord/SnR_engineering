@@ -1,12 +1,14 @@
 {
-  "name": "Waiting for translation",
+  "name": "Break",
   "icon": "snr_engineering:rune_action_break",
   "category": "snr_engineering:action",
-  "sortnum": 3,
+  "sortnum": 3002,
   "pages": [
     {
-      "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "type": "patchouli:crafting",
+      "title": "Break",
+      "recipe": "snr_engineering:rune_action_break",
+      "text": "This action breaks the block, allowing you to collect it. $(br2)Mana cost - 1 MP per block. $(br2)Considered successful if the block was broken."
     }
   ]
 }

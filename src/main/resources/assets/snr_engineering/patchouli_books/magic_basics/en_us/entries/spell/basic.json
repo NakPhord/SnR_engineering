@@ -1,12 +1,27 @@
 {
-  "name": "Waiting for translation",
+  "name": "Basic Information",
   "icon": "minecraft:paper",
   "category": "snr_engineering:spell",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "text": "A spell consists of three main components:$(br)- $(spell_modifier)Modifiers$() (Any number)$(br)- $(spell_area)Area$() (Exactly one)$(br)- $(spell_action)Actions$() (Any number)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Modifiers",
+      "text": "$(spell_modifier)Modifiers$() allow you to alter a spell's behavior; you can read more about each type in the corresponding sections:$(li)$(spell_direction)Direction Modifiers$()$(li)$(spell_special)Special Modifiers$()$(li)$(spell_element)Elemental Modifiers$()$(li)$(spell_target)Target Modifiers$()$(li)$(spell_priority)Priority Modifiers$()$(li)$(spell_condition)Condition Modifiers$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Area",
+      "text": "$(spell_area)Area$() is a mandatory part of a spell that specifies the area within which the spell takes effect. A spell can have only one area."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Actions",
+      "text": "$(spell_action)Actions$() determine how a spell affects its targets. Actions can be: $(li)$(spell_action)Simple actions$()$(li)Another spell"
     }
   ]
 }

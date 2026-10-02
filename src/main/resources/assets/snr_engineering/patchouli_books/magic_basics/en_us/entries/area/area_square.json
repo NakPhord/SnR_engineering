@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Square",
   "icon": "snr_engineering:rune_area_square",
   "category": "snr_engineering:area",
-  "sortnum": 5,
+  "sortnum": 4004,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Square",
+      "recipe": "snr_engineering:rune_area_square",
+      "text": "This area selects all targets within a square centered on the spell's source. The plane of the square is perpendicular to the direction of the spell. $(br2)Mana cost - 0.1 * <Range>^2 MP."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Range> - Size of the square's side $(li)<Affects source> - Specifies whether the spell affects its source"
     }
   ]
 }

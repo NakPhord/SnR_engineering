@@ -15,5 +15,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_action_break"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

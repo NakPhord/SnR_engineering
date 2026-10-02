@@ -18,5 +18,7 @@
   },
   "result": {
     "item": "snr_engineering:rune_condition_mana_percent"
-  }
+  },
+  "show_notification": true,
+  "category": "misc"
 }

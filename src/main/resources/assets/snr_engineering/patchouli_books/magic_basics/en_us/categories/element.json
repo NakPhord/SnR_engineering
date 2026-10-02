@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Element runes",
+  "description": "Runes of this type change the spell's element, if possible.",
   "icon": "snr_engineering:rune_element_fire",
   "sortnum": 7
 }

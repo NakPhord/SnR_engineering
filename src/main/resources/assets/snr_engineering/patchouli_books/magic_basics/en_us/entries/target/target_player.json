@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Human",
   "icon": "snr_engineering:rune_target_player",
   "category": "snr_engineering:target",
-  "sortnum": 2,
+  "sortnum": 8001,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Human",
+      "recipe": "snr_engineering:rune_target_player",
+      "text": "The spell can interact only with humans."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Not> - Changes the rune's meaning, the spell can now interact only with non-humans."
     }
   ]
 }

@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Random",
   "icon": "snr_engineering:rune_move_random",
   "category": "snr_engineering:move",
-  "sortnum": 3,
+  "sortnum": 2002,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Random",
+      "recipe": "snr_engineering:rune_move_random",
+      "text": "Runes that direct the spell-reading flow toward one of several directions."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters:$(li)<Chance> - Chance to direct the flow towards the dark arrow$(br)(measured in percent)"
     }
   ]
 }

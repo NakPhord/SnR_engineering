@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "Direction runes",
+  "description": "Runes of this type change the direction in which the spell is cast.$(br)If there are multiple runes, they are applied sequentially.$(br2)Example:$(br)\"X\" + \"Rotate\" - The spell is first directed along the X-axis and then rotates.",
   "icon": "snr_engineering:rune_direction_axis",
   "sortnum": 5
 }

@@ -1,12 +1,28 @@
 {
-  "name": "Waiting for translation",
+  "name": "Macro rune",
   "icon": "snr_engineering:macro_rune",
   "category": "snr_engineering:spell",
   "sortnum": 3,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "recipe": "snr_engineering:macro_rune",
+      "text": "$(spell_macro)Macro rune$() allows you to combine multiple runes into a single one. This can be useful for frequently used rune sequences. When creating it, you can specify a name and draw the rune's appearance; these settings can be changed later."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "text": "Inside the $(spell_macro)macro rune$() lies another grid of runes; let us call it the $(macro_inner)inner$() grid. We will refer to the main grid as the $(macro_outer)outer$() grid.$(br2)If a $(spell_macro)macro rune$() is encountered while reading the $(macro_outer)outer$() grid, reading goes to the $(macro_inner)inner$() grid$(br2)If a boundary or the $(spell_technical)\"Exit\" rune$() is encountered while reading the inner grid, reading of the $(macro_outer)outer$() grid resumes, starting from the cell immediately following the $(spell_macro)macro rune$()."
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Example",
+      "text": "The macro creates a temporary block of dirt.",
+      "images": ["snr_engineering:textures/book/temp_block_macro.png"]
+    },
+    {
+      "type": "patchouli:image",
+      "text": "Using a macro to create a temporary block at the point of view.",
+      "images": ["snr_engineering:textures/book/macro_example.png"]
     }
   ]
 }

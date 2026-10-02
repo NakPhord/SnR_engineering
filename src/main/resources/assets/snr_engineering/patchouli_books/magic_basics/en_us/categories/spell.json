@@ -1,6 +1,6 @@
 {
-  "name": "Waiting for translation",
-  "description": "Waiting for translation",
+  "name": "About spells",
+  "description": "This chapter is dedicated to the very concept of a \"Spell\" and how to express it using runes. It might seem difficult at first, so do not hesitate to repeat the examples provided here and to experiment.",
   "icon": "snr_engineering:spell_book",
   "sortnum": 0
 }

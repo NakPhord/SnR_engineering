@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SG ",
+    "G G",
+    "SG "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "snr_engineering:empty_manastone_monocle"
+  },
+  "show_notification": true,
+  "category": "equipment"
+}

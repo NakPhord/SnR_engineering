@@ -1,12 +1,19 @@
 {
-  "name": "Waiting for translation",
+  "name": "Movable",
   "icon": "snr_engineering:rune_target_entity",
   "category": "snr_engineering:target",
-  "sortnum": 5,
+  "sortnum": 8004,
   "pages": [
     {
+      "type": "patchouli:crafting",
+      "title": "Movable",
+      "recipe": "snr_engineering:rune_target_entity",
+      "text": "The spell can interact only with movable objects."
+    },
+    {
       "type": "patchouli:text",
-      "text": "Waiting for translation"
+      "title": "Peculiarities",
+      "text": "Parameters: $(li)<Not> - Changes the rune's meaning, the spell can now interact only with non-movable objects."
     }
   ]
 }

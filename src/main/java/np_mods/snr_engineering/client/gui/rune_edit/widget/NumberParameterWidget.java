@@ -25,11 +25,11 @@ public class NumberParameterWidget extends ParameterWidget{
 
     private static final int
             WIDTH = 99, HEIGHT = 26,
-            BOX_X = 18, BOX_Y = 2, BOX_WIDTH = 20, BOX_HEIGHT = 12,
-            LINE_X = 41, LINE_Y = 2, LINE_WIDTH = 45, LINE_HEIGHT = 12,
-            POINTER_X = 41, POINTER_Y = 3, POINTER_WIDTH = 5, POINTER_HEIGHT = 10,
-            NAME_X = 14, NAME_Y = 16, NAME_WIDTH = 74, NAME_HEIGHT = 7,
-            VALUE_X = 20, VALUE_Y = 4, VALUE_WIDTH = 16, VALUE_HEIGHT = 8;
+            BOX_X = 18, BOX_Y = 12, BOX_WIDTH = 20, BOX_HEIGHT = 12,
+            LINE_X = 41, LINE_Y = 12, LINE_WIDTH = 45, LINE_HEIGHT = 12,
+            POINTER_X = 41, POINTER_Y = 13, POINTER_WIDTH = 5, POINTER_HEIGHT = 10,
+            NAME_X = 14, NAME_Y = 2, NAME_WIDTH = 74, NAME_HEIGHT = 7,
+            VALUE_X = 20, VALUE_Y = 14, VALUE_WIDTH = 16, VALUE_HEIGHT = 8;
 
 
     private final int

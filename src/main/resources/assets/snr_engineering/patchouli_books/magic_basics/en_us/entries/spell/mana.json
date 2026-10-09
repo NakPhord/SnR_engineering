@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Mana, as the reader may already know, is required to cast spells. Its quantity can be expressed numerically; the unit of measurement (a mana point) is defined as one-hundredth of the average person's total mana reserve. In other words, the average person possesses 100 mana points."
+      "text": "Mana, as the reader may already know, is required to cast spells. Its quantity can be expressed numerically, the unit of measurement (a mana point) is defined as one-hundredth of the average person's total mana reserve. In other words, the average person possesses 100 mana points."
     },
     {
       "type": "patchouli:text",

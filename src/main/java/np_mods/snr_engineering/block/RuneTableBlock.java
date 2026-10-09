@@ -19,6 +19,13 @@ import np_mods.snr_engineering.network.S2CPackets;
 
 public class RuneTableBlock extends Block {
 
+    static {
+        VoxelShape bottom = Block.createCuboidShape(1, 0, 1, 15, 3, 15);
+        VoxelShape middle = Block.createCuboidShape(5, 3, 5, 11, 13, 11);
+        VoxelShape top = Block.createCuboidShape(1, 13, 1, 15, 16, 15);
+        SHAPE = VoxelShapes.union(bottom, middle, top);
+    }
+
     private static final VoxelShape SHAPE;
 
     public RuneTableBlock(Settings settings) {
@@ -42,12 +49,5 @@ public class RuneTableBlock extends Block {
             S2CPackets.openMacroEditScreen((ServerPlayerEntity) player);
         }
         return super.onUse(state, world, pos, player, hand, hit);
-    }
-
-    static {
-        VoxelShape bottom = Block.createCuboidShape(1, 0, 1, 15, 3, 15);
-        VoxelShape middle = Block.createCuboidShape(5, 3, 5, 11, 13, 11);
-        VoxelShape top = Block.createCuboidShape(1, 13, 1, 15, 16, 15);
-        SHAPE = VoxelShapes.union(bottom, middle, top);
     }
 }

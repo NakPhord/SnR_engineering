@@ -7,11 +7,11 @@
     {
       "type": "patchouli:crafting",
       "recipe": "snr_engineering:macro_rune",
-      "text": "$(spell_macro)Macro rune$() allows you to combine multiple runes into a single one. This can be useful for frequently used rune sequences. When creating it, you can specify a name and draw the rune's appearance; these settings can be changed later."
+      "text": "$(spell_macro)Macro rune$() allows you to combine multiple runes into a single one. This can be useful for frequently used rune sequences. When creating it, you can specify a name and draw the rune's appearance, these settings can be changed later."
     },
     {
       "type": "patchouli:text",
-      "text": "Inside the $(spell_macro)macro rune$() lies another grid of runes; let us call it the $(macro_inner)inner$() grid. We will refer to the main grid as the $(macro_outer)outer$() grid.$(br2)If a $(spell_macro)macro rune$() is encountered while reading the $(macro_outer)outer$() grid, reading goes to the $(macro_inner)inner$() grid$(br2)If a boundary or the $(spell_technical)\"Exit\" rune$() is encountered while reading the inner grid, reading of the $(macro_outer)outer$() grid resumes, starting from the cell immediately following the $(spell_macro)macro rune$()."
+      "text": "Inside the $(spell_macro)macro rune$() lies another grid of runes, let us call it the $(macro_inner)inner$() grid. We will refer to the main grid as the $(macro_outer)outer$() grid.$(br2)If a $(spell_macro)macro rune$() is encountered while reading the $(macro_outer)outer$() grid, reading goes to the $(macro_inner)inner$() grid$(br2)If a boundary or the $(spell_technical)\"Exit\" rune$() is encountered while reading the inner grid, reading of the $(macro_outer)outer$() grid resumes, starting from the cell immediately following the $(spell_macro)macro rune$()."
     },
     {
       "type": "patchouli:image",

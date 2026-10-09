@@ -45,7 +45,7 @@ public class ExplosionAction extends SpellAction {
     }
 
     @Override
-    protected Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
+    public Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
         return targets;
     }
 

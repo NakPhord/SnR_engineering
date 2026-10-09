@@ -14,7 +14,6 @@ import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
-
 public class RuneEditScreen extends Screen {
 
     private static final Identifier top = new Identifier(SnREngineering.MOD_ID, "textures/gui/runepage/top.png");
@@ -125,5 +124,10 @@ public class RuneEditScreen extends Screen {
         if (client != null) {
             client.setScreen(parent);
         }
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
     }
 }

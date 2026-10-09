@@ -1,5 +1,6 @@
 package np_mods.snr_engineering.spell;
 
+import net.minecraft.util.Pair;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.exception.OutOfManaException;
 import np_mods.snr_engineering.spell.component.area.NoArea;
@@ -74,10 +75,9 @@ public class Spell implements ManaConsumable{
                     () -> {
                         try {
                             midCastTick(castData, source, area, usedTargets, finalTick);
-                        } catch (OutOfManaException ignored) {
-                        }
+                        } catch (OutOfManaException ignored) {}
                     },
-                    finalTick
+                    finalTick + tickDelay
             );
         }
     }
@@ -89,20 +89,18 @@ public class Spell implements ManaConsumable{
 
         targets.forEach(t -> t.setDirection(area.getDirection()));
 
+        List<Pair<SpellAction, Set<SpellTarget>>> valid = new ArrayList<>();
         for (SpellAction action : actions) {
             castData.incrementComponentUses(action.getClass());
             spendMidCastMana(castData, targets, action);
 
-            SnREngineering.SPELL_HANDLER.addTask(
-                    () -> action.execute(castData, element, area.getDirection(), targets),
-                    tickDelay
-            );
+            valid.add(new Pair<>(action, action.getSuccessTargets(castData.getOwner(), targets)));
+        }
+        for (Pair validPair : valid) {
+            ((SpellAction) validPair.getLeft()).execute(castData, element, area.getDirection(), (Set<SpellTarget>) validPair.getRight());
         }
         for (Spell spell : childSpells) {
-            SnREngineering.SPELL_HANDLER.addTask(
-                    () -> spell.preCast(castData, targets),
-                    tickDelay
-            );
+            spell.preCast(castData, targets);
         }
     }
 
@@ -135,17 +133,20 @@ public class Spell implements ManaConsumable{
     }
 
     public void printSpell() {
+        System.out.println();
         System.out.println(this);
         System.out.println("Actions: {");
         actions.forEach(d -> System.out.println("    " + d.getClass().getSimpleName()));
         System.out.println("}");
         System.out.println("ChildSpells: {");
-        childSpells.forEach(Spell::printSpell);
+        childSpells.forEach(d -> System.out.println("    " + d));
+        //childSpells.forEach(Spell::printSpell);
         System.out.println("}");
         System.out.println("Area: " + area);
         area.printParams();
         System.out.println("Element: " + element);
         System.out.println("ManaConsumption: " + manaConsumptionType);
         System.out.println("Delay: " + tickDelay);
+        System.out.println();
     }
 }

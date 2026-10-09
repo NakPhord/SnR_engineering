@@ -28,7 +28,7 @@ public class ShieldAction extends SpellAction {
     }
 
     @Override
-    protected Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
+    public Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
         if (owner instanceof PlayerOwner)
             return Set.of(owner.getTarget());
         else

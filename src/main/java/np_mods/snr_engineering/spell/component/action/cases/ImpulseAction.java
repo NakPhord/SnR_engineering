@@ -28,7 +28,7 @@ public class ImpulseAction extends SpellAction {
     }
 
     @Override
-    protected Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
+    public Set<SpellTarget> getSuccessTargets(SpellOwner owner, Set<SpellTarget> targets) {
         Set<SpellTarget> successTargets = new HashSet<>();
         for (SpellTarget target : targets) {
             if (!target.getType().is(SpellTargetType.ENTITY_CONSEQUENCES))

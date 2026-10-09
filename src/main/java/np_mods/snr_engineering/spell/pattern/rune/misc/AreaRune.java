@@ -23,7 +23,7 @@ public class AreaRune extends Rune<SpellArea> implements Cloneable{
         if (savedStates.containsKey(direction)) {
             if (!state.isStatic()) {
                 state.addChildSpell(savedStates.get(direction).getSpell());
-                state.removeUnfinishedChildren();
+                //state.removeUnfinishedChildren();
             }
             return;
         }

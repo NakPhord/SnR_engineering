@@ -1,6 +1,5 @@
 package np_mods.snr_engineering.client.gui.macro.widget;
 
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
@@ -17,9 +16,9 @@ public class NameInputWidget extends ClickableWidget {
 
     private final static int MAX_NAME_LENGTH = 16;
 
-    private final static int TICKS_PER_BLINK = 10;
+    private final static float TIME_PER_BLINK = 5f;
     private boolean blink = true;
-    private int tick = 0;
+    private float time = 0;
 
     private final MacroState state;
     private final TextRenderer textRenderer;
@@ -67,11 +66,12 @@ public class NameInputWidget extends ClickableWidget {
         stack.push();
         stack.peek().getPositionMatrix().mul(mul_matrix);
 
-        tick++;
-        if (tick * 20 / MinecraftClient.getInstance().getCurrentFps() >= TICKS_PER_BLINK) {
-            tick = 0;
+        time += delta;
+        if (time > TIME_PER_BLINK) {
+            time = 0;
             blink = !blink;
         }
+
         String shownText = state.getName() + ((blink && valueInput) ? "|" : "");
         int addToTextWidth = (blink && valueInput) ? 0 : 2;
 

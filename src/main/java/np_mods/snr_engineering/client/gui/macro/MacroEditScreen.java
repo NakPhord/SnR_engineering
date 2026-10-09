@@ -105,4 +105,9 @@ public class MacroEditScreen extends Screen {
             super.close();
         }
     }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
+    }
 }

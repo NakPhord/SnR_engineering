@@ -29,9 +29,9 @@ public class PatternEditScreen extends Screen {
 
     private static final short ROW_SIZE = 9;
     private static final int
-            WIDTH = 416, HEIGHT = 234,
-            GRID_X = 4, GRID_Y = 24,
-            RUNE_LIST_X = 197, RUNE_LIST_Y = 14,
+            WIDTH = 416, HEIGHT = 232,
+            GRID_X = 4, GRID_Y = 23,
+            RUNE_LIST_X = 197, RUNE_LIST_Y = 13,
             TAB_SECTION_X = 321;
 
     private final PatternEditScreenState state;
@@ -65,7 +65,10 @@ public class PatternEditScreen extends Screen {
 
         float scaleFactor = (float) (1 / client.getWindow().getScaleFactor());
 
-        int pixelCoeff = (int) Math.floor(Math.max(screenWidth / WIDTH, 1) * (client.getWindow().getScaleFactor() / (client.getWindow().getWidth() / 480)));
+        int pixelCoeff = (int) Math.floor(
+                Math.min(Math.max(screenWidth / WIDTH, 1), Math.max(screenHeight / HEIGHT, 1)) *
+                Math.min(client.getWindow().getScaleFactor() / client.getWindow().calculateScaleFactor(Integer.MAX_VALUE, false), 1)
+        );
 
         int trueWidth = pixelCoeff * WIDTH;
         int trueHeight = pixelCoeff * HEIGHT;
@@ -148,5 +151,10 @@ public class PatternEditScreen extends Screen {
         assert client.player != null;
         PatternUtils.saveSpellPatternAsNBT(client.player.getMainHandStack(), pattern);
         client.setScreen(null);
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
     }
 }

@@ -34,7 +34,7 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
         maxTargetsPerTick = INFINITE;
     }
 
-    public void applyToSource(SpellTarget source) {
+    public void applyDirectionModifiers(SpellTarget source) {
         this.world = source.getWorld();
         this.direction = source.getDirection();
         this.start = source.getCastPos();

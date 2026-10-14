@@ -5,10 +5,10 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import np_mods.snr_engineering.handler.TickingTaskHandler;
 import np_mods.snr_engineering.registry.ModCommands;
 import np_mods.snr_engineering.data.persistent_state.MacroRunesPersistentState;
 import np_mods.snr_engineering.handler.PassiveSpellHandler;
-import np_mods.snr_engineering.handler.SpellHandler;
 import np_mods.snr_engineering.handler.PlayerTickHandler;
 import np_mods.snr_engineering.network.C2S.*;
 import np_mods.snr_engineering.network.ModPackets;
@@ -19,7 +19,6 @@ public class SnREngineering implements ModInitializer {
 
     public static final String MOD_ID = "snr_engineering";
 
-    public static final SpellHandler SPELL_HANDLER = new SpellHandler();
     public static final PassiveSpellHandler PASSIVE_SPELL_HANDLER = new PassiveSpellHandler();
 
     @Override
@@ -40,8 +39,8 @@ public class SnREngineering implements ModInitializer {
             MacroRunesPersistentState.syncRunesToClient(server, handler.player)
         );
 
+        TickingTaskHandler.register();
         ServerTickEvents.START_SERVER_TICK.register(new PlayerTickHandler());
-        ServerTickEvents.START_SERVER_TICK.register(SPELL_HANDLER);
         ServerTickEvents.START_SERVER_TICK.register(PASSIVE_SPELL_HANDLER);
     }
 

@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.server.MinecraftServer;
 import np_mods.snr_engineering.spell.CastData;
 import np_mods.snr_engineering.spell.Spell;
+import np_mods.snr_engineering.spell.SpellProcessor;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
@@ -24,7 +25,7 @@ public class PassiveSpellHandler implements ServerTickEvents.StartTick {
         for (List<PassiveSpellTask> ownerTasks : ownersTasks.values()) {
             for (PassiveSpellTask task : ownerTasks) {
                 if (task.spell.isConditionsMet(task.data, task.source)) {
-                    task.spell.midCast(task.data, task.source);
+                    new SpellProcessor(task.spell, task.data, new HashSet<>(List.of(task.source)));
                     tasksToRemove.add(task);
                 }
             }

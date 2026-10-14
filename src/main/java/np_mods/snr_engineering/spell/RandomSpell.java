@@ -1,7 +1,5 @@
 package np_mods.snr_engineering.spell;
 
-import np_mods.snr_engineering.spell.component.target.SpellTarget;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,19 +14,15 @@ public class RandomSpell extends Spell{
     }
 
     @Override
-    public void midCast(CastData data, SpellTarget source) {
-        childSpells = new ArrayList<>();
-
+    public List<Spell> getChildSpells() {
         double rand = Math.random();
         double currentProbabilitySum = 0.0;
         for (int i = 0; i < childSpellsProbabilities.size(); i++) {
             currentProbabilitySum += childSpellsProbabilities.get(i);
             if (rand < currentProbabilitySum) {
-                childSpells.add(randomChildSpells.get(i));
-                break;
+                return List.of(randomChildSpells.get(i));
             }
         }
-
-        super.midCast(data, source);
+        return new ArrayList<>();
     }
 }

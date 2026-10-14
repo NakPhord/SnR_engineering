@@ -23,7 +23,7 @@ public class ModAttributes {
 
     public static final EntityAttribute GENERIC_MAX_MANA = register(new Identifier(SnREngineering.MOD_ID,"generic.max_mana"), new ClampedEntityAttribute("attribute.name.generic.max_mana", 100, 1, 1000000)).setTracked(true);
     public static final EntityAttribute GENERIC_MANA_REGENERATION = register(new Identifier(SnREngineering.MOD_ID,"generic.mana_regeneration"), new ClampedEntityAttribute("attribute.name.generic.mana_regeneration", 10, 1, 1000000)).setTracked(true);
-    public static final EntityAttribute GENERIC_MAX_PASSIVE_SPELLS = register(new Identifier(SnREngineering.MOD_ID,"generic.max_passive_spells"), new ClampedEntityAttribute("attribute.name.generic.max_passive_spells", 3, 1, 100)).setTracked(true);
+    public static final EntityAttribute GENERIC_MAX_PASSIVE_SPELLS = register(new Identifier(SnREngineering.MOD_ID,"generic.max_passive_spells"), new ClampedEntityAttribute("attribute.name.generic.max_passive_spells", 3, 1, 10)).setTracked(true);
     private static final Map<Element, EntityAttribute> elementalMaxManaData = new HashMap<>();
 
     private static EntityAttribute register(Identifier id, EntityAttribute attribute) {

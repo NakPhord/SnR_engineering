@@ -18,11 +18,12 @@ public abstract class SpellAction extends RuneRepresentable implements Cloneable
     public void setSuccessSpell(Spell successSpell) {
         this.successSpell = successSpell;
     }
+    public Spell getSuccessSpell() {
+        return successSpell;
+    }
 
-    public void execute(CastData castData, Element element, Vec3d direction, Set<SpellTarget> targets) {
+    public void applyEffect(CastData castData, Element element, Vec3d direction, Set<SpellTarget> targets) {
         applyEffect(castData.getOwner(), element, direction, targets);
-        if (successSpell != null)
-            successSpell.preCast(castData, targets);
     }
 
     protected abstract void applyEffect(SpellOwner owner, Element element, Vec3d direction, Set<SpellTarget> targets);

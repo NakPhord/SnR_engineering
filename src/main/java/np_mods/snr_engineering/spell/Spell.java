@@ -1,5 +1,11 @@
 package np_mods.snr_engineering.spell;
 
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtList;
+import net.minecraft.util.Identifier;
+import np_mods.snr_engineering.SnREngineering;
+import np_mods.snr_engineering.registry.internal.RuneRepresentableTypes;
 import np_mods.snr_engineering.spell.component.area.NoArea;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
@@ -9,13 +15,18 @@ import np_mods.snr_engineering.spell.component.element.Elements;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
+import np_mods.snr_engineering.spell.processing.CastData;
+import np_mods.snr_engineering.spell.serializer.RuneRepresentableSerializer;
+import np_mods.snr_engineering.util.NbtStateSerializable;
 
 import java.util.*;
 
-public class Spell implements ManaConsumable{
+public class Spell implements ManaConsumable, NbtStateSerializable {
+    private static final RuneRepresentableSerializer runeRepresentableSerializer = new RuneRepresentableSerializer();
+
     List<SpellAction> actions = new ArrayList<>();
     List<Spell> childSpells = new ArrayList<>();
-    SpellArea area = new NoArea();
+    SpellArea area = (SpellArea) RuneRepresentableTypes.get(new Identifier(SnREngineering.MOD_ID, "area/no_area"));
 
     boolean isPassive = false;
 
@@ -49,6 +60,13 @@ public class Spell implements ManaConsumable{
         return isPassive;
     }
 
+    public void addChildSpell(Spell child) {
+        childSpells.add(child);
+    }
+    public void addAction(SpellAction action) {
+        actions.add(action);
+    }
+
     public boolean isConditionsMet(CastData castData, SpellTarget source) {
         for (SpellCondition condition : conditions) {
             if (!condition.isMet(castData, source)) return false;
@@ -56,13 +74,13 @@ public class Spell implements ManaConsumable{
         return true;
     }
 
-    void spendPreCastMana(CastData castData) {
+    public void spendPreCastMana(CastData castData) {
         if (manaConsumptionType == ManaConsumptionType.STATIC)
             this.spentMana(element, castData);
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC)
             area.spentMana(element, castData);
     }
-    void spendMidCastMana(CastData castData, Set<SpellTarget> targets, SpellAction action) {
+    public void spendMidCastMana(CastData castData, Set<SpellTarget> targets, SpellAction action) {
         if (manaConsumptionType == ManaConsumptionType.DYNAMIC) {
             for (SpellTarget target : targets) {
                 CastData cloneData = castData.clone();
@@ -100,5 +118,35 @@ public class Spell implements ManaConsumable{
         System.out.println("ManaConsumption: " + manaConsumptionType);
         System.out.println("Delay: " + tickDelay);
         System.out.println();
+    }
+
+    @Override
+    public NbtCompound makeStateCompound() {
+        NbtCompound compound = new NbtCompound();
+        compound.put("area", runeRepresentableSerializer.makeCompound(area));
+        compound.putBoolean("passive", isPassive);
+        NbtList conditionsList = new NbtList();
+        for (SpellCondition condition : conditions) {
+            conditionsList.add(runeRepresentableSerializer.makeCompound(condition));
+        }
+        compound.put("conditions", conditionsList);
+        compound.putString("element", element.getId());
+        compound.putString("consumption_type", manaConsumptionType.name());
+        compound.putInt("delay", tickDelay);
+
+        return compound;
+    }
+
+    @Override
+    public void loadStateFrom(NbtCompound compound) {
+        area = (SpellArea) runeRepresentableSerializer.makeObject(compound.getCompound("area"));
+        isPassive = compound.getBoolean("passive");
+        NbtList conditionList = compound.getList("conditions", NbtElement.COMPOUND_TYPE);
+        for (NbtElement conditionCompound : conditionList) {
+            conditions.add((SpellCondition) runeRepresentableSerializer.makeObject((NbtCompound) conditionCompound));
+        }
+        element = Elements.getElement(compound.getString("element"));
+        manaConsumptionType = ManaConsumptionType.valueOf(compound.getString("consumption_type"));
+        tickDelay = compound.getInt("delay");
     }
 }

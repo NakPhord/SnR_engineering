@@ -1,6 +1,6 @@
 package np_mods.snr_engineering.spell.component.area;
 
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.HashSet;
@@ -17,7 +17,7 @@ public class NoArea extends SpellArea{
     }
 
     @Override
-    public Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+    public Set<SpellTarget> getRawTargets(SpellTarget origin, int tick, AreaContext context) {
         Set<SpellTarget> targetList = new HashSet<>();
         targetList.add(origin.clone());
         return targetList;

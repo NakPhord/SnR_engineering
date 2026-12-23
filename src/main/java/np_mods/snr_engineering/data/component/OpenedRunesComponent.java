@@ -6,9 +6,9 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.registry.CardinalComponents;
-import np_mods.snr_engineering.util.Utils;
 import np_mods.snr_engineering.util.NbtHelper;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.util.Utils;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 import java.util.HashSet;
 import java.util.List;
@@ -18,8 +18,8 @@ import java.util.stream.Collectors;
 public class OpenedRunesComponent implements PlayerComponent, AutoSyncedComponent {
 
     private Set<Long> rawIds = new HashSet<>(List.of(
-            Utils.longFromIdentifier(Runes.START_DATA.getIdentifier()),
-            Utils.longFromIdentifier(Runes.EMPTY_DATA.getIdentifier())
+            Utils.longFromIdentifier(RuneTypes.START_DATA.getIdentifier()),
+            Utils.longFromIdentifier(RuneTypes.EMPTY_DATA.getIdentifier())
     ));
 
     public void addRunes(Set<Identifier> runesIdentifiers, ServerPlayerEntity player) {
@@ -30,28 +30,25 @@ public class OpenedRunesComponent implements PlayerComponent, AutoSyncedComponen
 
     public void resetRunes(ServerPlayerEntity player) {
         rawIds = new HashSet<>(List.of(
-                Utils.longFromIdentifier(Runes.START_DATA.getIdentifier()),
-                Utils.longFromIdentifier(Runes.EMPTY_DATA.getIdentifier()),
-                Utils.longFromIdentifier(Runes.EXIT_DATA.getIdentifier())
+                Utils.longFromIdentifier(RuneTypes.START_DATA.getIdentifier()),
+                Utils.longFromIdentifier(RuneTypes.EMPTY_DATA.getIdentifier()),
+                Utils.longFromIdentifier(RuneTypes.EXIT_DATA.getIdentifier())
         ));
         CardinalComponents.OPENED_RUNES.sync(player);
     }
 
     public Set<Identifier> getOpenedRunes() {
-        return rawIds.stream().map(r -> Runes.getRuneData(r).getIdentifier()).collect(Collectors.toSet());
+        return rawIds.stream().map(r -> RuneTypes.getRuneData(r).getIdentifier()).collect(Collectors.toSet());
     }
 
     @Override
     public void readFromNbt(NbtCompound nbtCompound) {
-        NbtHelper helper = new NbtHelper(nbtCompound, "opened_runes", NbtHelper.Mode.READ);
-        rawIds = helper.readLongSet();
+        rawIds = NbtHelper.readLongSet(nbtCompound, "opened_runes");
     }
 
     @Override
     public void writeToNbt(NbtCompound nbtCompound) {
-        NbtHelper helper = new NbtHelper(nbtCompound, "opened_runes", NbtHelper.Mode.WRITE);
-        helper.writeLongSet(rawIds);
-        helper.save();
+        NbtHelper.writeLongSet(nbtCompound, "opened_runes", rawIds);
     }
 
     @Override

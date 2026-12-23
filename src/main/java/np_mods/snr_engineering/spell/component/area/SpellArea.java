@@ -1,8 +1,9 @@
 package np_mods.snr_engineering.spell.component.area;
 
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
-import np_mods.snr_engineering.spell.CastData;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtElement;
+import net.minecraft.nbt.NbtList;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
@@ -10,23 +11,21 @@ import np_mods.snr_engineering.spell.component.priority.TargetPriority;
 import np_mods.snr_engineering.spell.component.priority.TargetPriorityComparator;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTargetType;
+import np_mods.snr_engineering.spell.serializer.RuneRepresentableSerializer;
 
 import java.util.*;
 
 public abstract class SpellArea extends RuneRepresentable implements Cloneable, ManaConsumable {
 
-    protected static final int INSTANT = 0;
+    private static final RuneRepresentableSerializer runeRepresentableSerializer = new RuneRepresentableSerializer();
     public static final int INFINITE = Integer.MAX_VALUE / 2;
+    protected static final int INSTANT = 0;
 
-    protected int maxTargets, maxTargetsPerTick;
+    private int maxTargets, maxTargetsPerTick;
 
     protected SpellTargetType targetType;
     private List<TargetPriority> priorities = new ArrayList<>();
     private List<DirectionModifier> directionModifiers = new ArrayList<>();
-
-    protected Vec3d direction = null, start = null;
-    protected World world = null;
-    protected int targetsAmount = 0;
 
     public SpellArea () {
         this.targetType = new SpellTargetType();
@@ -34,16 +33,8 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
         maxTargetsPerTick = INFINITE;
     }
 
-    public void applyDirectionModifiers(SpellTarget source) {
-        this.world = source.getWorld();
-        this.direction = source.getDirection();
-        this.start = source.getCastPos();
-        for (DirectionModifier modifier : directionModifiers)
-            direction = modifier.apply(direction, source);
-    }
-
-    public Vec3d getDirection() {
-        return direction;
+    public List<DirectionModifier> getDirectionModifiers() {
+        return Collections.unmodifiableList(directionModifiers);
     }
 
     public int getMaxTargets() {
@@ -66,12 +57,12 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
 
     public abstract int getDuration();
 
-    public Set<SpellTarget> getTargets(SpellTarget origin, int tick) {
-        if (maxTargets != INFINITE && maxTargets <= targetsAmount)
+    public Set<SpellTarget> getTargets(SpellTarget origin, int tick, AreaContext context) {
+        if (maxTargets != INFINITE && maxTargets <= context.getTargetsAmount())
             return Set.of();
 
-        Set<SpellTarget> rawTargets = getRawTargets(origin, tick);
-        TargetPriorityComparator comparator = new TargetPriorityComparator(priorities, start);
+        Set<SpellTarget> rawTargets = getRawTargets(origin, tick, context);
+        TargetPriorityComparator comparator = new TargetPriorityComparator(priorities, context.getStart());
 
         if (maxTargetsPerTick != INFINITE) {
             if (rawTargets.size() > maxTargetsPerTick) {
@@ -82,13 +73,13 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
             }
         }
 
-        if (maxTargets == INFINITE || maxTargets >= targetsAmount + rawTargets.size()) {
-            targetsAmount += rawTargets.size();
+        if (maxTargets == INFINITE || maxTargets >= context.getTargetsAmount() + rawTargets.size()) {
+            context.setTargetsAmount(context.getTargetsAmount() + rawTargets.size());
             return rawTargets;
         }
 
-        int restTargetsAmount = maxTargets - targetsAmount;
-        targetsAmount = maxTargets;
+        int restTargetsAmount = maxTargets - context.getTargetsAmount();
+        context.setTargetsAmount(maxTargets);
 
         List<SpellTarget> targetList = new ArrayList<>(rawTargets);
         Collections.shuffle(targetList);
@@ -96,7 +87,7 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
         return new HashSet<>(targetList.subList(0, restTargetsAmount));
     }
 
-    protected abstract Set<SpellTarget> getRawTargets(SpellTarget origin, int tick);
+    protected abstract Set<SpellTarget> getRawTargets(SpellTarget origin, int tick, AreaContext context);
 
     @Override
     public double getManaCost(CastData data) {
@@ -117,6 +108,40 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
         clone.directionModifiers = new ArrayList<>(directionModifiers);
         clone.priorities = new ArrayList<>(priorities);
         return clone;
+    }
+
+    @Override
+    public NbtCompound makeStateCompound() {
+        NbtCompound compound = new NbtCompound();
+        compound.putInt("max_targets", maxTargets);
+        compound.putInt("max_targets_per_tick", maxTargetsPerTick);
+        compound.putInt("target_type", targetType.getValue());
+        NbtList directionModifiersList = new NbtList();
+        for (DirectionModifier modifier : directionModifiers) {
+            directionModifiersList.add(runeRepresentableSerializer.makeCompound(modifier));
+        }
+        compound.put("direction_modifiers", directionModifiersList);
+        NbtList prioritiesList = new NbtList();
+        for (TargetPriority priority : priorities) {
+            prioritiesList.add(runeRepresentableSerializer.makeCompound(priority));
+        }
+        compound.put("target_priorities", prioritiesList);
+        return compound;
+    }
+
+    @Override
+    public void loadStateFrom(NbtCompound compound) {
+        maxTargets = compound.getInt("max_targets");
+        maxTargetsPerTick = compound.getInt("max_targets_per_tick");
+        targetType = new SpellTargetType(compound.getInt("target_type"));
+        NbtList directionModifiersList = compound.getList("direction_modifiers", NbtElement.COMPOUND_TYPE);
+        for (NbtElement modifierCompound : directionModifiersList) {
+            directionModifiers.add((DirectionModifier) runeRepresentableSerializer.makeObject((NbtCompound) modifierCompound));
+        }
+        NbtList prioritiesList = compound.getList("direction_modifiers", NbtElement.COMPOUND_TYPE);
+        for (NbtElement priorityCompound : prioritiesList) {
+            priorities.add((TargetPriority) runeRepresentableSerializer.makeObject((NbtCompound) priorityCompound));
+        }
     }
 
     public void printParams() {

@@ -7,9 +7,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import np_mods.snr_engineering.data.persistent_state.MacroRunesPersistentState;
-import np_mods.snr_engineering.spell.pattern.PatternUtils;
+import np_mods.snr_engineering.spell.serializer.PatternSerializer;
 
 public class SaveMacroRuneC2SPacket {
+    private static final PatternSerializer patternSerializer = new PatternSerializer();
 
     public static void receive(MinecraftServer server, ServerPlayerEntity player, ServerPlayNetworkHandler handler,
                                PacketByteBuf buf, PacketSender responseSender) {
@@ -26,7 +27,7 @@ public class SaveMacroRuneC2SPacket {
                 icon[i] = buf.readInt();
             }
 
-            MacroRunesPersistentState.addRune(server, id, new MacroRunesPersistentState.MacroParams(name, icon, PatternUtils.getSpellPatternFromNBT(nbt)));
+            MacroRunesPersistentState.addRune(server, id, new MacroRunesPersistentState.MacroParams(name, icon, patternSerializer.makeObject(nbt)));
         } catch (Exception e) {
             System.out.println("Trying to register macro rune without id");
         }

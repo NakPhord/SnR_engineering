@@ -8,7 +8,7 @@ import np_mods.snr_engineering.spell.pattern.rune.misc.ActionRune;
 import np_mods.snr_engineering.spell.pattern.rune.move.DefaultMoveRune;
 import np_mods.snr_engineering.spell.pattern.rune.system.ExitRune;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
@@ -19,12 +19,12 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
 
     private RuneData[][] runeGrid;
 
-    private short length, width;
+    private int length, width;
     private Vector2i start;
 
     public SpellPattern(RuneData[][] runeGrid) {
-        length = (short) runeGrid.length;
-        width = (short) runeGrid[0].length;
+        length = runeGrid.length;
+        width = runeGrid[0].length;
 
         start = new Vector2i(0, 0);
 
@@ -34,16 +34,16 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
         length = 1;
         width = 1;
         start = new Vector2i(0, 0);
-        runeGrid = new RuneData[][] {{Runes.EMPTY_DATA}};
+        runeGrid = new RuneData[][] {{RuneTypes.EMPTY_DATA}};
     }
 
     public Vector2i getStart() {
         return start;
     }
-    public short getLength() {
+    public int getLength() {
         return length;
     }
-    public short getWidth() {
+    public int getWidth() {
         return width;
     }
     public RuneData[][] getRuneGrid() {
@@ -60,7 +60,7 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
         for (int i = 0; i < newLength; i++) {
             for (int j = 0; j < newWidth; j++) {
                 if (i >= length || j >= width)
-                    newGrid[i][j] = Runes.EMPTY_DATA;
+                    newGrid[i][j] = RuneTypes.EMPTY_DATA;
                 else
                     newGrid[i][j] = runeGrid[i][j];
             }
@@ -116,7 +116,7 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
         int y = tile.y;
 
         if (!(isInRange(x, length) && isInRange(y, width)))
-            return Runes.EXIT_DATA;
+            return RuneTypes.EXIT_DATA;
 
         return runeGrid[x][y];
     }

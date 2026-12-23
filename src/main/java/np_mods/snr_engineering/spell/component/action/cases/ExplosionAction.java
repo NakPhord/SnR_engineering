@@ -5,7 +5,7 @@ import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;
@@ -51,6 +51,6 @@ public class ExplosionAction extends SpellAction {
 
     @Override
     public double getManaCost(CastData data) {
-        return 3 * Math.pow(power.getValue(), 1.5) * data.getComponentUses(getClass());
+        return 3 * Math.pow(power.getValue(), 1.5) * data.getComponentUses(getIdentifier());
     }
 }

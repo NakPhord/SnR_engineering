@@ -7,7 +7,7 @@ public class TestMaterial implements ToolMaterial {
 
     @Override
     public int getDurability() {
-        return 1488;
+        return 1500;
     }
 
     @Override

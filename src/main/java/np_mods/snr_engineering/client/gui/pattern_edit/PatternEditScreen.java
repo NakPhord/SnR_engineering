@@ -5,6 +5,8 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.client.gui.pattern_edit.widget.*;
@@ -13,12 +15,14 @@ import np_mods.snr_engineering.client.gui.pattern_edit.widget.grid.RuneGridWidge
 import np_mods.snr_engineering.client.gui.pattern_edit.widget.tab.TabListWidget;
 import np_mods.snr_engineering.client.gui.pattern_edit.widget.tab.TabWidget;
 import np_mods.snr_engineering.client.gui.rune_edit.RuneEditScreen;
+import np_mods.snr_engineering.item.SpellCastable;
+import np_mods.snr_engineering.network.C2SPackets;
 import np_mods.snr_engineering.registry.CardinalComponents;
-import np_mods.snr_engineering.spell.pattern.PatternUtils;
+import np_mods.snr_engineering.spell.serializer.PatternSerializer;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.system.StartRune;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 import org.joml.Vector2i;
 
 import java.util.HashSet;
@@ -26,6 +30,7 @@ import java.util.Set;
 
 @Environment(EnvType.CLIENT)
 public class PatternEditScreen extends Screen {
+    private static final PatternSerializer patternSerializer = new PatternSerializer();
 
     private static final short ROW_SIZE = 9;
     private static final int
@@ -49,7 +54,7 @@ public class PatternEditScreen extends Screen {
     protected Set<Identifier> getAvailableRunes(ClientPlayerEntity player) {
         Set<Identifier> identifiers = CardinalComponents.OPENED_RUNES.get(player).getOpenedRunes();
         Set<Identifier> availableIdentifiers = new HashSet<>();
-        identifiers.stream().filter(i -> Runes.getRuneData(i) != Runes.EXIT_DATA).forEach(availableIdentifiers::add);
+        identifiers.stream().filter(i -> RuneTypes.getRuneData(i) != RuneTypes.EXIT_DATA).forEach(availableIdentifiers::add);
         return availableIdentifiers;
     }
 
@@ -117,9 +122,9 @@ public class PatternEditScreen extends Screen {
     }
 
     public RuneData changeGridTile(Vector2i coordinates, boolean clear) {
-        RuneData data = Runes.getRuneData(state.getSelectedRune()).clone();
+        RuneData data = RuneTypes.getRuneData(state.getSelectedRune()).clone();
         if (clear)
-            data = Runes.EMPTY_DATA.clone();
+            data = RuneTypes.EMPTY_DATA.clone();
 
         if (data.getRune() instanceof StartRune) {
             pattern.setStart(coordinates);
@@ -149,8 +154,25 @@ public class PatternEditScreen extends Screen {
     public void close() {
         assert client != null;
         assert client.player != null;
-        PatternUtils.saveSpellPatternAsNBT(client.player.getMainHandStack(), pattern);
+        saveSpellPatternAsNBT(client.player.getMainHandStack(), pattern);
         client.setScreen(null);
+    }
+
+    private void saveSpellPatternAsNBT(ItemStack itemStack, SpellPattern pattern) {
+        if (itemStack == null)
+            return;
+        if (!(itemStack.getItem() instanceof SpellCastable))
+            return;
+
+        NbtCompound nbt = new NbtCompound();
+        if (itemStack.hasNbt())
+            nbt = itemStack.getNbt();
+
+        assert nbt != null;
+        nbt.put("pattern", patternSerializer.makeCompound(pattern));
+        itemStack.setNbt(nbt);
+
+        C2SPackets.syncItem(itemStack);
     }
 
     @Override

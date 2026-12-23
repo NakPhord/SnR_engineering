@@ -4,6 +4,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.component.RuneRepresentable;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
@@ -72,5 +73,17 @@ public class SpellTargetType extends RuneRepresentable implements Cloneable{
         SpellTargetType clone = (SpellTargetType) super.clone();
         clone.value = value;
         return clone;
+    }
+
+    @Override
+    public NbtCompound makeStateCompound() {
+        NbtCompound struct = super.makeStateCompound();
+        struct.putInt("target", value);
+        return struct;
+    }
+
+    @Override
+    public void loadStateFrom(NbtCompound compound) {
+        value = compound.getInt("target");
     }
 }

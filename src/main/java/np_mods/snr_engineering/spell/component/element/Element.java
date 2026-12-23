@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public abstract class Element extends RuneRepresentable implements Cloneable{
+public abstract class Element extends RuneRepresentable implements Cloneable {
 
     private final List<Element> WEAKNESSES = new ArrayList<>();
     private final List<Element> RESISTANCES = new ArrayList<>();

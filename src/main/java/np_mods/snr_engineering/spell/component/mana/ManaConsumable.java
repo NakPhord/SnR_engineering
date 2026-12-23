@@ -3,7 +3,7 @@ package np_mods.snr_engineering.spell.component.mana;
 import net.minecraft.entity.player.PlayerEntity;
 import np_mods.snr_engineering.exception.OutOfManaException;
 import np_mods.snr_engineering.registry.CardinalComponents;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.cases.NoElement;
 import np_mods.snr_engineering.spell.component.owner.cases.PlayerOwner;

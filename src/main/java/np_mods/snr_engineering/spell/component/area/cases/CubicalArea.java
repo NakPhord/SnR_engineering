@@ -2,7 +2,8 @@ package np_mods.snr_engineering.spell.component.area.cases;
 
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
+import np_mods.snr_engineering.spell.component.area.AreaContext;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
@@ -21,9 +22,9 @@ public class CubicalArea extends SpellArea {
         return INSTANT;
     }
 
-    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick, AreaContext context) {
         double range = this.range.getValue() - 1;
-        Set<SpellTarget> targetList = Utils.getTargetsInBox(targetType, Box.of(start, range, range, range), world);
+        Set<SpellTarget> targetList = Utils.getTargetsInBox(targetType, Box.of(context.getStart(), range, range, range), context.getWorld());
 
         if (!affectOnOrigin.getValue())
             targetList.remove(origin);

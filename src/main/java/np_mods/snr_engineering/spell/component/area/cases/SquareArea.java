@@ -3,7 +3,8 @@ package np_mods.snr_engineering.spell.component.area.cases;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
+import np_mods.snr_engineering.spell.component.area.AreaContext;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
@@ -24,7 +25,8 @@ public class SquareArea extends SpellArea {
     }
 
     @Override
-    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick, AreaContext context) {
+        Vec3d direction = context.getDirection();
         Vec3d rand_vec = new Vec3d(1, 0, 0);
         if (direction.y == 0 && direction.z == 0)
             rand_vec = new Vec3d(0, 0, 1);
@@ -36,8 +38,8 @@ public class SquareArea extends SpellArea {
 
         for (double i = -range; i < range; i++) {
             for (double j = -range; j < range; j++) {
-                Vec3d segmentCenter = start.add(guideVec1.multiply(i)).add(guideVec2.multiply(j));
-                targetList.addAll(Utils.getTargetsInBox(targetType, Box.of(segmentCenter, 0.1, 0.1, 0.1), world));
+                Vec3d segmentCenter = context.getStart().add(guideVec1.multiply(i)).add(guideVec2.multiply(j));
+                targetList.addAll(Utils.getTargetsInBox(targetType, Box.of(segmentCenter, 0.1, 0.1, 0.1), context.getWorld()));
             }
         }
 

@@ -60,16 +60,9 @@ public class Utils {
             BlockPos blockPos1 = BlockPosFromVec3d(new Vec3d(box.minX, box.minY, box.minZ));
             BlockPos blockPos2 = BlockPosFromVec3d(new Vec3d(box.maxX, box.maxY, box.maxZ));
 
-            int minEdgeX = Math.min(blockPos1.getX(), blockPos2.getX());
-            int maxEdgeX = Math.max(blockPos1.getX(), blockPos2.getX());
-            int minEdgeY = Math.min(blockPos1.getY(), blockPos2.getY());
-            int maxEdgeY = Math.max(blockPos1.getY(), blockPos2.getY());
-            int minEdgeZ = Math.min(blockPos1.getZ(), blockPos2.getZ());
-            int maxEdgeZ = Math.max(blockPos1.getZ(), blockPos2.getZ());
-
-            for (int x = minEdgeX; x <= maxEdgeX; x++) {
-                for (int y = minEdgeY; y <= maxEdgeY; y++) {
-                    for (int z = minEdgeZ; z <= maxEdgeZ; z++) {
+            for (int x = blockPos1.getX(); x <= blockPos2.getX(); x++) {
+                for (int y = blockPos1.getY(); y <= blockPos2.getY(); y++) {
+                    for (int z = blockPos1.getZ(); z <= blockPos2.getZ(); z++) {
                         targetList.add(new BlockTarget(new BlockPos(x, y, z), world));
                     }
                 }

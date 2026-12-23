@@ -1,6 +1,7 @@
 package np_mods.snr_engineering.spell.component.area.cases;
 
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
+import np_mods.snr_engineering.spell.component.area.AreaContext;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
@@ -15,7 +16,7 @@ public class SelfArea extends SpellArea {
     }
 
     @Override
-    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick, AreaContext context) {
         Set<SpellTarget> targetList = new HashSet<>();
         if (targetType.is(origin.getType().getValue()))
             targetList.add(origin.clone());

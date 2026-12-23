@@ -5,7 +5,7 @@ import net.minecraft.block.BlockState;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
@@ -16,7 +16,7 @@ import np_mods.snr_engineering.spell.component.target.cases.BlockTarget;
 import java.util.HashSet;
 import java.util.Set;
 
-public class BlockPlaceAction  extends SpellAction {
+public class BlockPlaceAction extends SpellAction {
 
     private final Block block;
 

@@ -1,15 +1,19 @@
 package np_mods.snr_engineering.spell.component.target;
 
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import np_mods.snr_engineering.spell.serializer.Vec3dSerializer;
+import np_mods.snr_engineering.util.NbtStateSerializable;
 import np_mods.snr_engineering.util.Utils;
 
-public abstract class SpellTarget implements Cloneable{
+public abstract class SpellTarget implements Cloneable, NbtStateSerializable {
+    protected static final Vec3dSerializer vec3dSerializer = new Vec3dSerializer();
 
     protected Vec3d direction = null;
 
-    public SpellTarget(){}
+    protected SpellTarget() {}
 
     public Vec3d getDirection() {
         if (direction == null)
@@ -29,7 +33,7 @@ public abstract class SpellTarget implements Cloneable{
 
     public abstract SpellTargetType getType();
 
-    public abstract boolean isExist();
+    public abstract boolean notExist();
 
     @Override
     public SpellTarget clone() {
@@ -40,5 +44,17 @@ public abstract class SpellTarget implements Cloneable{
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
         }
+    }
+
+    @Override
+    public NbtCompound makeStateCompound() {
+        NbtCompound compound = new NbtCompound();
+        compound.put("direction", vec3dSerializer.makeCompound(direction));
+        return compound;
+    }
+
+    @Override
+    public void loadStateFrom(NbtCompound compound) {
+        direction = vec3dSerializer.makeObject(compound.getCompound("direction"));
     }
 }

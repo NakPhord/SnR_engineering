@@ -6,7 +6,7 @@ import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.registry.CardinalComponents;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 import java.util.HashSet;
 import java.util.List;
@@ -48,7 +48,7 @@ public class RuneCommand {
     }
 
     private static void unlockAllRunes(ServerPlayerEntity player) {
-        CardinalComponents.OPENED_RUNES.get(player).addRunes(new HashSet<>(Runes.getAllRunes()), player);
+        CardinalComponents.OPENED_RUNES.get(player).addRunes(new HashSet<>(RuneTypes.getAllRunes()), player);
     }
 
     private static void resetRune(ServerPlayerEntity player) {

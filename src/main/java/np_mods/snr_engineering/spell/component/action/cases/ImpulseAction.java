@@ -2,7 +2,7 @@ package np_mods.snr_engineering.spell.component.action.cases;
 
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.element.Elements;

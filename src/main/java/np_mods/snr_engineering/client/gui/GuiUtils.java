@@ -6,7 +6,7 @@ import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
 
@@ -44,7 +44,7 @@ public class GuiUtils {
     }
 
     public static void drawRune(Identifier runeId, DrawContext context, int x, int y, int size) {
-        drawRune(Runes.getRuneData(runeId), context, x, y, size);
+        drawRune(RuneTypes.getRuneData(runeId), context, x, y, size);
     }
     public static void drawRune(RuneData data, DrawContext context, int x, int y, int size) {
         try {

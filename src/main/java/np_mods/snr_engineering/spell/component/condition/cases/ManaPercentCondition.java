@@ -3,7 +3,7 @@ package np_mods.snr_engineering.spell.component.condition.cases;
 import net.minecraft.entity.Entity;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.data.ManaData;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.condition.SpellCondition;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;

@@ -94,15 +94,10 @@ public class CompiledSpell<T extends Spell> {
 
     public void mergeTargetType(SpellTargetType type) {
         targetType.merge(type);
-        updateTargetTypes();
     }
 
     public void addDirectionModifier(DirectionModifier modifier) {
         directionModifiers.add(modifier);
-        updateTargetTypes();
-    }
-    private void updateTargetTypes() {
-        directionModifiers.forEach(m -> m.setType(targetType));
     }
 
     public void addTargetPriority(TargetPriority priority) {

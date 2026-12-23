@@ -3,7 +3,8 @@ package np_mods.snr_engineering.spell.component.area.cases;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.Vec3d;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
+import np_mods.snr_engineering.spell.component.area.AreaContext;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
@@ -26,16 +27,16 @@ public class RayArea extends SpellArea {
     }
 
     @Override
-    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
-        Vec3d start = Utils.copyVec3d(super.start);
+    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick, AreaContext context) {
+        Vec3d start = Utils.copyVec3d(context.getStart());
         Set<SpellTarget> targetList = new HashSet<>();
 
         double width = this.width.getValue();
         int segmentsAmount = (int) Math.ceil(range.getValue() / width);
 
         for (int i = 0; i < segmentsAmount; i++) {
-            start = start.add(direction.normalize().multiply(width));
-            targetList.addAll(Utils.getTargetsInBox(targetType, Box.of(start, width, width, width), world));
+            start = start.add(context.getDirection().normalize().multiply(width));
+            targetList.addAll(Utils.getTargetsInBox(targetType, Box.of(start, width, width, width), context.getWorld()));
         }
 
         if (!affectOnOrigin.getValue())

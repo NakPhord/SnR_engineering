@@ -9,10 +9,11 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.spell.pattern.PatternUtils;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.spell.serializer.PatternSerializer;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 public class SyncMacroRuneS2CPacket {
+    private static final PatternSerializer patternSerializer = new PatternSerializer();
     private static final int IMAGE_SIZE = 16;
 
     public static void receive(MinecraftClient client, ClientPlayNetworkHandler handler,
@@ -20,7 +21,8 @@ public class SyncMacroRuneS2CPacket {
         long id = buf.readLong();
         String name = buf.readString();
         NbtCompound nbt = buf.readNbt();
-        Runes.registryMacroRune(id, name, PatternUtils.getSpellPatternFromNBT(nbt));
+        assert nbt != null;
+        RuneTypes.registryMacroRune(id, name,  patternSerializer.makeObject(nbt));
 
         NativeImage icon = new NativeImage(NativeImage.Format.RGBA, IMAGE_SIZE, IMAGE_SIZE, true);
         int[] colors = buf.readIntArray();

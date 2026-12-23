@@ -1,14 +1,15 @@
 package np_mods.snr_engineering.spell.component.direction.cases;
 
 import net.minecraft.util.math.Vec3d;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.direction.DirectionModifier;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
+import np_mods.snr_engineering.spell.component.target.SpellTargetType;
 
 public class XAxisDirection extends DirectionModifier {
 
     @Override
-    public Vec3d apply(Vec3d direction, SpellTarget sourceTarget) {
+    public Vec3d apply(Vec3d direction, SpellTarget sourceTarget, SpellTargetType type) {
         return new Vec3d(1, 0, 0);
     }
 

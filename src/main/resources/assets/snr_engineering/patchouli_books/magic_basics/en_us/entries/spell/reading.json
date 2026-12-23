@@ -47,7 +47,7 @@
     {
       "type": "patchouli:text",
       "title": "Success spell",
-      "text": "Let's say we want to create a block and then break it after a short time. To do this, we create a spell like this: $(br2)Do you see the problem? We break the block regardless of whether it was successfully created. If the space you are looking at is already occupied by a block, the earth won't appear, but that block will still be broken later. $(br2)Turn page to reveal solution."
+      "text": "Let's say we want to create a block and then break it after a short time. To do this, we create a spell like this: $(br2)Do you see the problem? We break the block regardless of whether it was successfully created. If the space you are looking at is already occupied by a block, the dirt won't appear, but that block will still be broken later. $(br2)Turn page to reveal solution."
     },
     {
       "type": "patchouli:image",

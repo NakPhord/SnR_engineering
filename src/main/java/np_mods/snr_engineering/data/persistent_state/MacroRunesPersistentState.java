@@ -8,16 +8,18 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.PersistentState;
 import np_mods.snr_engineering.network.ModPackets;
-import np_mods.snr_engineering.spell.pattern.PatternUtils;
+import np_mods.snr_engineering.spell.serializer.PatternSerializer;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 import np_mods.snr_engineering.util.NbtHelper;
 
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+
 public class MacroRunesPersistentState extends PersistentState {
+    private static final PatternSerializer patternSerializer = new PatternSerializer();
 
     private final Map<Long, MacroParams> macro = new ConcurrentHashMap<>();
 
@@ -32,12 +34,12 @@ public class MacroRunesPersistentState extends PersistentState {
     public static void addRune(MinecraftServer server, long id, MacroParams params) {
         get(server).macro.put(id, params);
         get(server).markDirty();
-        Runes.registryMacroRune(id, params.name(), params.pattern());
+        RuneTypes.registryMacroRune(id, params.name(), params.pattern());
         syncRuneToAllClients(server, id);
     }
     public static void registerRunes(MinecraftServer server) {
         get(server).macro.forEach((id, param) ->
-            Runes.registryMacroRune(id, param.name, param.pattern)
+            RuneTypes.registryMacroRune(id, param.name, param.pattern)
         );
     }
     public static void syncRuneToAllClients(MinecraftServer server, long id) {
@@ -51,30 +53,31 @@ public class MacroRunesPersistentState extends PersistentState {
         PacketByteBuf buf = PacketByteBufs.create();
         buf.writeLong(id);
         buf.writeString(params.name);
-        buf.writeNbt(PatternUtils.getNbtFromPattern(params.pattern));
+        buf.writeNbt(patternSerializer.makeCompound(params.pattern));
         buf.writeIntArray(params.icon);
         ServerPlayNetworking.send(player, ModPackets.SYNC_MACRO, buf);
     }
 
     @Override
     public NbtCompound writeNbt(NbtCompound nbtCompound) {
-        NbtHelper helper = new NbtHelper(nbtCompound, "macro_ids", NbtHelper.Mode.WRITE);
-        helper.writeLongSet(getMacroIds());
-        helper.save();
+        NbtHelper.writeLongSet(nbtCompound, "macro_ids", getMacroIds());
         macro.forEach((id, params) -> {
-            nbtCompound.putString("macro_" + id + "_name", params.name);
-            nbtCompound.putIntArray("macro_" + id + "_icon", params.icon);
-            nbtCompound.put("macro_" + id + "_pattern", PatternUtils.getNbtFromPattern(params.pattern));
+            NbtCompound macroStruct = new NbtCompound();
+            macroStruct.putString("name", params.name);
+            macroStruct.putIntArray("icon", params.icon);
+            macroStruct.put("pattern", patternSerializer.makeCompound(params.pattern));
+            nbtCompound.put("macro_" + id, macroStruct);
         });
         return nbtCompound;
     }
+
     public static MacroRunesPersistentState fromNbt(NbtCompound nbtCompound) {
         MacroRunesPersistentState state = new MacroRunesPersistentState();
-        NbtHelper helper = new NbtHelper(nbtCompound, "macro_ids", NbtHelper.Mode.READ);
-        for (long id : helper.readLongSet()) {
-            String name = nbtCompound.getString("macro_" + id + "_name");
-            int[] icon = nbtCompound.getIntArray("macro_" + id + "_icon");
-            SpellPattern pattern = PatternUtils.getSpellPatternFromNBT(nbtCompound.getCompound("macro_" + id + "_pattern"));
+        for (long id : NbtHelper.readLongSet(nbtCompound, "macro_ids")) {
+            NbtCompound macroStruct = nbtCompound.getCompound("macro_" + id);
+            String name = macroStruct.getString("name");
+            int[] icon = macroStruct.getIntArray("icon");
+            SpellPattern pattern = patternSerializer.makeObject(macroStruct.getCompound("pattern"));
             state.macro.put(id, new MacroParams(name, icon, pattern));
         }
         return state;

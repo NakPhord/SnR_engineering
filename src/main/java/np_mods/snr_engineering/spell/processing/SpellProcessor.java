@@ -1,10 +1,11 @@
-package np_mods.snr_engineering.spell;
+package np_mods.snr_engineering.spell.processing;
 
-import np_mods.snr_engineering.SnREngineering;
+import np_mods.snr_engineering.data.persistent_state.PassiveSpellsProcessorPersistentState;
 import np_mods.snr_engineering.exception.OutOfManaException;
 import np_mods.snr_engineering.handler.TickingTask;
-import np_mods.snr_engineering.handler.TickingTaskHandler;
+import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.area.AreaContext;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
@@ -21,8 +22,12 @@ public class SpellProcessor implements TickingTask {
     public SpellProcessor(Spell spell, CastData castData, Set<SpellTarget> sources) {
         this.castData = castData;
         preCast(spell, sources);
-        tick = 0;
-        TickingTaskHandler.addTask(this);
+    }
+    public SpellProcessor(Map<Integer, List<AppliedSpell>> processedSpells, CastData castData, int tick, int castCount) {
+        this.processedSpells.putAll(processedSpells);
+        this.castData = castData;
+        this.tick = tick;
+        this.castCount = castCount;
     }
 
     @Override
@@ -43,7 +48,7 @@ public class SpellProcessor implements TickingTask {
         if (castCount >= MAX_CAST_COUNT) return;
 
         for (SpellTarget source : sources) {
-            if (!source.isExist()) continue;
+            if (source.notExist()) continue;
 
             if (spell.isConditionsMet(castData, source)) {
                 try { spell.spendPreCastMana(castData); } catch (OutOfManaException ignored) { return; }
@@ -51,18 +56,18 @@ public class SpellProcessor implements TickingTask {
             } else {
                 if (!spell.isPassive()) continue;
                 try { spell.spendPreCastMana(castData); } catch (OutOfManaException ignored) { return; }
-                SnREngineering.PASSIVE_SPELL_HANDLER.addTask(spell, castData, source);
+                PassiveSpellsProcessorPersistentState.getProcessor().addTask(spell, castData, source);
             }
         }
     }
     public void midCast(Spell spell, SpellTarget source) {
         SpellArea area = spell.getArea();
-        area.applyDirectionModifiers(source);
+        AreaContext areaContext = new AreaContext(area, source);
 
         Set<SpellTarget> usedTargets = new HashSet<>();
         for (int areaTick = 0; areaTick <= area.getDuration(); areaTick++) {
             addAppliedAreaToList(
-                    new AppliedSpell(spell, source, area, usedTargets, areaTick),
+                    new AppliedSpell(spell, source, areaContext, usedTargets, areaTick),
                     areaTick + tick + spell.getTickDelay()
             );
         }
@@ -76,27 +81,30 @@ public class SpellProcessor implements TickingTask {
         processedSpells.get(tick).add(appliedSpell);
     }
 
-
     private void midCastTick(AppliedSpell appliedSpell) {
-        Spell spell = appliedSpell.spell;
-        SpellArea area = appliedSpell.area;
+        if (appliedSpell.source.notExist()) {
+            return;
+        }
 
-        Set<SpellTarget> targets = new HashSet<>(area.getTargets(appliedSpell.source, appliedSpell.tick));
+        Spell spell = appliedSpell.spell;
+        AreaContext areaContext = appliedSpell.areaContext;
+
+        Set<SpellTarget> targets = new HashSet<>(appliedSpell.spell.getArea().getTargets(appliedSpell.source, appliedSpell.tick, areaContext));
 
         targets.removeAll(appliedSpell.mutableUsedTargets);
         appliedSpell.mutableUsedTargets.addAll(targets);
 
-        targets.forEach(t -> t.setDirection(area.getDirection()));
+        targets.forEach(t -> t.setDirection(areaContext.getDirection()));
 
         List<AppliedAction> valid = new ArrayList<>();
         for (SpellAction action : spell.getActions()) {
-            castData.incrementComponentUses(action.getClass());
+            castData.incrementComponentUses(action.getIdentifier());
             spell.spendMidCastMana(castData, targets, action);
 
             valid.add(new AppliedAction(action, action.getSuccessTargets(castData.getOwner(), targets)));
         }
         for (AppliedAction appliedAction : valid) {
-            appliedAction.action.applyEffect(castData, spell.getElement(), area.getDirection(), appliedAction.targets);
+            appliedAction.action.applyEffect(castData, spell.getElement(), areaContext.getDirection(), appliedAction.targets);
             Spell sucessSpell = appliedAction.action.getSuccessSpell();
             if (sucessSpell != null) {
                 preCast(sucessSpell, appliedAction.targets);
@@ -107,6 +115,19 @@ public class SpellProcessor implements TickingTask {
         }
     }
 
-    private record AppliedSpell(Spell spell, SpellTarget source, SpellArea area, Set<SpellTarget> mutableUsedTargets, int tick) {}
+    public int getCastCount() {
+        return castCount;
+    }
+    public CastData getCastData() {
+        return castData;
+    }
+    public Map<Integer, List<AppliedSpell>> getProcessedSpells() {
+        return processedSpells;
+    }
+    public int getTick() {
+        return tick;
+    }
+
+    public record AppliedSpell(Spell spell, SpellTarget source, AreaContext areaContext, Set<SpellTarget> mutableUsedTargets, int tick) {}
     private record AppliedAction(SpellAction action, Set<SpellTarget> targets) {}
 }

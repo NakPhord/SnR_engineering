@@ -8,7 +8,7 @@ import np_mods.snr_engineering.client.gui.macro.MacroEditScreen;
 import np_mods.snr_engineering.client.gui.macro.MacroState;
 import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -22,7 +22,7 @@ public class MacroPatternEditScreen extends PatternEditScreen {
         state = new MacroState();
     }
     public MacroPatternEditScreen(Screen parentScreen, ClientPlayerEntity player, long id) {
-        super(player, (SpellPattern) Runes.getRuneData(new Identifier(SnREngineering.MOD_ID, String.valueOf(id))).getRune().getComponent());
+        super(player, (SpellPattern) RuneTypes.getRuneData(new Identifier(SnREngineering.MOD_ID, String.valueOf(id))).getRune().getComponent());
         this.parentScreen = parentScreen;
         state = new MacroState(id);
     }
@@ -31,7 +31,7 @@ public class MacroPatternEditScreen extends PatternEditScreen {
     protected Set<Identifier> getAvailableRunes(ClientPlayerEntity player) {
         Set<Identifier> identifiers = CardinalComponents.OPENED_RUNES.get(player).getOpenedRunes();
         Set<Identifier> availableIdentifiers = new HashSet<>();
-        identifiers.stream().filter(i -> !Runes.getRuneData(i).getTab().equals(Runes.MACRO_TAB_IDENTIFIER)).forEach(availableIdentifiers::add);
+        identifiers.stream().filter(i -> !RuneTypes.getRuneData(i).getTab().equals(RuneTypes.MACRO_TAB_IDENTIFIER)).forEach(availableIdentifiers::add);
         return availableIdentifiers;
     }
 

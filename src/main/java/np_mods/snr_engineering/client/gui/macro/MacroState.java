@@ -5,7 +5,7 @@ import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.network.C2SPackets;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 import java.util.Random;
 
@@ -29,7 +29,7 @@ public class MacroState {
     public MacroState(long id) {
         this.id = id;
         isNew = false;
-        name = Runes.getRuneData(new Identifier(SnREngineering.MOD_ID, String.valueOf(id))).getName().getString();
+        name = RuneTypes.getRuneData(new Identifier(SnREngineering.MOD_ID, String.valueOf(id))).getName().getString();
     }
 
     public Color getSelectedColor() {

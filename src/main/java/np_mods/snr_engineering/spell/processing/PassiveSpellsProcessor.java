@@ -1,45 +1,56 @@
-package np_mods.snr_engineering.handler;
+package np_mods.snr_engineering.spell.processing;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.server.MinecraftServer;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.handler.TickingTask;
+import np_mods.snr_engineering.handler.TickingTaskHandler;
 import np_mods.snr_engineering.spell.Spell;
-import np_mods.snr_engineering.spell.SpellProcessor;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.locks.ReentrantLock;
 
-public class PassiveSpellHandler implements ServerTickEvents.StartTick {
-    private static final Map<SpellOwner, List<PassiveSpellTask>> ownersTasks = new ConcurrentHashMap<>();
-    private static final ReentrantLock lock = new ReentrantLock();
+public class PassiveSpellsProcessor implements TickingTask {
+    private final Map<SpellOwner, List<AppliedPassiveSpell>> ownersTasks = new ConcurrentHashMap<>();
+    private final ReentrantLock lock = new ReentrantLock();
+
+    public PassiveSpellsProcessor() {}
+
+    public PassiveSpellsProcessor(Map<SpellOwner, List<AppliedPassiveSpell>> ownersTasks) {
+        this.ownersTasks.putAll(ownersTasks);
+    }
 
     @Override
-    public void onStartTick(MinecraftServer server) {
+    public boolean tick() {
         lock.lock();
-        List<PassiveSpellTask> tasksToRemove = new ArrayList<>();
+        List<AppliedPassiveSpell> tasksToRemove = new ArrayList<>();
 
-        for (List<PassiveSpellTask> ownerTasks : ownersTasks.values()) {
-            for (PassiveSpellTask task : ownerTasks) {
+        for (List<AppliedPassiveSpell> ownerTasks : ownersTasks.values()) {
+            for (AppliedPassiveSpell task : ownerTasks) {
+                if (task.source.notExist())
+                    continue;
                 if (task.spell.isConditionsMet(task.data, task.source)) {
-                    new SpellProcessor(task.spell, task.data, new HashSet<>(List.of(task.source)));
+                    TickingTaskHandler.addTask(new SpellProcessor(task.spell, task.data, new HashSet<>(List.of(task.source))));
                     tasksToRemove.add(task);
                 }
             }
         }
         tasksToRemove.forEach(this::removeTask);
         lock.unlock();
+
+        return false;
     }
 
     public void addTask(Spell spell, CastData data, SpellTarget source) {
         lock.lock();
-        PassiveSpellTask task = new PassiveSpellTask(spell, source, data);
+        AppliedPassiveSpell task = new AppliedPassiveSpell(spell, source, data);
 
         if (ownersTasks.containsKey(data.getOwner())) {
-            List<PassiveSpellTask> ownerTasks = ownersTasks.get(data.getOwner());
+            List<AppliedPassiveSpell> ownerTasks = ownersTasks.get(data.getOwner());
             if (ownerTasks.size() == data.getOwner().getMaxPassiveSpells()) {
                 removeTask(ownerTasks.get(ownerTasks.size() - 1));
             }
@@ -51,7 +62,7 @@ public class PassiveSpellHandler implements ServerTickEvents.StartTick {
         }
         lock.unlock();
     }
-    private void removeTask(PassiveSpellTask task) {
+    private void removeTask(AppliedPassiveSpell task) {
         if (ownersTasks.containsKey(task.data.getOwner())) {
             ownersTasks.get(task.data.getOwner()).remove(task);
             if (ownersTasks.get(task.data.getOwner()).isEmpty()) {
@@ -66,14 +77,18 @@ public class PassiveSpellHandler implements ServerTickEvents.StartTick {
 
     public void removeOwner(SpellOwner owner) {
         lock.lock();
-        List<PassiveSpellTask> tasks = ownersTasks.remove(owner);
+        List<AppliedPassiveSpell> tasks = ownersTasks.remove(owner);
         if (tasks != null) {
-            for (PassiveSpellTask task : tasks) {
+            for (AppliedPassiveSpell task : tasks) {
                 removeTask(task);
             }
         }
         lock.unlock();
     }
 
-    private record PassiveSpellTask(Spell spell, SpellTarget source, CastData data) {}
+    public Map<SpellOwner, List<AppliedPassiveSpell>> getOwnersTasks() {
+        return ownersTasks;
+    }
+
+    public record AppliedPassiveSpell(Spell spell, SpellTarget source, CastData data) {}
 }

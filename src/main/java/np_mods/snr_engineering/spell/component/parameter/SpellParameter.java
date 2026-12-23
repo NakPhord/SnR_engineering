@@ -1,9 +1,9 @@
 package np_mods.snr_engineering.spell.component.parameter;
 
 import net.minecraft.text.Text;
+import np_mods.snr_engineering.util.NbtStateSerializable;
 
-public abstract class SpellParameter<T> implements Cloneable{
-
+public abstract class SpellParameter<T> implements Cloneable, NbtStateSerializable {
     protected Text name;
 
     public SpellParameter(Text name) {
@@ -13,10 +13,6 @@ public abstract class SpellParameter<T> implements Cloneable{
     public Text getName() {
         return name;
     }
-
-    public abstract byte[] getByteArrayValue();
-    public abstract int getByteArrayValueSize();
-    public abstract void setByteArrayValue(byte[] bytes);
 
     public abstract T getValue();
     public abstract void setValue(T value);

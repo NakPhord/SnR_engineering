@@ -14,7 +14,7 @@ import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreen;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreenState;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 import org.joml.Matrix4f;
 import org.joml.Vector2i;
 import org.joml.Vector4f;
@@ -41,7 +41,7 @@ public class GridTileWidget extends ClickableWidget {
         this.y = y;
         this.size = size;
         this.coordinates = coordinates;
-        setData(Runes.EMPTY_DATA);
+        setData(RuneTypes.EMPTY_DATA);
 
         this.scaleFactor = scaleFactor;
     }
@@ -63,7 +63,7 @@ public class GridTileWidget extends ClickableWidget {
         stack.peek().getPositionMatrix().mul(mul_matrix);
 
         Identifier selected = state.getSelectedRune();
-        GuiUtils.drawRune((isHovered() && selected != null) ? Runes.getRuneData(selected) : storedData, context, x, y, size);
+        GuiUtils.drawRune((isHovered() && selected != null) ? RuneTypes.getRuneData(selected) : storedData, context, x, y, size);
 
         if (coordinates.equals(parentScreen.getPatternStart())) {
             RenderSystem.depthFunc(GL11.GL_EQUAL);

@@ -1,5 +1,6 @@
 package np_mods.snr_engineering.spell.component.parameter.cases;
 
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.text.Text;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
 
@@ -22,22 +23,21 @@ public class BooleanParameter extends SpellParameter<Boolean> implements Cloneab
     }
 
     @Override
-    public byte[] getByteArrayValue() {
-        return new byte[]{(byte) (value ? 1 : 0)};
-    }
-    @Override
-    public int getByteArrayValueSize() {
-        return 1;
-    }
-    @Override
-    public void setByteArrayValue(byte[] bytes) {
-        value = (bytes[0] == 1);
-    }
-
-    @Override
     public BooleanParameter clone() {
         BooleanParameter clone = (BooleanParameter) super.clone();
         clone.value = value;
         return clone;
+    }
+
+    @Override
+    public NbtCompound makeStateCompound() {
+        NbtCompound boolStruct = new NbtCompound();
+        boolStruct.putBoolean("value", value);
+        return boolStruct;
+    }
+
+    @Override
+    public void loadStateFrom(NbtCompound compound) {
+        value = compound.getBoolean("value");
     }
 }

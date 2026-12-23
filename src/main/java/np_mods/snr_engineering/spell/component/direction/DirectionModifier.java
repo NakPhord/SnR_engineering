@@ -7,18 +7,11 @@ import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTargetType;
 
 public abstract class DirectionModifier extends RuneRepresentable implements Cloneable, ManaConsumable {
-    protected SpellTargetType type = new SpellTargetType();
 
-    public void setType(SpellTargetType type) {
-        this.type = type;
-    }
-
-    public abstract Vec3d apply(Vec3d direction, SpellTarget sourceTarget);
+    public abstract Vec3d apply(Vec3d direction, SpellTarget sourceTarget, SpellTargetType type);
 
     @Override
     public DirectionModifier clone() {
-        DirectionModifier clone = (DirectionModifier) super.clone();
-        clone.type = type.clone();
-        return clone;
+        return (DirectionModifier) super.clone();
     }
 }

@@ -14,7 +14,7 @@ import np_mods.snr_engineering.client.gui.GuiUtils;
 import np_mods.snr_engineering.client.gui.pattern_edit.MacroPatternEditScreen;
 import np_mods.snr_engineering.client.gui.pattern_edit.PatternEditScreenState;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 import np_mods.snr_engineering.spell.pattern.rune.misc.MacroRune;
 import org.joml.Matrix4f;
 import org.joml.Vector4f;
@@ -103,7 +103,7 @@ public class RuneListWidget extends ClickableWidget {
                     RUNE_SIZE * pixelCoeff
             );
 
-            RuneData runeData = Runes.getRuneData(rune);
+            RuneData runeData = RuneTypes.getRuneData(rune);
             GuiUtils.drawTextInBox(
                     context,
                     textRenderer,
@@ -182,7 +182,7 @@ public class RuneListWidget extends ClickableWidget {
             state.setSelectedRune(identifier);
         else if (button == GLFW.GLFW_MOUSE_BUTTON_2)
             ; //rune desc in future
-        else if (button == GLFW.GLFW_MOUSE_BUTTON_3 && Runes.getRuneData(identifier).getRune() instanceof MacroRune) {
+        else if (button == GLFW.GLFW_MOUSE_BUTTON_3 && RuneTypes.getRuneData(identifier).getRune() instanceof MacroRune) {
             MinecraftClient.getInstance().setScreen(new MacroPatternEditScreen(screen, MinecraftClient.getInstance().player, Long.parseLong(identifier.getPath())));
         }
     }

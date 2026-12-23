@@ -1,14 +1,16 @@
-package np_mods.snr_engineering.spell;
+package np_mods.snr_engineering.spell.processing;
 
+import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class CastData implements Cloneable{
-    private SpellOwner owner;
+    private final SpellOwner owner;
     private SpellTarget target;
-    private final HashMap<Class, Integer> componentsUses = new HashMap<>();
+    private final Map<Identifier, Integer> componentsUses = new HashMap<>();
 
     public CastData(SpellOwner owner) {
         this.owner = owner;
@@ -24,20 +26,27 @@ public class CastData implements Cloneable{
         return owner;
     }
 
-    public void incrementComponentUses(Class clazz) {
-        int value = componentsUses.getOrDefault(clazz, 0);
+    public void incrementComponentUses(Identifier id) {
+        int value = componentsUses.getOrDefault(id, 0);
         value++;
-        componentsUses.put(clazz, value);
+        componentsUses.put(id, value);
     }
-    public Integer getComponentUses(Class clazz) {
-        return componentsUses.getOrDefault(clazz, 0);
+    public Integer getComponentUses(Identifier id) {
+        return componentsUses.getOrDefault(id, 0);
+    }
+
+    public Map<Identifier, Integer> getComponentsUsesMap() {
+        return componentsUses;
+    }
+    public void setComponentsUsesMap(Map<Identifier, Integer> map) {
+        componentsUses.clear();
+        componentsUses.putAll(map);
     }
 
     @Override
     public CastData clone() {
         try {
             CastData clone = (CastData) super.clone();
-            clone.owner = owner;
             if (target != null) clone.target = target.clone();
             return clone;
         } catch (CloneNotSupportedException e) {

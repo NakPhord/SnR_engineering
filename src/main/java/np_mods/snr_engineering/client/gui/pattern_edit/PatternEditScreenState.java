@@ -2,7 +2,7 @@ package np_mods.snr_engineering.client.gui.pattern_edit;
 
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -17,7 +17,7 @@ public class PatternEditScreenState {
 
     public PatternEditScreenState(Set<Identifier> runesId) {
         for (Identifier runeId : runesId) {
-            RuneData rune = Runes.getRuneData(runeId);
+            RuneData rune = RuneTypes.getRuneData(runeId);
             Identifier tab = rune.getTab();
 
             List<Identifier> runesInTab = runesInTabs.getOrDefault(tab, new ArrayList<>());
@@ -26,8 +26,8 @@ public class PatternEditScreenState {
         }
         tabs.addAll(runesInTabs.keySet());
 
-        tabs.sort(Runes.getTabsOrder());
-        runesInTabs.forEach((tab, runes) -> runes.sort(Runes.getRunesOrderInTab(tab)));
+        tabs.sort(RuneTypes.getTabsOrder());
+        runesInTabs.forEach((tab, runes) -> runes.sort(RuneTypes.getRunesOrderInTab(tab)));
 
         if (tabs.isEmpty()) throw new RuntimeException("Player has no runes, which should be impossible!");
 
@@ -43,7 +43,7 @@ public class PatternEditScreenState {
     }
     public Identifier getFirstRuneInTab(int tabIndex) {
         if (tabIndex >= tabs.size() || tabIndex < 0)
-            return Runes.EMPTY_DATA.getIdentifier();
+            return RuneTypes.EMPTY_DATA.getIdentifier();
         return runesInTabs.get(tabs.get(tabIndex)).get(0);
     }
     public void setSelectedTab(int tabIndex) {

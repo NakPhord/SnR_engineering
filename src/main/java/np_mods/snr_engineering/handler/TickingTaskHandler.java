@@ -16,19 +16,26 @@ public class TickingTaskHandler {
     }
 
     public static void addTask(TickingTask task) {
-        synchronized (tasksToAdd) {
-            tasksToAdd.add(task);
-        }
+        tasksToAdd.add(task);
     }
 
     private static void onTick(MinecraftServer server) {
-        synchronized (tasksToAdd) {
-            if (!tasksToAdd.isEmpty()) {
-                activeTasks.addAll(tasksToAdd);
-                tasksToAdd.clear();
-            }
+        if (!tasksToAdd.isEmpty()) {
+            activeTasks.addAll(tasksToAdd);
+            tasksToAdd.clear();
         }
 
         activeTasks.removeIf(TickingTask::tick);
+    }
+
+    public static <T extends TickingTask> List<T> getTasks(Class<T> clazz) {
+        List<T> list = (List<T>) new ArrayList<>(activeTasks.stream().filter(t -> t.getClass().equals(clazz)).toList());
+        list.addAll((List<T>) tasksToAdd.stream().filter(t -> t.getClass().equals(clazz)).toList());
+        return list;
+    }
+
+    public static void clear() {
+        activeTasks.clear();
+        tasksToAdd.clear();
     }
 }

@@ -1,7 +1,8 @@
 package np_mods.snr_engineering.spell.component.area.cases;
 
 import net.minecraft.text.Text;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
+import np_mods.snr_engineering.spell.component.area.AreaContext;
 import np_mods.snr_engineering.spell.component.area.SpellArea;
 import np_mods.snr_engineering.spell.component.parameter.cases.BooleanParameter;
 import np_mods.snr_engineering.spell.component.parameter.cases.NumberParameter;
@@ -21,12 +22,12 @@ public class RayCastArea extends SpellArea{
     }
 
     @Override
-    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick) {
+    protected Set<SpellTarget> getRawTargets(SpellTarget origin, int tick, AreaContext context) {
         SpellTarget target = Utils.raycastTarget(
                 origin,
                 targetType,
-                start,
-                Utils.copyVec3d(direction).multiply(range.getValue()),
+                context.getStart(),
+                Utils.copyVec3d(context.getDirection()).multiply(range.getValue()),
                 blockSide.getValue()
         );
         if (target != null)

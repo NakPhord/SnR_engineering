@@ -1,12 +1,19 @@
 package np_mods.snr_engineering.spell.component;
 
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.util.Identifier;
+import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
+import np_mods.snr_engineering.util.NbtStateSerializable;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RuneRepresentable implements Cloneable{
+public class RuneRepresentable implements Cloneable, NbtStateSerializable {
+
+    private static final Identifier DEFAULT_IDENTIFIER = new Identifier(SnREngineering.MOD_ID, "default");
+    private Identifier identifier = DEFAULT_IDENTIFIER;
 
     private <T> void addNotNull(List<T> list, T element) {
         if (element != null) list.add(element);
@@ -31,6 +38,15 @@ public class RuneRepresentable implements Cloneable{
         } catch (IllegalAccessException e) {
             return new ArrayList<>();
         }
+    }
+
+    public void setIdentifier(Identifier identifier) {
+        if (this.identifier.equals(DEFAULT_IDENTIFIER)) {
+            this.identifier = identifier;
+        }
+    }
+    public Identifier getIdentifier() {
+        return identifier;
     }
 
     @Override
@@ -61,5 +77,15 @@ public class RuneRepresentable implements Cloneable{
         } catch (CloneNotSupportedException e) {
             throw new AssertionError();
         }
+    }
+
+    @Override
+    public NbtCompound makeStateCompound() {
+        return new NbtCompound();
+    }
+
+    @Override
+    public void loadStateFrom(NbtCompound compound) {
+
     }
 }

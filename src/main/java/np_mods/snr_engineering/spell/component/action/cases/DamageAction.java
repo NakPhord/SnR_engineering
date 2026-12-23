@@ -5,7 +5,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
-import np_mods.snr_engineering.spell.CastData;
+import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
 import np_mods.snr_engineering.spell.component.element.Element;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
@@ -50,6 +50,6 @@ public class DamageAction extends SpellAction {
 
     @Override
     public double getManaCost(CastData castData) {
-        return Math.pow(damage.getValue(), 1.2) * castData.getComponentUses(getClass());
+        return Math.pow(damage.getValue(), 1.2) * castData.getComponentUses(getIdentifier());
     }
 }

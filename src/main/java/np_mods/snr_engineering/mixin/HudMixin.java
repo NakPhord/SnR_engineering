@@ -8,6 +8,7 @@ import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
 import np_mods.snr_engineering.client.hud.ModHud;
+import np_mods.snr_engineering.data.persistent_state.PassiveSpellsProcessorPersistentState;
 import np_mods.snr_engineering.registry.CardinalComponents;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
 import np_mods.snr_engineering.spell.component.owner.cases.PlayerOwner;
@@ -82,7 +83,7 @@ public abstract class HudMixin {
         }
 
         SpellOwner owner = new PlayerOwner(new PlayerTarget(client.player));
-        int passiveSpellsAmount = SnREngineering.PASSIVE_SPELL_HANDLER.getTaskAmount(owner);
+        int passiveSpellsAmount = PassiveSpellsProcessorPersistentState.getProcessor().getTaskAmount(owner);
         if (passiveSpellsAmount > 0) {
             for (int i = 0; i < owner.getMaxPassiveSpells(); i++) {
                 curX = x + i * 8;

@@ -6,7 +6,7 @@ import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.util.Identifier;
-import np_mods.snr_engineering.spell.pattern.rune.Runes;
+import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -14,7 +14,7 @@ public class RuneSuggestionProvider implements SuggestionProvider<ServerCommandS
     @Override
     public CompletableFuture<Suggestions> getSuggestions(CommandContext<ServerCommandSource> context, SuggestionsBuilder builder) {
 
-        for (Identifier rune : Runes.getAllRunes()) {
+        for (Identifier rune : RuneTypes.getAllRunes()) {
             builder.suggest(rune.toString());
         }
 

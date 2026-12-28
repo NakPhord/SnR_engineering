@@ -1,10 +1,9 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell.pattern.rune;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import np_mods.snr_engineering.spell.component.parameter.SpellParameter;
-import np_mods.snr_engineering.spell.pattern.rune.RuneData;
 import np_mods.snr_engineering.registry.internal.RuneTypes;
 import np_mods.snr_engineering.util.NbtSerializer;
 import np_mods.snr_engineering.util.Utils;

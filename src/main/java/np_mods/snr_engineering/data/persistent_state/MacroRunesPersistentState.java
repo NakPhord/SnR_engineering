@@ -8,7 +8,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.world.PersistentState;
 import np_mods.snr_engineering.network.ModPackets;
-import np_mods.snr_engineering.spell.serializer.PatternSerializer;
+import np_mods.snr_engineering.spell.pattern.PatternSerializer;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.registry.internal.RuneTypes;
 import np_mods.snr_engineering.util.NbtHelper;

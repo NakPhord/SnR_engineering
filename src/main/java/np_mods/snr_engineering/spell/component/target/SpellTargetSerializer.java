@@ -1,9 +1,8 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell.component.target;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.registry.internal.SpellTargetTypes;
-import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.util.NbtSerializer;
 
 public class SpellTargetSerializer implements NbtSerializer<SpellTarget> {

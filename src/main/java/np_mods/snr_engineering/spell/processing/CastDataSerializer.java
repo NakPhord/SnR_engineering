@@ -1,11 +1,11 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell.processing;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.util.Identifier;
-import np_mods.snr_engineering.spell.processing.CastData;
 import np_mods.snr_engineering.spell.component.owner.SpellOwner;
+import np_mods.snr_engineering.spell.component.owner.SpellOwnerSerializer;
 import np_mods.snr_engineering.util.NbtSerializer;
 
 import java.util.HashMap;

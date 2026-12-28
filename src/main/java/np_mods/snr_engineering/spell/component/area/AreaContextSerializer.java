@@ -1,12 +1,12 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell.component.area;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.spell.component.area.AreaContext;
 import np_mods.snr_engineering.util.NbtSerializer;
+import np_mods.snr_engineering.util.Vec3dSerializer;
 
 public class AreaContextSerializer implements NbtSerializer<AreaContext> {
     private static final Vec3dSerializer vec3dSerializer = new Vec3dSerializer();

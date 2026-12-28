@@ -1,10 +1,12 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell.processing;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
-import np_mods.snr_engineering.spell.processing.SpellProcessor;
+import np_mods.snr_engineering.spell.SpellGraphSerializer;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
+import np_mods.snr_engineering.spell.component.area.AreaContextSerializer;
+import np_mods.snr_engineering.spell.component.target.SpellTargetSerializer;
 import np_mods.snr_engineering.util.NbtSerializer;
 
 import java.util.HashSet;

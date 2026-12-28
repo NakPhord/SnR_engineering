@@ -174,7 +174,7 @@ public class RuneTypes {
         RuneData data = runes.get(id);
         if (data == null)
             return EMPTY_DATA;
-        return data;
+        return data.clone();
     }
 
     public static IdentifierComparator getTabsOrder() {

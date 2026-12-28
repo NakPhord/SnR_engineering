@@ -1,12 +1,12 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.registry.internal.SpellTypes;
-import np_mods.snr_engineering.spell.Spell;
 import np_mods.snr_engineering.spell.component.action.SpellAction;
+import np_mods.snr_engineering.spell.component.RuneRepresentableSerializer;
 import np_mods.snr_engineering.util.NbtSerializer;
 
 import java.util.*;
@@ -77,7 +77,7 @@ public class SpellGraphSerializer implements NbtSerializer<Spell> {
             NbtCompound spellStruct = (NbtCompound) spellList.get(i);
             int[] childSpellsId = spellStruct.getIntArray("child_spells");
             for (int id : childSpellsId) {
-                spells[i].addChildSpell(spells[id]);
+                spells[i].childSpells.add(spells[id]);
             }
             NbtList actionList = spellStruct.getList("actions", NbtElement.COMPOUND_TYPE);
             for (NbtElement actionElem : actionList) {
@@ -86,7 +86,7 @@ public class SpellGraphSerializer implements NbtSerializer<Spell> {
                 if (actionStruct.contains("success_spell")) {
                     action.setSuccessSpell(spells[actionStruct.getInt("success_spell")]);
                 }
-                spells[i].addAction(action);
+                spells[i].actions.add(action);
             }
             spells[i].loadStateFrom(spellStruct.getCompound("state"));
         }

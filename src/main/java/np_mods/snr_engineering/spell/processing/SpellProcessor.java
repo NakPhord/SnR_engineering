@@ -23,7 +23,7 @@ public class SpellProcessor implements TickingTask {
         this.castData = castData;
         preCast(spell, sources);
     }
-    public SpellProcessor(Map<Integer, List<AppliedSpell>> processedSpells, CastData castData, int tick, int castCount) {
+    SpellProcessor(Map<Integer, List<AppliedSpell>> processedSpells, CastData castData, int tick, int castCount) {
         this.processedSpells.putAll(processedSpells);
         this.castData = castData;
         this.tick = tick;
@@ -53,27 +53,27 @@ public class SpellProcessor implements TickingTask {
             if (spell.isConditionsMet(castData, source)) {
                 try { spell.spendPreCastMana(castData); } catch (OutOfManaException ignored) { return; }
                 midCast(spell, source);
-            } else {
-                if (!spell.isPassive()) continue;
+            } else if (spell.isPassive()) {
                 try { spell.spendPreCastMana(castData); } catch (OutOfManaException ignored) { return; }
                 PassiveSpellsProcessorPersistentState.getProcessor().addTask(spell, castData, source);
             }
         }
     }
-    public void midCast(Spell spell, SpellTarget source) {
+
+    private void midCast(Spell spell, SpellTarget source) {
         SpellArea area = spell.getArea();
         AreaContext areaContext = new AreaContext(area, source);
 
         Set<SpellTarget> usedTargets = new HashSet<>();
         for (int areaTick = 0; areaTick <= area.getDuration(); areaTick++) {
-            addAppliedAreaToList(
+            addAppliedSpellToList(
                     new AppliedSpell(spell, source, areaContext, usedTargets, areaTick),
                     areaTick + tick + spell.getTickDelay()
             );
         }
     }
 
-    private void addAppliedAreaToList(AppliedSpell appliedSpell, int tick) {
+    private void addAppliedSpellToList(AppliedSpell appliedSpell, int tick) {
         if (!processedSpells.containsKey(tick)) {
             List<AppliedSpell> list = new ArrayList<>();
             processedSpells.put(tick, list);
@@ -88,11 +88,7 @@ public class SpellProcessor implements TickingTask {
 
         Spell spell = appliedSpell.spell;
         AreaContext areaContext = appliedSpell.areaContext;
-
-        Set<SpellTarget> targets = new HashSet<>(appliedSpell.spell.getArea().getTargets(appliedSpell.source, appliedSpell.tick, areaContext));
-
-        targets.removeAll(appliedSpell.mutableUsedTargets);
-        appliedSpell.mutableUsedTargets.addAll(targets);
+        Set<SpellTarget> targets = appliedSpell.getNewTargets();
 
         targets.forEach(t -> t.setDirection(areaContext.getDirection()));
 
@@ -115,19 +111,28 @@ public class SpellProcessor implements TickingTask {
         }
     }
 
-    public int getCastCount() {
+    int getCastCount() {
         return castCount;
     }
-    public CastData getCastData() {
+    CastData getCastData() {
         return castData;
     }
-    public Map<Integer, List<AppliedSpell>> getProcessedSpells() {
+    Map<Integer, List<AppliedSpell>> getProcessedSpells() {
         return processedSpells;
     }
-    public int getTick() {
+    int getTick() {
         return tick;
     }
 
-    public record AppliedSpell(Spell spell, SpellTarget source, AreaContext areaContext, Set<SpellTarget> mutableUsedTargets, int tick) {}
+    public record AppliedSpell(Spell spell, SpellTarget source, AreaContext areaContext, Set<SpellTarget> mutableUsedTargets, int tick) {
+        private Set<SpellTarget> getNewTargets() {
+            Set<SpellTarget> targets = new HashSet<>(spell.getArea().getTargets(source, tick, areaContext));
+
+            targets.removeAll(mutableUsedTargets);
+            mutableUsedTargets.addAll(targets);
+
+            return targets;
+        }
+    }
     private record AppliedAction(SpellAction action, Set<SpellTarget> targets) {}
 }

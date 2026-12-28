@@ -3,7 +3,7 @@ package np_mods.snr_engineering.util;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
 import np_mods.snr_engineering.item.SpellCastable;
-import np_mods.snr_engineering.spell.serializer.PatternSerializer;
+import np_mods.snr_engineering.spell.pattern.PatternSerializer;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 
 public class ItemStackUtils {

@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.PacketByteBuf;
-import np_mods.snr_engineering.spell.serializer.PatternSerializer;
+import np_mods.snr_engineering.spell.pattern.PatternSerializer;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 
 public class C2SPackets {

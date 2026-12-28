@@ -16,7 +16,7 @@ import np_mods.snr_engineering.spell.component.mana.ManaConsumable;
 import np_mods.snr_engineering.spell.component.mana.ManaConsumptionType;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.spell.processing.CastData;
-import np_mods.snr_engineering.spell.serializer.RuneRepresentableSerializer;
+import np_mods.snr_engineering.spell.component.RuneRepresentableSerializer;
 import np_mods.snr_engineering.util.NbtStateSerializable;
 
 import java.util.*;
@@ -58,13 +58,6 @@ public class Spell implements ManaConsumable, NbtStateSerializable {
     }
     public boolean isPassive() {
         return isPassive;
-    }
-
-    public void addChildSpell(Spell child) {
-        childSpells.add(child);
-    }
-    public void addAction(SpellAction action) {
-        actions.add(action);
     }
 
     public boolean isConditionsMet(CastData castData, SpellTarget source) {

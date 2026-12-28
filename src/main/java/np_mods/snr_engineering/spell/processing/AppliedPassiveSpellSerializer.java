@@ -1,7 +1,8 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell.processing;
 
 import net.minecraft.nbt.NbtCompound;
-import np_mods.snr_engineering.spell.processing.PassiveSpellsProcessor;
+import np_mods.snr_engineering.spell.SpellGraphSerializer;
+import np_mods.snr_engineering.spell.component.target.SpellTargetSerializer;
 import np_mods.snr_engineering.util.NbtSerializer;
 
 public class AppliedPassiveSpellSerializer implements NbtSerializer<PassiveSpellsProcessor.AppliedPassiveSpell> {

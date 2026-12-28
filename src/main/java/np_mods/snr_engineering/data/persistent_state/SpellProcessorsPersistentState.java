@@ -7,7 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.PersistentState;
 import np_mods.snr_engineering.handler.TickingTaskHandler;
 import np_mods.snr_engineering.spell.processing.SpellProcessor;
-import np_mods.snr_engineering.spell.serializer.SpellProcessorSerializer;
+import np_mods.snr_engineering.spell.processing.SpellProcessorSerializer;
 
 import java.util.List;
 

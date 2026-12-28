@@ -100,7 +100,7 @@ public class RuneRepresentableTypes {
     }
 
     static RuneRepresentable get(String id) {
-        return runeRepresentableMap.get(new Identifier(SnREngineering.MOD_ID, id));
+        return runeRepresentableMap.get(new Identifier(SnREngineering.MOD_ID, id)).clone();
     }
 
     public static RuneRepresentable get(Identifier identifier) {

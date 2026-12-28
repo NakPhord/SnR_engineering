@@ -20,7 +20,7 @@ public class PassiveSpellsProcessor implements TickingTask {
 
     public PassiveSpellsProcessor() {}
 
-    public PassiveSpellsProcessor(Map<SpellOwner, List<AppliedPassiveSpell>> ownersTasks) {
+    PassiveSpellsProcessor(Map<SpellOwner, List<AppliedPassiveSpell>> ownersTasks) {
         this.ownersTasks.putAll(ownersTasks);
     }
 
@@ -86,7 +86,7 @@ public class PassiveSpellsProcessor implements TickingTask {
         lock.unlock();
     }
 
-    public Map<SpellOwner, List<AppliedPassiveSpell>> getOwnersTasks() {
+    Map<SpellOwner, List<AppliedPassiveSpell>> getOwnersTasks() {
         return ownersTasks;
     }
 

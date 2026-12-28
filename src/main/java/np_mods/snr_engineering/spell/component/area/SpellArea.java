@@ -11,7 +11,7 @@ import np_mods.snr_engineering.spell.component.priority.TargetPriority;
 import np_mods.snr_engineering.spell.component.priority.TargetPriorityComparator;
 import np_mods.snr_engineering.spell.component.target.SpellTarget;
 import np_mods.snr_engineering.spell.component.target.SpellTargetType;
-import np_mods.snr_engineering.spell.serializer.RuneRepresentableSerializer;
+import np_mods.snr_engineering.spell.component.RuneRepresentableSerializer;
 
 import java.util.*;
 
@@ -98,6 +98,14 @@ public abstract class SpellArea extends RuneRepresentable implements Cloneable, 
     }
 
     protected abstract double getSelfManaCost(CastData data);
+
+    public void copyStateFrom(SpellArea anotherArea) {
+        maxTargets = anotherArea.maxTargets;
+        maxTargetsPerTick = anotherArea.maxTargetsPerTick;
+        targetType = anotherArea.targetType.clone();
+        priorities = new ArrayList<>(anotherArea.priorities);
+        directionModifiers = new ArrayList<>(anotherArea.directionModifiers);
+    }
 
     @Override
     public SpellArea clone() {

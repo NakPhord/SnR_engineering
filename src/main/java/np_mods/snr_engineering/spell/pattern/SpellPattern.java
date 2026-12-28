@@ -13,7 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
 public class SpellPattern extends RuneRepresentable implements Cloneable {
-    private static final int MAX_BRANCH_DEPTH = 200;
+    private static final int MAX_BRANCH_DEPTH = 1000;
     private int branch_depth = 0;
     private CallbackState callbackState = null;
 
@@ -22,19 +22,19 @@ public class SpellPattern extends RuneRepresentable implements Cloneable {
     private int length, width;
     private Vector2i start;
 
-    public SpellPattern(RuneData[][] runeGrid) {
+    public SpellPattern() {
+        length = 1;
+        width = 1;
+        start = new Vector2i(0, 0);
+        runeGrid = new RuneData[][] {{RuneTypes.EMPTY_DATA}};
+    }
+    SpellPattern(RuneData[][] runeGrid) {
         length = runeGrid.length;
         width = runeGrid[0].length;
 
         start = new Vector2i(0, 0);
 
         this.runeGrid = runeGrid;
-    }
-    public SpellPattern() {
-        length = 1;
-        width = 1;
-        start = new Vector2i(0, 0);
-        runeGrid = new RuneData[][] {{RuneTypes.EMPTY_DATA}};
     }
 
     public Vector2i getStart() {

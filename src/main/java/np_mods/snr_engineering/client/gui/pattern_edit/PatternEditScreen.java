@@ -18,7 +18,7 @@ import np_mods.snr_engineering.client.gui.rune_edit.RuneEditScreen;
 import np_mods.snr_engineering.item.SpellCastable;
 import np_mods.snr_engineering.network.C2SPackets;
 import np_mods.snr_engineering.registry.CardinalComponents;
-import np_mods.snr_engineering.spell.serializer.PatternSerializer;
+import np_mods.snr_engineering.spell.pattern.PatternSerializer;
 import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.system.StartRune;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;

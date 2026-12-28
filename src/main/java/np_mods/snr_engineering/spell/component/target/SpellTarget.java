@@ -4,7 +4,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
-import np_mods.snr_engineering.spell.serializer.Vec3dSerializer;
+import np_mods.snr_engineering.util.Vec3dSerializer;
 import np_mods.snr_engineering.util.NbtStateSerializable;
 import np_mods.snr_engineering.util.Utils;
 

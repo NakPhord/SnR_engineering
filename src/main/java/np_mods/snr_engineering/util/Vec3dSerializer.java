@@ -1,8 +1,7 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.util;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.util.math.Vec3d;
-import np_mods.snr_engineering.util.NbtSerializer;
 
 public class Vec3dSerializer implements NbtSerializer<Vec3d> {
 

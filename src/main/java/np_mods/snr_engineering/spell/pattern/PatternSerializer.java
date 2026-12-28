@@ -1,10 +1,10 @@
-package np_mods.snr_engineering.spell.serializer;
+package np_mods.snr_engineering.spell.pattern;
 
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtElement;
 import net.minecraft.nbt.NbtList;
-import np_mods.snr_engineering.spell.pattern.SpellPattern;
 import np_mods.snr_engineering.spell.pattern.rune.RuneData;
+import np_mods.snr_engineering.spell.pattern.rune.RuneDataSerializer;
 import np_mods.snr_engineering.util.NbtSerializer;
 import org.joml.Vector2i;
 

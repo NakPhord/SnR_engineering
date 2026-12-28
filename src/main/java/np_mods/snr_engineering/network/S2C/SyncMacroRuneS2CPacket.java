@@ -9,7 +9,7 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.network.PacketByteBuf;
 import net.minecraft.util.Identifier;
 import np_mods.snr_engineering.SnREngineering;
-import np_mods.snr_engineering.spell.serializer.PatternSerializer;
+import np_mods.snr_engineering.spell.pattern.PatternSerializer;
 import np_mods.snr_engineering.registry.internal.RuneTypes;
 
 public class SyncMacroRuneS2CPacket {

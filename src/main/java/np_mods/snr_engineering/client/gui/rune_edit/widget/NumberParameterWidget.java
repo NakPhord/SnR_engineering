@@ -77,7 +77,7 @@ public class NumberParameterWidget extends ParameterWidget{
         minValue = this.parameter.getMinValue();
         maxValue = this.parameter.getMaxValue();
 
-        integerStep = String.format("%.1f", this.parameter.getStep()).endsWith(",0");
+        integerStep = (this.parameter.getStep() % 1 < 0.00001);
         updateValueString();
     }
 

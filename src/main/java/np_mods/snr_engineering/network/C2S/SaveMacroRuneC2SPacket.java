@@ -7,7 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayNetworkHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import np_mods.snr_engineering.data.persistent_state.MacroRunesPersistentState;
-import np_mods.snr_engineering.spell.serializer.PatternSerializer;
+import np_mods.snr_engineering.spell.pattern.PatternSerializer;
 
 public class SaveMacroRuneC2SPacket {
     private static final PatternSerializer patternSerializer = new PatternSerializer();

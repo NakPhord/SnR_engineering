@@ -21,7 +21,7 @@ public class AreaContext {
         this.direction = direction;
     }
 
-    public AreaContext(Vec3d direction, Vec3d start, World world) {
+    AreaContext(Vec3d direction, Vec3d start, World world) {
         this.direction = direction;
         this.start = start;
         this.world = world;

@@ -5,7 +5,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.PersistentState;
 import np_mods.snr_engineering.handler.TickingTaskHandler;
 import np_mods.snr_engineering.spell.processing.PassiveSpellsProcessor;
-import np_mods.snr_engineering.spell.serializer.PassiveSpellsProcessorSerializer;
+import np_mods.snr_engineering.spell.processing.PassiveSpellsProcessorSerializer;
 
 public class PassiveSpellsProcessorPersistentState extends PersistentState {
     private static final PassiveSpellsProcessorSerializer passiveSpellsSerializer = new PassiveSpellsProcessorSerializer();
